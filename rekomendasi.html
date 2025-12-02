@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi Gaya Belajar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #f0f3f4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .animated-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            background: linear-gradient(135deg, #FF6F61, #6B5B95, #88B04B, #F7CAC9, #92A8D1);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            animation: float 15s infinite linear;
+            bottom: -150px;
+            opacity: 0.8;
+            filter: blur(5px);
+        }
+
+        .circle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 12s; background: rgba(255, 255, 255, 0.3); }
+        .circle:nth-child(2) { width: 120px; height: 120px; left: 25%; animation-duration: 16s; background: rgba(255, 255, 255, 0.4); animation-delay: 2s; }
+        .circle:nth-child(3) { width: 60px; height: 60px; left: 40%; animation-duration: 10s; background: rgba(255, 255, 255, 0.3); animation-delay: 4s; }
+        .circle:nth-child(4) { width: 100px; height: 100px; left: 60%; animation-duration: 18s; background: rgba(255, 255, 255, 0.4); }
+        .circle:nth-child(5) { width: 70px; height: 70px; left: 75%; animation-duration: 14s; background: rgba(255, 255, 255, 0.3); animation-delay: 3s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; border-radius: 50%; }
+            50% { transform: translateY(-50vh) rotate(180deg); opacity: 0.5; border-radius: 40% 60% 50% 50%; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; border-radius: 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            max-width: 800px;
+            margin: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Added gap for better spacing */
+            overflow-y: auto; /* Allow scrolling within the container if content is too long */
+            max-height: calc(100vh - 120px); /* Adjust max-height for scrolling, leave space for fixed footer */
+        }
+
+        h1 {
+            color: #34495e;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            margin-top: 25px; /* Added margin-top for section separation */
+        }
+
+        p {
+            color: #5d6d7e;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* New styles for results summary header */
+        .results-summary {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        .style-box {
+            background-color: #34495e; /* Default dark background */
+            color: white;
+            padding: 20px 10px;
+            border-radius: 15px;
+            flex: 1; /* Distribute space evenly */
+            min-width: 150px; /* Minimum width for each box */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .style-box:hover { transform: translateY(-5px); }
+
+        .style-box i {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .style-box .style-name {
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .style-box .style-percent {
+            font-size: 1.8rem;
+        }
+
+        /* Specific colors for style boxes */
+        .style-box.visual { background-color: #2c7bb6; } /* Darker blue */
+        .style-box.auditory { background-color: #f1c40f; } /* Yellow */
+        .style-box.kinesthetic { background-color: #9b59b6; } /* Purple */
+
+        .recommendation-section {
+            background: #f8f8f8;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: left;
+            display: none; /* Hidden by default */
+        }
+
+        .recommendation-section h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .recommendation-section p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #6c7a89;
+        }
+
+        .reco-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #eaf2f8;
+            border-left: 5px solid #3498db;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .reco-item h4 {
+            color: #2980b9;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .reco-item h4 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+
+        .reco-item .sub-desc {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 0;
+        }
+
+        .tips-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            border: 1px dashed #ccc;
+            text-align: left;
+        }
+
+        .tips-section h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .tips-section p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #6c7a89;
+            margin-bottom: 10px; 
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .game-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .game-buttons a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .game-buttons a:hover {
+            background-color: #27ae60;
+        }
+
+        .fixed-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 15px 20px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-top: 1px solid #eee;
+        }
+
+        .fixed-bottom-nav button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            color: white;
+            min-width: 180px; /* Ensure buttons have a reasonable width */
+        }
+
+        #continue-to-source-btn {
+            background-color: #9b59b6;
+        }
+        #continue-to-source-btn:hover { background-color: #8e44ad; transform: translateY(-2px); }
+
+        #back-to-results-btn-fixed {
+            background-color: #7f8c8d;
+        }
+        #back-to-results-btn-fixed:hover { background-color: #6d7d7e; transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto; /* Allow full page scrolling on small screens */
+            }
+            .container {
+                padding: 20px;
+                margin: 10px;
+                max-height: none; /* Remove max-height on small screens */
+                overflow-y: visible; /* Let body handle scroll */
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+            .fixed-bottom-nav {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .fixed-bottom-nav button {
+                width: 100%;
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background">
+        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
+    </div>
+
+    <div class="container">
+        <h1 id="reco-title">Rekomendasi Metode Belajar</h1>
+        <p>Berikut adalah beberapa metode yang paling sesuai dengan gaya belajar Anda.</p>
+
+        <div class="results-summary">
+            <div class="style-box visual">
+                <i class="fas fa-eye"></i>
+                <span class="style-name">Visual:</span>
+                <span class="style-percent" id="header-percent-v">0%</span>
+            </div>
+            <div class="style-box auditory">
+                <i class="fas fa-headphones-alt"></i>
+                <span class="style-name">Auditori:</span>
+                <span class="style-percent" id="header-percent-a">0%</span>
+            </div>
+            <div class="style-box kinesthetic">
+                <i class="fas fa-hand-paper"></i>
+                <span class="style-name">Kinestetik:</span>
+                <span class="style-percent" id="header-percent-k">0%</span>
+            </div>
+        </div>
+
+        <p id="reco-intro-text" style="text-align: center;"></p>
+
+        <div id="auditory-reco" class="recommendation-section">
+            <h3>Rekomendasi Gaya Belajar Anda</h3>
+            <p id="auditory-intro-text"></p>
+            <!-- Removed individual percentage display -->
+            <p id="auditory-greeting"></p>
+
+            <div class="reco-item">
+                <h4><i class="fas fa-users"></i> Diskusi Kelompok atau Debat</h4>
+                <p>Bicarakan materi pelajaran dengan teman. Menjelaskan konsep kepada orang lain adalah cara yang bagus untuk memperkuat pemahaman Anda.</p>
+                <p class="sub-desc">Memungkinkan Anda mendengar berbagai perspektif dan memproses informasi melalui percakapan.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-headphones-alt"></i> Mendengarkan Rekaman (Podcast/Audiobook)</h4>
+                <p>Rekam penjelasan guru atau cari podcast edukatif yang relevan. Dengarkan saat bepergian atau berolahraga.</p>
+                <p class="sub-desc">Memungkinkan Anda belajar secara fleksibel sambil menyerap informasi melalui pendengaran.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-microphone"></i> Membaca dengan Suara Keras</h4>
+                <p>Bacalah materi pelajaran Anda dengan suara keras. Mendengar suara Anda sendiri dapat meningkatkan retensi informasi.</p>
+                <p class="sub-desc">Menggabungkan proses membaca visual dengan penguatan auditori.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-music"></i> Menggunakan Jembatan Keledai (Mnemonics)</h4>
+                <p>Buat akronim atau lagu singkat untuk menghafal daftar atau urutan. Contoh: "Mejikuhibiniu" untuk warna pelangi.</p>
+                <p class="sub-desc">Ritme dan rima memudahkan otak auditori Anda untuk mengingat informasi.</p>
+            </div>
+
+            <div class="tips-section">
+                <h3>Tips Pengembangan Diri</h3>
+                <p>Kamu sudah mengetahui gaya belajarmu! Sekarang saatnya mengembangkan potensimu dengan sumber-sumber belajar yang sesuai.</p>
+                <p>Ingat, setiap orang itu unik dan memiliki cara belajar yang berbeda. Jangan pernah membandingkan dirimu dengan orang lain!</p>
+                <p>Mari kita eksplorasi sumber belajar yang cocok dengan gaya belajarmu!</p>
+            </div>
+
+            <p style="margin-top: 20px;">Cari podcast atau audiobook edukasi:</p>
+            <div class="game-buttons">
+                <a href="https://www.google.com/search?q=podcast+edukasi+anak+SD" target="_blank">Cari di Google</a>
+            </div>
+        </div>
+
+        <div id="visual-reco" class="recommendation-section">
+            <h3>Rekomendasi Gaya Belajar Anda</h3>
+            <p id="visual-intro-text"></p>
+            <!-- Removed individual percentage display -->
+            <p id="visual-greeting"></p>
+
+            <div class="reco-item">
+                <h4><i class="fas fa-map"></i> Mind Mapping</h4>
+                <p>Buat peta konsep dengan cabang-cabang untuk menghubungkan ide-ide utama dan detail. Gunakan warna dan gambar untuk memperkuat ingatan.</p>
+                <p class="sub-desc">Sangat efektif untuk melihat gambaran besar dan hubungan antar konsep secara visual.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-images"></i> Kartu Flash (Flashcards) dengan Gambar</h4>
+                <p>Gunakan kartu dengan istilah di satu sisi dan gambar atau diagram yang relevan di sisi lain. Ini memperkuat hubungan visual dengan informasi.</p>
+                <p class="sub-desc">Membantu menghafal istilah dan definisi dengan isyarat visual yang kuat.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-video"></i> Menonton Video Pembelajaran</h4>
+                <p>Platform seperti YouTube atau Khan Academy menyajikan informasi melalui demonstrasi visual dan animasi yang mudah dipahami.</p>
+                <p class="sub-desc">Memungkinkan Anda untuk "melihat" konsep beraksi, yang sangat membantu pemahaman.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-palette"></i> Kode Warna pada Catatan</h4>
+                <p>Gunakan stabilo atau pulpen warna-warni untuk mengkategorikan informasi. Misalnya, kuning untuk definisi, hijau untuk contoh.</p>
+                <p class="sub-desc">Warna membantu otak Anda mengelompokkan dan memprioritaskan informasi dengan cepat.</p>
+            </div>
+
+            <div class="tips-section">
+                <h3>Tips Pengembangan Diri</h3>
+                <p>Kamu sudah mengetahui gaya belajarmu! Sekarang saatnya mengembangkan potensimu dengan sumber-sumber belajar yang sesuai.</p>
+                <p>Ingat, setiap orang itu unik dan memiliki cara belajar yang berbeda. Jangan pernah membandingkan dirimu dengan orang lain!</p>
+                <p>Mari kita eksplorasi sumber belajar yang cocok dengan gaya belajarmu!</p>
+            </div>
+
+            <p style="margin-top: 20px;">Cari video lain di YouTube:</p>
+            <div class="game-buttons">
+                <a href="https://www.youtube.com/results?search_query=video+edukasi+visual+SD" target="_blank">Cari di YouTube</a>
+            </div>
+        </div>
+
+        <div id="kinesthetic-reco" class="recommendation-section">
+            <h3>Rekomendasi Gaya Belajar Anda</h3>
+            <p id="kinesthetic-intro-text"></p>
+            <!-- Removed individual percentage display -->
+            <p id="kinesthetic-greeting"></p>
+
+            <div class="reco-item">
+                <h4><i class="fas fa-running"></i> Belajar Sambil Beraktivitas Fisik</h4>
+                <p>Cobalah berjalan bolak-balik atau menggunakan bola stres saat menghafal. Gerakan fisik dapat membantu menjaga fokus Anda.</p>
+                <p class="sub-desc">Menyalurkan kebutuhan Anda untuk bergerak menjadi energi untuk belajar.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-theater-masks"></i> Simulasi atau Permainan Peran (Role-Playing)</h4>
+                <p>Peragakan sebuah skenario sejarah atau proses ilmiah. Bertindak sebagai "pelaku" membuat materi menjadi nyata dan mudah diingat.</p>
+                <p class="sub-desc">Belajar dengan melakukan adalah inti dari gaya kinestetik. Ini menciptakan ingatan otot.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-tools"></i> Membangun Model atau Diorama</h4>
+                <p>Buat model 3D dari sel, bangunan bersejarah, atau konsep abstrak lainnya. Gunakan tangan Anda untuk membentuk pemahaman.</p>
+                <p class="sub-desc">Proses fisik membangun sesuatu menciptakan hubungan yang kuat dengan materi pelajaran.</p>
+            </div>
+            <div class="reco-item">
+                <h4><i class="fas fa-flask"></i> Eksperimen atau Praktik Langsung</h4>
+                <p>Jika mempelajari sains, lakukan eksperimennya. Jika belajar coding, tulis kodenya. Jangan hanya membaca, tapi lakukan.</p>
+                <p class="sub-desc">Pengalaman nyata memberikan konteks dan pemahaman yang tidak bisa ditandingi oleh teori.</p>
+            </div>
+
+            <div class="tips-section">
+                <h3>Tips Pengembangan Diri</h3>
+                <p>Kamu sudah mengetahui gaya belajarmu! Sekarang saatnya mengembangkan potensimu dengan sumber-sumber belajar yang sesuai.</p>
+                <p>Ingat, setiap orang itu unik dan memiliki cara belajar yang berbeda. Jangan pernah membandingkan dirimu dengan orang lain!</p>
+                <p>Mari kita eksplorasi sumber belajar yang cocok dengan gaya belajarmu!</p>
+            </div>
+
+            <p style="margin-top: 20px;">Cari game lain di Google:</p>
+            <div class="game-buttons">
+                <a href="https://www.google.com/search?q=game+edukasi+kinestetik+SD" target="_blank">Cari di Google</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="fixed-bottom-nav">
+        <button id="back-to-results-btn-fixed" onclick="window.history.back()">Kembali Ke Hasil</button>
+        <button id="continue-to-source-btn" onclick="navigateToSource()">Lanjut Ke Sumber Belajar</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dominantStyle = urlParams.get('style');
+            const playerName = urlParams.get('name');
+            const vCount = parseInt(urlParams.get('v')) || 0;
+            const aCount = parseInt(urlParams.get('a')) || 0;
+            const kCount = parseInt(urlParams.get('k')) || 0;
+
+            const totalQuestions = vCount + aCount + kCount;
+            const percentV = totalQuestions > 0 ? ((vCount / totalQuestions) * 100).toFixed(0) : 0;
+            const percentA = totalQuestions > 0 ? ((aCount / totalQuestions) * 100).toFixed(0) : 0;
+            const percentK = totalQuestions > 0 ? ((kCount / totalQuestions) * 100).toFixed(0) : 0;
+
+            const recoTitle = document.getElementById('reco-title');
+            const recoIntroText = document.getElementById('reco-intro-text');
+            const auditoryReco = document.getElementById('auditory-reco');
+            const visualReco = document.getElementById('visual-reco');
+            const kinestheticReco = document.getElementById('kinesthetic-reco');
+            
+            // Header percentages
+            document.getElementById('header-percent-v').innerText = `${percentV}%`;
+            document.getElementById('header-percent-a').innerText = `${percentA}%`;
+            document.getElementById('header-percent-k').innerText = `${percentK}%`;
+
+            // Auditory elements
+            const auditoryIntroText = document.getElementById('auditory-intro-text');
+            const auditoryGreeting = document.getElementById('auditory-greeting');
+
+            // Visual elements
+            const visualIntroText = document.getElementById('visual-intro-text');
+            const visualGreeting = document.getElementById('visual-greeting');
+
+            // Kinesthetic elements
+            const kinestheticIntroText = document.getElementById('kinesthetic-intro-text');
+            const kinestheticGreeting = document.getElementById('kinesthetic-greeting');
+
+            if (playerName) {
+                recoTitle.innerText = `Rekomendasi Metode Belajar untuk ${playerName}`;
+            } else {
+                recoTitle.innerText = "Rekomendasi Metode Belajar Anda";
+            }
+            
+            // Simplified intro text for dominant style
+            recoIntroText.innerHTML = `Selamat! Gaya belajar dominan kamu adalah <b>${dominantStyle}</b>. Ini adalah kekuatanmu dalam belajar. Gunakan dan kembangkan terus kemampuan ini!`;
+            if (!dominantStyle) {
+                recoIntroText.innerText = "Gaya belajar Anda belum dapat ditentukan secara spesifik. Cobalah eksplorasi berbagai metode belajar!";
+            }
+
+            // Display relevant sections based on dominant style
+            const styles = dominantStyle ? dominantStyle.split('/') : [];
+
+            if (styles.includes('Auditori')) {
+                auditoryReco.style.display = 'block';
+                auditoryIntroText.innerText = "Berikut adalah beberapa metode yang paling sesuai dengan gaya belajar Anda.";
+                auditoryGreeting.innerHTML = `<b>Auditori ${percentA}%</b>`;
+            }
+            if (styles.includes('Visual')) {
+                visualReco.style.display = 'block';
+                visualIntroText.innerText = "Berikut adalah beberapa metode yang paling sesuai dengan gaya belajar Anda.";
+                visualGreeting.innerHTML = `<b>Visual ${percentV}%</b>`;
+            }
+            if (styles.includes('Kinestetik')) {
+                kinestheticReco.style.display = 'block';
+                kinestheticIntroText.innerText = "Berikut adalah beberapa metode yang paling sesuai dengan gaya belajar Anda.";
+                kinestheticGreeting.innerHTML = `<b>Kinestetik ${percentK}%</b>`;
+            }
+
+            window.navigateToSource = function() {
+                window.location.href = `sumber.html?style=${dominantStyle}&name=${playerName || ''}&v=${vCount}&a=${aCount}&k=${kCount}`;
+            };
+        });
+    </script>
+</body>
+</html> 
