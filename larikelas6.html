@@ -1433,6 +1433,27 @@
             .player-summary-box {
                 width: 100%;
             }
+
+            /* Enable scrolling for quiz area */
+            .player-zone {
+                overflow-y: auto !important;
+                scrollbar-width: thin;
+                scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+            }
+
+            /* Custom scrollbar for webkit browsers (Chrome, Safari, etc.) */
+            .player-zone::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .player-zone::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            .player-zone::-webkit-scrollbar-thumb {
+                background-color: rgba(0, 0, 0, 0.2);
+                border-radius: 10px;
+            }
         }
 
         /* Very Small Devices - Additional Adjustments */
