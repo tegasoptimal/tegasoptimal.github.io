@@ -1,5 +1,6 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,11 +35,19 @@
             background-size: 400% 400%;
             animation: gradient-shift 15s ease infinite;
         }
-        
+
         @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         .circle {
@@ -51,37 +60,92 @@
             filter: blur(5px);
         }
 
-        .circle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 12s; background: rgba(255, 255, 255, 0.3); }
-        .circle:nth-child(2) { width: 120px; height: 120px; left: 25%; animation-duration: 16s; background: rgba(255, 255, 255, 0.4); animation-delay: 2s; }
-        .circle:nth-child(3) { width: 60px; height: 60px; left: 40%; animation-duration: 10s; background: rgba(255, 255, 255, 0.3); animation-delay: 4s; }
-        .circle:nth-child(4) { width: 100px; height: 100px; left: 60%; animation-duration: 18s; background: rgba(255, 255, 255, 0.4); }
-        .circle:nth-child(5) { width: 70px; height: 70px; left: 75%; animation-duration: 14s; background: rgba(255, 255, 255, 0.3); animation-delay: 3s; }
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-duration: 12s;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 25%;
+            animation-duration: 16s;
+            background: rgba(255, 255, 255, 0.4);
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 40%;
+            animation-duration: 10s;
+            background: rgba(255, 255, 255, 0.3);
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            left: 60%;
+            animation-duration: 18s;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .circle:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            left: 75%;
+            animation-duration: 14s;
+            background: rgba(255, 255, 255, 0.3);
+            animation-delay: 3s;
+        }
 
         @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; border-radius: 50%; }
-            50% { transform: translateY(-50vh) rotate(180deg); opacity: 0.5; border-radius: 40% 60% 50% 50%; }
-            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; border-radius: 50%; }
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+                border-radius: 50%;
+            }
+
+            50% {
+                transform: translateY(-50vh) rotate(180deg);
+                opacity: 0.5;
+                border-radius: 40% 60% 50% 50%;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
         }
 
         .container {
             background: rgba(255, 255, 255, 0.95);
             padding: 40px;
             border-radius: 25px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
             max-width: 800px;
             margin: 20px;
             z-index: 10;
             display: flex;
             flex-direction: column;
-            gap: 25px; /* Added gap for better spacing */
-            overflow-y: auto; /* Allow scrolling within the container */
-            max-height: calc(100vh - 80px); /* Adjust max-height for scrolling, leaving space for body padding */
+            gap: 25px;
+            /* Added gap for better spacing */
+            overflow-y: auto;
+            /* Allow scrolling within the container */
+            max-height: calc(100vh - 80px);
+            /* Adjust max-height for scrolling, leaving space for body padding */
         }
 
         h1 {
             color: #34495e;
             font-size: 2.5rem;
-            margin-bottom: 0px; /* Set to 0 for minimal spacing */
+            margin-bottom: 0px;
+            /* Set to 0 for minimal spacing */
         }
 
         h2 {
@@ -89,7 +153,8 @@
             font-size: 1.8rem;
             margin-top: 25px;
             margin-bottom: 15px;
-            text-align: center; /* Center align for section titles */
+            text-align: center;
+            /* Center align for section titles */
         }
 
         h3 {
@@ -110,77 +175,114 @@
         p {
             color: #5d6d7e;
             font-size: 1.1rem;
-            line-height: 1.5; /* Slightly reduced line-height */
-            margin-bottom: 10px; /* Keep default for general paragraphs */
+            line-height: 1.5;
+            /* Slightly reduced line-height */
+            margin-bottom: 10px;
+            /* Keep default for general paragraphs */
             text-align: left;
         }
 
         #source-intro-text {
-            margin-top: 0px; /* Set to 0 for minimal spacing with h1 */
-            margin-bottom: 25px; 
+            margin-top: 0px;
+            /* Set to 0 for minimal spacing with h1 */
+            margin-bottom: 25px;
         }
 
         .intro-text {
             font-size: 1.2rem;
             font-weight: bold;
             color: #4a69bd;
-            margin-bottom: 15px; /* Reduced margin for intro text */
+            margin-bottom: 15px;
+            /* Reduced margin for intro text */
         }
 
         .source-section {
             border-radius: 15px;
             padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             text-align: left;
-            display: none; /* Hidden by default */
-            transition: background-color 0.3s ease; /* Smooth transition for background */
+            display: none;
+            /* Hidden by default */
+            transition: background-color 0.3s ease;
+            /* Smooth transition for background */
         }
 
         /* Specific colors for source sections */
-        #auditory-source { background-color: #fcf8e3; border: 1px solid #f1c40f; }
-        #visual-source { background-color: #e3f2fd; border: 1px solid #3498db; }
-        #kinesthetic-source { background-color: #f3e5f5; border: 1px solid #9b59b6; }
+        #auditory-source {
+            background-color: #fcf8e3;
+            border: 1px solid #f1c40f;
+        }
+
+        #visual-source {
+            background-color: #e3f2fd;
+            border: 1px solid #3498db;
+        }
+
+        #kinesthetic-source {
+            background-color: #f3e5f5;
+            border: 1px solid #9b59b6;
+        }
 
         .source-section h3 {
             color: #2c3e50;
             font-size: 1.5rem;
             margin-bottom: 15px;
-            border-bottom: 2px solid rgba(0,0,0,0.1);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
             padding-bottom: 10px;
         }
 
         .source-section .reco-item {
             margin-bottom: 20px;
             padding: 18px;
-            background: #ffffff; /* White background for individual items */
+            background: #ffffff;
+            /* White background for individual items */
             border-left: 5px solid;
             border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             transition: transform 0.2s;
         }
 
-        .source-section .reco-item:hover { transform: translateY(-3px); }
+        .source-section .reco-item:hover {
+            transform: translateY(-3px);
+        }
 
         /* Dynamic border colors for reco-items */
-        #auditory-source .reco-item { border-left-color: #f1c40f; }
-        #visual-source .reco-item { border-left-color: #3498db; }
-        #kinesthetic-source .reco-item { border-left-color: #9b59b6; }
+        #auditory-source .reco-item {
+            border-left-color: #f1c40f;
+        }
+
+        #visual-source .reco-item {
+            border-left-color: #3498db;
+        }
+
+        #kinesthetic-source .reco-item {
+            border-left-color: #9b59b6;
+        }
 
         .source-section .reco-item h4 {
             font-size: 1.3rem;
             margin-bottom: 8px;
-            color: #2c3e50; /* Darker color for titles */
+            color: #2c3e50;
+            /* Darker color for titles */
         }
-        
+
         .source-section .reco-item h4 i {
             margin-right: 12px;
             font-size: 1.8rem;
         }
 
         /* Dynamic icon colors for reco-items */
-        #auditory-source .reco-item h4 i { color: #f1c40f; }
-        #visual-source .reco-item h4 i { color: #3498db; }
-        #kinesthetic-source .reco-item h4 i { color: #9b59b6; }
+        #auditory-source .reco-item h4 i {
+            color: #f1c40f;
+        }
+
+        #visual-source .reco-item h4 i {
+            color: #3498db;
+        }
+
+        #kinesthetic-source .reco-item h4 i {
+            color: #9b59b6;
+        }
 
         .source-section .reco-item p {
             font-size: 1rem;
@@ -192,21 +294,24 @@
         .source-section .tips-section {
             margin-top: 30px;
             padding: 20px;
-            background: #ecf0f1; /* Light grey background */
+            background: #ecf0f1;
+            /* Light grey background */
             border-radius: 12px;
             border: 1px dashed #bdc3c7;
             text-align: left;
         }
 
         .source-section .tips-section h4 {
-            font-size: 1.4rem; /* Changed to h4 for consistency */
+            font-size: 1.4rem;
+            /* Changed to h4 for consistency */
             margin-bottom: 12px;
             text-align: center;
             color: #2c3e50;
         }
 
         .source-section .tips-section ul {
-            list-style: none; /* Remove default bullet points */
+            list-style: none;
+            /* Remove default bullet points */
             padding: 0;
             margin: 0;
         }
@@ -216,13 +321,16 @@
             line-height: 1.6;
             color: #5d6d7e;
             margin-bottom: 8px;
-            padding-left: 25px; /* Indent list items */
+            padding-left: 25px;
+            /* Indent list items */
             position: relative;
         }
 
         .source-section .tips-section li::before {
-            content: "\2022"; /* Custom bullet point */
-            color: #2ecc71; /* Green bullet */
+            content: "\2022";
+            /* Custom bullet point */
+            color: #2ecc71;
+            /* Green bullet */
             font-weight: bold;
             display: inline-block;
             width: 1em;
@@ -236,23 +344,27 @@
         }
 
         .source-links a {
-            display: flex; /* Use flex for icon and text alignment */
+            display: flex;
+            /* Use flex for icon and text alignment */
             align-items: center;
             justify-content: center;
             padding: 12px 20px;
             margin-bottom: 10px;
-            background-color: #4a69bd; /* A shade of blue for links */
+            background-color: #4a69bd;
+            /* A shade of blue for links */
             color: white;
             border-radius: 30px;
             text-decoration: none;
             font-weight: bold;
             transition: background-color 0.2s, transform 0.2s;
             text-align: center;
-            gap: 10px; /* Space between icon and text */
+            gap: 10px;
+            /* Space between icon and text */
         }
 
         .source-links a:hover {
-            background-color: #3b5093; /* Darker blue on hover */
+            background-color: #3b5093;
+            /* Darker blue on hover */
             transform: translateY(-2px);
         }
 
@@ -261,13 +373,15 @@
         }
 
         /* Generic source text styling */
-        .container > p:nth-of-type(2), 
-        .container > p:nth-of-type(3), 
+        .container>p:nth-of-type(2),
+        .container>p:nth-of-type(3),
         .container ul {
             text-align: left;
-            padding-left: 20px; /* Indent generic text */
+            padding-left: 20px;
+            /* Indent generic text */
             padding-right: 20px;
         }
+
         .container ul li {
             text-align: left;
             margin-bottom: 5px;
@@ -295,43 +409,256 @@
         #back-to-reco-btn {
             background-color: #7f8c8d;
         }
-        #back-to-reco-btn:hover { background-color: #6d7d7e; transform: translateY(-2px); }
+
+        #back-to-reco-btn:hover {
+            background-color: #6d7d7e;
+            transform: translateY(-2px);
+        }
 
         #tegas-optimal-ai-btn {
-            background-color: #2ecc71; /* A vibrant green */
+            background-color: #2ecc71;
+            /* A vibrant green */
         }
-        #tegas-optimal-ai-btn:hover { background-color: #27ae60; transform: translateY(-2px); }
+
+        #tegas-optimal-ai-btn:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
 
         #mulai-ulang-btn {
-            background-color: #7f8c8d; /* Same as Kembali ke Rekomendasi */
+            background-color: #7f8c8d;
+            /* Same as Kembali ke Rekomendasi */
         }
-        #mulai-ulang-btn:hover { background-color: #6d7d7e; transform: translateY(-2px); }
 
+        #mulai-ulang-btn:hover {
+            background-color: #6d7d7e;
+            transform: translateY(-2px);
+        }
+
+        #download-word-btn {
+            background-color: #27ae60;
+        }
+
+        #download-word-btn:hover {
+            background-color: #229954;
+            transform: translateY(-2px);
+        }
+
+        #download-word-btn i {
+            margin-right: 8px;
+        }
+
+        /* ===========================================
+           RESPONSIVE DESIGN
+           =========================================== */
+
+        /* Small Phones (max-width: 374px) */
+        @media (max-width: 374px) {
+            .container {
+                padding: 12px;
+                margin: 8px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            p,
+            li {
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .tips,
+            .resource-list {
+                padding: 12px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .action-buttons button {
+                font-size: 0.85rem;
+                padding: 10px;
+                min-height: 44px;
+            }
+        }
+
+        /* Standard Phones (375px - 767px) */
+        @media (min-width: 375px) and (max-width: 767px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .tips,
+            .resource-list {
+                padding: 15px;
+            }
+        }
+
+        /* Original Mobile Breakpoint (max-width: 768px) */
         @media (max-width: 768px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto !important;
+            }
+
             .container {
                 padding: 20px;
-                margin: 10px;
-                max-height: calc(100vh - 60px); /* Adjust for smaller screens */
+                margin: 20px auto 100px auto;
+                max-height: none;
+                overflow-y: visible;
             }
+
             h1 {
                 font-size: 2rem;
             }
+
             p {
                 font-size: 1rem;
             }
+
             .action-buttons {
                 flex-direction: column;
             }
+
             .action-buttons button {
                 width: 100%;
+                min-height: 48px;
+                min-width: unset;
+            }
+
+            /* Touch-friendly */
+            button,
+            a {
+                min-height: 44px;
+                touch-action: manipulation;
+            }
+
+            /* Better list spacing */
+            .tips ul,
+            .resource-list ul {
+                padding-left: 20px;
+            }
+
+            .tips ul li,
+            .resource-list ul li {
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Tablet (768px - 1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .container {
+                max-width: 90%;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2.3rem;
+            }
+
+            h2 {
+                font-size: 1.9rem;
+            }
+
+            .action-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .action-buttons button {
+                flex: 1 1 45%;
+                min-width: 180px;
+            }
+        }
+
+        /* Desktop (1024px+) */
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 900px;
+            }
+
+            .action-buttons button {
+                flex: 0 1 auto;
+                min-width: 160px;
+            }
+        }
+
+        /* Landscape Orientation */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .container {
+                margin: 60px auto;
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+                margin-bottom: 10px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+                margin: 12px 0 8px;
+            }
+
+            .tips,
+            .resource-list {
+                padding: 10px;
+                margin-bottom: 12px;
+            }
+
+            .action-buttons {
+                flex-direction: row;
+                padding: 8px;
+                gap: 5px;
+                flex-wrap: wrap;
+            }
+
+            .action-buttons button {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+                min-height: 40px;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="animated-background">
-        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
-        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
     </div>
 
     <div class="container">
@@ -340,9 +667,11 @@
 
         <div id="auditory-source" class="source-section">
             <h2>Selamat Datang di Auditori Learning Hub!</h2>
-            <p class="intro-text">🎵 Dengan kemampuan mendengarmu yang hebat, setiap suara adalah kesempatan untuk belajar!</p>
+            <p class="intro-text">🎵 Dengan kemampuan mendengarmu yang hebat, setiap suara adalah kesempatan untuk
+                belajar!</p>
             <h3>Sumber Belajar untuk Gaya Auditori</h3>
-            <p>Kamu adalah pembelajar auditori yang luar biasa! Kamu memiliki bakat alami untuk belajar melalui suara dan diskusi.</p>
+            <p>Kamu adalah pembelajar auditori yang luar biasa! Kamu memiliki bakat alami untuk belajar melalui suara
+                dan diskusi.</p>
 
             <div class="tips-section">
                 <h4>Tips Belajar:</h4>
@@ -359,10 +688,13 @@
                 <h4>Podcast Edukatif</h4>
                 <p>Podcast yang membahas berbagai topik pembelajaran</p>
                 <div class="source-links">
-                    <a href="https://open.spotify.com/genre/education-podcasts" target="_blank"><i class="fab fa-spotify"></i> Spotify Education</a>
-                    <a href="https://podcasts.apple.com/us/genre/podcasts-education/id1304" target="_blank"><i class="fas fa-podcast"></i> Apple Education Podcasts</a>
+                    <a href="https://open.spotify.com/genre/education-podcasts" target="_blank"><i
+                            class="fab fa-spotify"></i> Spotify Education</a>
+                    <a href="https://podcasts.apple.com/us/genre/podcasts-education/id1304" target="_blank"><i
+                            class="fas fa-podcast"></i> Apple Education Podcasts</a>
                     <a href="https://www.npr.org/sections/education/" target="_blank">NPR Learning</a>
-                    <a href="https://www.google.com/search?q=educational+podcasts" target="_blank">Educational Podcasts</a>
+                    <a href="https://www.google.com/search?q=educational+podcasts" target="_blank">Educational
+                        Podcasts</a>
                 </div>
             </div>
 
@@ -388,12 +720,14 @@
                 </div>
             </div>
         </div>
-        
+
         <div id="visual-source" class="source-section">
             <h2>Selamat Datang di Visual Learning Hub!</h2>
-            <p class="intro-text">🌟 Dengan kekuatan visualmu, kamu bisa mengubah setiap informasi menjadi gambar yang bermakna!</p>
+            <p class="intro-text">🌟 Dengan kekuatan visualmu, kamu bisa mengubah setiap informasi menjadi gambar yang
+                bermakna!</p>
             <h3>Sumber Belajar untuk Gaya Visual</h3>
-            <p>Kamu adalah pembelajar visual yang hebat! Kamu memiliki kemampuan istimewa untuk belajar melalui gambar, diagram, dan visualisasi.</p>
+            <p>Kamu adalah pembelajar visual yang hebat! Kamu memiliki kemampuan istimewa untuk belajar melalui gambar,
+                diagram, dan visualisasi.</p>
 
             <div class="tips-section">
                 <h4>Tips Belajar:</h4>
@@ -410,10 +744,14 @@
                 <h4>YouTube Educational Channels</h4>
                 <p>Channel pendidikan dengan visualisasi menarik</p>
                 <div class="source-links">
-                    <a href="https://www.youtube.com/user/crashcourse" target="_blank"><i class="fab fa-youtube"></i> Crash Course</a>
-                    <a href="https://www.youtube.com/user/khanacademy" target="_blank"><i class="fab fa-youtube"></i> Khan Academy</a>
-                    <a href="https://www.youtube.com/user/TEDEducation" target="_blank"><i class="fab fa-youtube"></i> TED-Ed</a>
-                    <a href="https://www.youtube.com/user/KurzgesagtInANutshell" target="_blank"><i class="fab fa-youtube"></i> Kurzgesagt</a>
+                    <a href="https://www.youtube.com/user/crashcourse" target="_blank"><i class="fab fa-youtube"></i>
+                        Crash Course</a>
+                    <a href="https://www.youtube.com/user/khanacademy" target="_blank"><i class="fab fa-youtube"></i>
+                        Khan Academy</a>
+                    <a href="https://www.youtube.com/user/TEDEducation" target="_blank"><i class="fab fa-youtube"></i>
+                        TED-Ed</a>
+                    <a href="https://www.youtube.com/user/KurzgesagtInANutshell" target="_blank"><i
+                            class="fab fa-youtube"></i> Kurzgesagt</a>
                 </div>
             </div>
 
@@ -442,9 +780,11 @@
 
         <div id="kinesthetic-source" class="source-section">
             <h2>Selamat Datang di Kinestetik Learning Hub!</h2>
-            <p class="intro-text">💪 Dengan energi dan semangat bergerakmu, kamu bisa mengubah setiap aktivitas menjadi pembelajaran!</p>
+            <p class="intro-text">💪 Dengan energi dan semangat bergerakmu, kamu bisa mengubah setiap aktivitas menjadi
+                pembelajaran!</p>
             <h3>Sumber Belajar untuk Gaya Kinestetik</h3>
-            <p>Kamu adalah pembelajar kinestetik yang dinamis! Kamu memiliki keunggulan dalam belajar melalui gerakan dan pengalaman langsung.</p>
+            <p>Kamu adalah pembelajar kinestetik yang dinamis! Kamu memiliki keunggulan dalam belajar melalui gerakan
+                dan pengalaman langsung.</p>
 
             <div class="tips-section">
                 <h4>Tips Belajar:</h4>
@@ -464,7 +804,8 @@
                     <a href="https://www.duolingo.com/" target="_blank"><i class="fas fa-globe"></i> Duolingo</a>
                     <a href="https://kahoot.com/" target="_blank"><i class="fas fa-gamepad"></i> Kahoot!</a>
                     <a href="https://quizlet.com/" target="_blank"><i class="fas fa-question-circle"></i> Quizlet</a>
-                    <a href="https://education.minecraft.net/" target="_blank"><i class="fas fa-cube"></i> Minecraft Education</a>
+                    <a href="https://education.minecraft.net/" target="_blank"><i class="fas fa-cube"></i> Minecraft
+                        Education</a>
                 </div>
             </div>
 
@@ -472,10 +813,12 @@
                 <h4>DIY Project Platforms</h4>
                 <p>Platform untuk proyek pembelajaran hands-on</p>
                 <div class="source-links">
-                    <a href="https://www.instructables.com/" target="_blank"><i class="fas fa-tools"></i> Instructables</a>
+                    <a href="https://www.instructables.com/" target="_blank"><i class="fas fa-tools"></i>
+                        Instructables</a>
                     <a href="https://www.diy.org/" target="_blank"><i class="fas fa-wrench"></i> DIY.org</a>
                     <a href="https://makerkids.com/" target="_blank"><i class="fas fa-robot"></i> Maker Kids</a>
-                    <a href="https://www.sciencebuddies.org/" target="_blank"><i class="fas fa-flask"></i> Science Buddies</a>
+                    <a href="https://www.sciencebuddies.org/" target="_blank"><i class="fas fa-flask"></i> Science
+                        Buddies</a>
                 </div>
             </div>
 
@@ -483,14 +826,16 @@
                 <h4>Virtual Labs</h4>
                 <p>Laboratorium virtual untuk eksperimen</p>
                 <div class="source-links">
-                    <a href="https://phet.colorado.edu/" target="_blank"><i class="fas fa-vial"></i> PhET Interactive Simulations</a>
+                    <a href="https://phet.colorado.edu/" target="_blank"><i class="fas fa-vial"></i> PhET Interactive
+                        Simulations</a>
                     <a href="https://www.labster.com/" target="_blank"><i class="fas fa-dna"></i> Labster</a>
-                    <a href="https://www.hhmi.org/biointeractive/virtual-biology-lab" target="_blank"><i class="fas fa-microscope"></i> Virtual Biology Lab</a>
+                    <a href="https://www.hhmi.org/biointeractive/virtual-biology-lab" target="_blank"><i
+                            class="fas fa-microscope"></i> Virtual Biology Lab</a>
                     <a href="https://chemcollective.org/" target="_blank"><i class="fas fa-atom"></i> ChemCollective</a>
                 </div>
             </div>
         </div>
-        
+
         <p>Informasi mengenai gaya belajar ini didasarkan pada berbagai teori pendidikan dan psikologi belajar.</p>
         <p>Sumber utama yang digunakan meliputi: </p>
         <ul>
@@ -500,12 +845,22 @@
         </ul>
         <div class="action-buttons">
             <button id="back-to-reco-btn" onclick="window.history.back()">Kembali ke Rekomendasi</button>
-            <button id="tegas-optimal-ai-btn" onclick="window.open('https://wampiaigayabelajar.netlify.app/', '_blank')">Tegas Optimal Ai Belajar</button>
-            <button id="mulai-ulang-btn" onclick="sessionStorage.clear(); window.location.href = 'index.html'">Mulai Ulang</button>
+            <button id="download-word-btn" onclick="downloadSumberWord()"><i class="fas fa-download"></i> Download
+                Word</button>
+            <button id="tegas-optimal-ai-btn"
+                onclick="window.open('https://wampiaigayabelajar.netlify.app/', '_blank')">Tegas Optimal Ai
+                Belajar</button>
+            <button id="mulai-ulang-btn" onclick="sessionStorage.clear(); window.location.href = 'index.html'">Mulai
+                Ulang</button>
         </div>
     </div>
+
+    <!-- Libraries for Word Document Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const urlParams = new URLSearchParams(window.location.search);
             const dominantStyle = urlParams.get('style');
             const playerName = urlParams.get('name');
@@ -525,7 +880,7 @@
                 sourceTitle.innerText = "Sumber Informasi Gaya Belajar";
                 sourceIntroText.innerText = `Berikut adalah sumber-sumber terkait gaya belajar ${dominantStyle || 'umum'}:`;
             }
-            
+
             // Display relevant sections based on dominant style
             const styles = dominantStyle ? dominantStyle.split('/') : [];
 
@@ -543,7 +898,7 @@
             if (styles.includes('Kinestetik')) {
                 kinestheticSourceSection.style.display = 'block';
             }
-            
+
             // If no specific style sections are displayed, show generic source text
             if (!styles.includes('Auditori') && !styles.includes('Visual') && !styles.includes('Kinestetik')) {
                 document.querySelector('.container > p:nth-of-type(2)').style.display = 'block';
@@ -552,10 +907,338 @@
             }
 
             // Ensure back button preserves style and name parameters
-            backToRecoBtn.onclick = function() {
+            backToRecoBtn.onclick = function () {
                 window.location.href = `rekomendasi.html?style=${dominantStyle || ''}&name=${playerName || ''}`;
             };
         });
+
+        // Function to download learning resources as colorful Word document
+        async function downloadSumberWord() {
+            const { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, AlignmentType, WidthType, BorderStyle, ShadingType, HeadingLevel } = docx;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const playerName = urlParams.get('name') || 'Siswa';
+            const dominantStyle = urlParams.get('style') || 'Umum';
+
+            const today = new Date();
+            const tanggal = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+
+            const children = [];
+
+            // Header Section
+            children.push(
+                new Paragraph({
+                    text: "SUMBER BELAJAR",
+                    heading: HeadingLevel.HEADING_1,
+                    alignment: AlignmentType.CENTER,
+                    spacing: { after: 400 },
+                    shading: { type: ShadingType.SOLID, color: "4CAF50", fill: "4CAF50" }
+                }),
+                new Paragraph({
+                    text: `Nama: ${playerName}`,
+                    spacing: { after: 100 }
+                }),
+                new Paragraph({
+                    text: `Gaya Belajar: ${dominantStyle}`,
+                    spacing: { after: 100 },
+                    bold: true
+                }),
+                new Paragraph({
+                    text: `Tanggal: ${tanggal}`,
+                    spacing: { after: 300 }
+                })
+            );
+
+            const styles = dominantStyle ? dominantStyle.split('/') : [];
+
+            // Visual Learning Resources
+            if (styles.includes('Visual')) {
+                children.push(
+                    new Paragraph({
+                        text: "SUMBER BELAJAR GAYA VISUAL",
+                        heading: HeadingLevel.HEADING_2,
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 300, after: 200 },
+                        shading: { type: ShadingType.SOLID, color: "2196F3", fill: "2196F3" }
+                    }),
+                    new Paragraph({
+                        text: "Tips Belajar Visual",
+                        heading: HeadingLevel.HEADING_3,
+                        spacing: { before: 200, after: 100 },
+                        shading: { type: ShadingType.SOLID, color: "E3F2FD", fill: "E3F2FD" }
+                    }),
+                    new Paragraph({ text: "✓ Buatlah mind mapping untuk setiap topik baru yang kamu pelajari", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Gunakan highlighter warna-warni untuk menandai poin penting", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Tempel poster atau infografis di dinding kamarmu", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Rekam penjelasan guru dalam bentuk sketsa atau diagram", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Buat flashcard dengan gambar dan warna menarik", spacing: { after: 200 } })
+                );
+
+                const visualResources = [
+                    { kategori: "Video Pembelajaran", platform: "Crash Course", deskripsi: "Channel pendidikan dengan animasi berkualitas tinggi" },
+                    { kategori: "Video Pembelajaran", platform: "Khan Academy", deskripsi: "Tutorial video untuk berbagai mata pelajaran" },
+                    { kategori: "Video Pembelajaran", platform: "TED-Ed", deskripsi: "Video animasi edukatif yang menarik" },
+                    { kategori: "Mind Mapping", platform: "MindMeister", deskripsi: "Aplikasi untuk membuat peta pikiran digital" },
+                    { kategori: "Mind Mapping", platform: "XMind", deskripsi: "Software mind mapping profesional" },
+                    { kategori: "Mind Mapping", platform: "Coggle", deskripsi: "Tool mind mapping online gratis" },
+                    { kategori: "Visual Tools", platform: "Canva Education", deskripsi: "Platform desain untuk membuat materi visual" },
+                    { kategori: "Visual Tools", platform: "Prezi", deskripsi: "Presentasi dinamis berbasis zoom" },
+                    { kategori: "Visual Tools", platform: "Piktochart", deskripsi: "Membuat infografis dengan mudah" }
+                ];
+
+                const visualTable = new Table({
+                    width: { size: 100, type: WidthType.PERCENTAGE },
+                    rows: [
+                        new TableRow({
+                            children: [
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Kategori", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "2196F3", fill: "2196F3" },
+                                    width: { size: 30, type: WidthType.PERCENTAGE }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Platform", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "2196F3", fill: "2196F3" },
+                                    width: { size: 30, type: WidthType.PERCENTAGE }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Deskripsi", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "2196F3", fill: "2196F3" },
+                                    width: { size: 40, type: WidthType.PERCENTAGE }
+                                })
+                            ]
+                        }),
+                        ...visualResources.map(res => new TableRow({
+                            children: [
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.kategori })],
+                                    shading: { type: ShadingType.SOLID, color: "E3F2FD", fill: "E3F2FD" }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.platform, bold: true })],
+                                    shading: { type: ShadingType.SOLID, color: "F5F5F5", fill: "F5F5F5" }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.deskripsi })],
+                                    shading: { type: ShadingType.SOLID, color: "FFFFFF", fill: "FFFFFF" }
+                                })
+                            ]
+                        }))
+                    ]
+                });
+
+                children.push(visualTable);
+            }
+
+            // Auditory Learning Resources
+            if (styles.includes('Auditori')) {
+                children.push(
+                    new Paragraph({
+                        text: "SUMBER BELAJAR GAYA AUDITORI",
+                        heading: HeadingLevel.HEADING_2,
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 400, after: 200 },
+                        shading: { type: ShadingType.SOLID, color: "FBC02D", fill: "FBC02D" }
+                    }),
+                    new Paragraph({
+                        text: "Tips Belajar Auditori",
+                        heading: HeadingLevel.HEADING_3,
+                        spacing: { before: 200, after: 100 },
+                        shading: { type: ShadingType.SOLID, color: "FFF9C4", fill: "FFF9C4" }
+                    }),
+                    new Paragraph({ text: "✓ Rekam dirimu membaca materi pelajaran", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Ikuti atau buat kelompok diskusi", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Jelaskan konsep yang kamu pelajari kepada orang lain", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Gunakan musik atau ritme untuk mengingat informasi", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Buat jingle atau lagu dari materi yang dipelajari", spacing: { after: 200 } })
+                );
+
+                const auditoryResources = [
+                    { kategori: "Podcast", platform: "Spotify Education", deskripsi: "Berbagai podcast edukatif untuk semua topik" },
+                    { kategori: "Podcast", platform: "Apple Education Podcasts", deskripsi: "Koleksi podcast pembelajaran" },
+                    { kategori: "Audiobook", platform: "Audible Education", deskripsi: "Buku audio untuk pembelajaran" },
+                    { kategori: "Audiobook", platform: "Storytel", deskripsi: "Platform audiobook dengan konten edukatif" },
+                    { kategori: "Audiobook", platform: "Google Audiobooks", deskripsi: "Buku audio dari Google Play" },
+                    { kategori: "Discussion Forum", platform: "Brainly", deskripsi: "Forum tanya jawab pelajaran" },
+                    { kategori: "Discussion Forum", platform: "Quora Education", deskripsi: "Platform diskusi berbagai topik pendidikan" },
+                    { kategori: "Discussion Forum", platform: "Reddit Education", deskripsi: "Komunitas diskusi pendidikan" }
+                ];
+
+                const auditoryTable = new Table({
+                    width: { size: 100, type: WidthType.PERCENTAGE },
+                    rows: [
+                        new TableRow({
+                            children: [
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Kategori", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "FBC02D", fill: "FBC02D" },
+                                    width: { size: 30, type: WidthType.PERCENTAGE }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Platform", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "FBC02D", fill: "FBC02D" },
+                                    width: { size: 30, type: WidthType.PERCENTAGE }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Deskripsi", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "FBC02D", fill: "FBC02D" },
+                                    width: { size: 40, type: WidthType.PERCENTAGE }
+                                })
+                            ]
+                        }),
+                        ...auditoryResources.map(res => new TableRow({
+                            children: [
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.kategori })],
+                                    shading: { type: ShadingType.SOLID, color: "FFF9C4", fill: "FFF9C4" }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.platform, bold: true })],
+                                    shading: { type: ShadingType.SOLID, color: "F5F5F5", fill: "F5F5F5" }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.deskripsi })],
+                                    shading: { type: ShadingType.SOLID, color: "FFFFFF", fill: "FFFFFF" }
+                                })
+                            ]
+                        }))
+                    ]
+                });
+
+                children.push(auditoryTable);
+            }
+
+            // Kinesthetic Learning Resources
+            if (styles.includes('Kinestetik')) {
+                children.push(
+                    new Paragraph({
+                        text: "SUMBER BELAJAR GAYA KINESTETIK",
+                        heading: HeadingLevel.HEADING_2,
+                        alignment: AlignmentType.CENTER,
+                        spacing: { before: 400, after: 200 },
+                        shading: { type: ShadingType.SOLID, color: "9C27B0", fill: "9C27B0" }
+                    }),
+                    new Paragraph({
+                        text: "Tips Belajar Kinestetik",
+                        heading: HeadingLevel.HEADING_3,
+                        spacing: { before: 200, after: 100 },
+                        shading: { type: ShadingType.SOLID, color: "F3E5F5", fill: "F3E5F5" }
+                    }),
+                    new Paragraph({ text: "✓ Lakukan eksperimen dan proyek praktis", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Gunakan gerakan tubuh saat menghafal", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Ambil jeda aktif di antara sesi belajar", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Buat model atau diorama untuk topik yang dipelajari", spacing: { after: 80 } }),
+                    new Paragraph({ text: "✓ Ikuti workshop atau kelas praktek", spacing: { after: 200 } })
+                );
+
+                const kinestheticResources = [
+                    { kategori: "Interactive Apps", platform: "Duolingo", deskripsi: "Pembelajaran interaktif bahasa" },
+                    { kategori: "Interactive Apps", platform: "Kahoot!", deskripsi: "Game kuis interaktif" },
+                    { kategori: "Interactive Apps", platform: "Quizlet", deskripsi: "Flashcard dan game pembelajaran" },
+                    { kategori: "Interactive Apps", platform: "Minecraft Education", deskripsi: "Belajar melalui game building" },
+                    { kategori: "DIY Projects", platform: "Instructables", deskripsi: "Panduan proyek hands-on" },
+                    { kategori: "DIY Projects", platform: "DIY.org", deskripsi: "Platform proyek kreatif untuk anak" },
+                    { kategori: "DIY Projects", platform: "Science Buddies", deskripsi: "Proyek sains praktis" },
+                    { kategori: "Virtual Labs", platform: "PhET Interactive Simulations", deskripsi: "Simulasi sains interaktif" },
+                    { kategori: "Virtual Labs", platform: "Labster", deskripsi: "Lab virtual untuk eksperimen" }
+                ];
+
+                const kinestheticTable = new Table({
+                    width: { size: 100, type: WidthType.PERCENTAGE },
+                    rows: [
+                        new TableRow({
+                            children: [
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Kategori", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "9C27B0", fill: "9C27B0" },
+                                    width: { size: 30, type: WidthType.PERCENTAGE }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Platform", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "9C27B0", fill: "9C27B0" },
+                                    width: { size: 30, type: WidthType.PERCENTAGE }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: "Deskripsi", bold: true, alignment: AlignmentType.CENTER })],
+                                    shading: { type: ShadingType.SOLID, color: "9C27B0", fill: "9C27B0" },
+                                    width: { size: 40, type: WidthType.PERCENTAGE }
+                                })
+                            ]
+                        }),
+                        ...kinestheticResources.map(res => new TableRow({
+                            children: [
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.kategori })],
+                                    shading: { type: ShadingType.SOLID, color: "F3E5F5", fill: "F3E5F5" }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.platform, bold: true })],
+                                    shading: { type: ShadingType.SOLID, color: "F5F5F5", fill: "F5F5F5" }
+                                }),
+                                new TableCell({
+                                    children: [new Paragraph({ text: res.deskripsi })],
+                                    shading: { type: ShadingType.SOLID, color: "FFFFFF", fill: "FFFFFF" }
+                                })
+                            ]
+                        }))
+                    ]
+                });
+
+                children.push(kinestheticTable);
+            }
+
+            // References Section
+            children.push(
+                new Paragraph({
+                    text: "REFERENSI TEORI GAYA BELAJAR",
+                    heading: HeadingLevel.HEADING_2,
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 400, after: 200 },
+                    shading: { type: ShadingType.SOLID, color: "607D8B", fill: "607D8B" }
+                }),
+                new Paragraph({
+                    text: "• Model VARK oleh Neil Fleming (Visual, Aural, Read/Write, Kinesthetic)",
+                    spacing: { after: 100 }
+                }),
+                new Paragraph({
+                    text: "• Teori Kecerdasan Majemuk (Multiple Intelligences) oleh Howard Gardner",
+                    spacing: { after: 100 }
+                }),
+                new Paragraph({
+                    text: "• Penelitian dan literatur tentang gaya belajar dari berbagai institusi pendidikan",
+                    spacing: { after: 200 }
+                }),
+
+                // Footer
+                new Paragraph({
+                    text: "────────────────────────────────────────",
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 400, after: 100 }
+                }),
+                new Paragraph({
+                    text: "Dokumen ini dibuat dengan TEGAS OPTIMAL",
+                    alignment: AlignmentType.CENTER,
+                    bold: true
+                }),
+                new Paragraph({
+                    text: "Aplikasi Analisis Gaya Belajar",
+                    alignment: AlignmentType.CENTER,
+                    spacing: { after: 100 }
+                })
+            );
+
+            // Create and download document
+            const doc = new Document({
+                sections: [{
+                    properties: {},
+                    children: children
+                }]
+            });
+
+            const blob = await Packer.toBlob(doc);
+            saveAs(blob, `SumberBelajar_${dominantStyle}_${playerName}_${tanggal}.docx`);
+        }
     </script>
 </body>
-</html> 
+
+</html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         :root {
-            --p1-color: #e74c3c; /* Merah */
+            --p1-color: #e74c3c;
+            /* Merah */
             --p1-bg: #fadbd8;
-            --p2-color: #3498db; /* Biru */
+            --p2-color: #3498db;
+            /* Biru */
             --p2-bg: #d6eaf8;
-            --track-bg: #d6402e; /* Merah Bata Stadion Atletik */
-            --line-color: #ffffff; /* Garis Putih Jelas */
+            --track-bg: #d6402e;
+            /* Merah Bata Stadion Atletik */
+            --line-color: #ffffff;
+            /* Garis Putih Jelas */
             --text-color: #2c3e50;
         }
 
@@ -28,6 +33,7 @@
             height: 100vh;
             width: 100vw;
             overflow: hidden;
+            /* Desktop - no scroll for game screen */
             display: flex;
             flex-direction: column;
             position: relative;
@@ -47,11 +53,19 @@
             background-size: 400% 400%;
             animation: gradient-shift 15s ease infinite;
         }
-        
+
         @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         .circle {
@@ -64,20 +78,72 @@
             filter: blur(5px);
         }
 
-        .circle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 12s; background: rgba(255, 255, 255, 0.3); }
-        .circle:nth-child(2) { width: 120px; height: 120px; left: 25%; animation-duration: 16s; background: rgba(255, 255, 255, 0.4); animation-delay: 2s; }
-        .circle:nth-child(3) { width: 60px; height: 60px; left: 40%; animation-duration: 10s; background: rgba(255, 255, 255, 0.3); animation-delay: 4s; }
-        .circle:nth-child(4) { width: 100px; height: 100px; left: 60%; animation-duration: 18s; background: rgba(255, 255, 255, 0.4); }
-        .circle:nth-child(5) { width: 70px; height: 70px; left: 75%; animation-duration: 14s; background: rgba(255, 255, 255, 0.3); animation-delay: 3s; }
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-duration: 12s;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 25%;
+            animation-duration: 16s;
+            background: rgba(255, 255, 255, 0.4);
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 40%;
+            animation-duration: 10s;
+            background: rgba(255, 255, 255, 0.3);
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            left: 60%;
+            animation-duration: 18s;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .circle:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            left: 75%;
+            animation-duration: 14s;
+            background: rgba(255, 255, 255, 0.3);
+            animation-delay: 3s;
+        }
 
         @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; border-radius: 50%; }
-            50% { transform: translateY(-50vh) rotate(180deg); opacity: 0.5; border-radius: 40% 60% 50% 50%; }
-            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; border-radius: 50%; }
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+                border-radius: 50%;
+            }
+
+            50% {
+                transform: translateY(-50vh) rotate(180deg);
+                opacity: 0.5;
+                border-radius: 40% 60% 50% 50%;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
         }
-        
+
         /* --- DASHBOARD / LOGIN SCREEN CONTAINER --- */
-        #main-dashboard, #login-screen {
+        #main-dashboard,
+        #login-screen {
             position: absolute;
             top: 0;
             left: 0;
@@ -89,38 +155,42 @@
             justify-content: center;
             align-items: center;
             padding: 15px;
-            background: none; 
+            background: none;
         }
-        
-        #login-screen { display: none; } 
+
+        #login-screen {
+            display: none;
+        }
 
         .login-container {
             background: rgba(255, 255, 255, 0.95);
-            padding: 30px 40px; 
-            border-radius: 25px; 
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2); 
+            padding: 30px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
             width: 100%;
-            max-width: 600px; 
+            max-width: 600px;
             display: flex;
             flex-direction: column;
             gap: 20px;
             max-height: 95vh;
             overflow-y: auto;
             text-align: center;
-            border: 1px solid rgba(0,0,0,0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
         }
-        
+
         /* DASHBOARD UTAMA (LOMBA LARI) */
         .dashboard-header {
-            color: #1e3a50; 
+            color: #1e3a50;
         }
-        .dashboard-header h1 { 
-            font-size: 3.5rem; 
-            margin-bottom: 5px; 
+
+        .dashboard-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
             font-weight: 800;
             letter-spacing: 2px;
             color: #34495e;
         }
+
         .dashboard-header .subtitle {
             font-size: 1rem;
             color: #5d6d7e;
@@ -128,8 +198,9 @@
             max-width: 400px;
             margin: 0 auto;
         }
+
         .dashboard-header i.fa-running {
-            color: #e67e22; 
+            color: #e67e22;
             font-size: 3rem;
             margin-bottom: 10px;
             transform: rotate(0deg);
@@ -142,6 +213,7 @@
             gap: 30px;
             margin-top: 30px;
         }
+
         .mode-selection button {
             display: flex;
             flex-direction: column;
@@ -154,32 +226,45 @@
             border-radius: 15px;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
         }
-        .mode-selection button:hover { 
-            transform: translateY(-5px); 
-            box-shadow: 0 8px 15px rgba(0,0,0,0.2); 
+
+        .mode-selection button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
             border-color: #3498db;
         }
+
         .mode-selection button i {
             font-size: 3rem;
             margin-bottom: 10px;
         }
+
         .mode-selection button .mode-text {
             font-size: 1.1rem;
             font-weight: bold;
             color: #333;
         }
+
         .mode-selection button .mode-tagline {
             font-size: 0.8rem;
             color: #777;
         }
 
-        #btn-2-player i { color: #f1c40f; }
-        #btn-4-player i { color: #2ecc71; }
+        #btn-2-player i {
+            color: #f1c40f;
+        }
+
+        #btn-4-player i {
+            color: #2ecc71;
+        }
 
         /* REGISTRATION FORM STYLES */
-        h2 { margin: 0 0 10px 0; color: var(--text-color); font-size: 1.5rem; }
+        h2 {
+            margin: 0 0 10px 0;
+            color: var(--text-color);
+            font-size: 1.5rem;
+        }
 
         .topic-grid {
             display: grid;
@@ -190,8 +275,8 @@
         }
 
         .identity-section {
-            background: linear-gradient(145deg, #fff9c4 0%, #ffcc80 100%); 
-            padding: 15px; 
+            background: linear-gradient(145deg, #fff9c4 0%, #ffcc80 100%);
+            padding: 15px;
             border-radius: 8px;
             border: 1px solid #e9ecef;
             display: flex;
@@ -200,7 +285,10 @@
             text-align: left;
         }
 
-        .school-row { display: flex; gap: 10px; }
+        .school-row {
+            display: flex;
+            gap: 10px;
+        }
 
         .players-grid-input {
             display: grid;
@@ -208,10 +296,21 @@
             gap: 10px;
         }
 
-        .input-group { display: flex; flex-direction: column; flex: 1; }
-        .input-group label { font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; color: #34495e; }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
 
-        input, select {
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: #34495e;
+        }
+
+        input,
+        select {
             width: 100%;
             padding: 8px;
             border: 1px solid #ccc;
@@ -228,10 +327,20 @@
             gap: 3px;
         }
 
-        .p1-box { background-color: var(--p1-bg); border: 1px solid var(--p1-color); }
-        .p2-box { background-color: var(--p2-bg); border: 1px solid var(--p2-color); }
+        .p1-box {
+            background-color: var(--p1-bg);
+            border: 1px solid var(--p1-color);
+        }
 
-        .player-input-box label { font-weight: bold; font-size: 0.85rem; }
+        .p2-box {
+            background-color: var(--p2-bg);
+            border: 1px solid var(--p2-color);
+        }
+
+        .player-input-box label {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
 
         #start-btn {
             margin-top: 5px;
@@ -247,11 +356,19 @@
             opacity: 0.5;
             pointer-events: none;
             transition: all 0.2s;
-            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
         }
-        #start-btn.active { opacity: 1; pointer-events: all; transform: translateY(-2px); }
-        .player-input-box.hidden { display: none; }
-        
+
+        #start-btn.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(-2px);
+        }
+
+        .player-input-box.hidden {
+            display: none;
+        }
+
         #back-to-menu {
             margin-top: 10px;
             background: #e0e0e0;
@@ -262,8 +379,9 @@
             font-size: 0.9rem;
             cursor: pointer;
             transition: background 0.2s;
-            width: 100%; 
+            width: 100%;
         }
+
         #back-to-menu:hover {
             background: #d4d4d4;
         }
@@ -278,52 +396,58 @@
 
         /* LINTASAN BALAP LARI (Running Track Style) */
         .race-track-area {
-            height: 65%; 
-            background-color: var(--track-bg); 
-            background-image: 
-                repeating-linear-gradient(90deg, transparent 0, transparent 50px, rgba(255,255,255,0.05) 50px, rgba(255,255,255,0.05) 52px),
-                repeating-linear-gradient(0deg, transparent 0, transparent 50px, rgba(0,0,0,0.02) 50px, rgba(0,0,0,0.02) 52px);
-            
+            height: 65%;
+            background-color: var(--track-bg);
+            background-image:
+                repeating-linear-gradient(90deg, transparent 0, transparent 50px, rgba(255, 255, 255, 0.05) 50px, rgba(255, 255, 255, 0.05) 52px),
+                repeating-linear-gradient(0deg, transparent 0, transparent 50px, rgba(0, 0, 0, 0.02) 50px, rgba(0, 0, 0, 0.02) 52px);
+
             position: relative;
             display: flex;
             flex-direction: column;
-            justify-content: space-evenly; /* Distribusi merata antar pelari */
+            justify-content: space-evenly;
+            /* Distribusi merata antar pelari */
             padding: 20px 0;
             overflow: hidden;
             border-top: 5px solid white;
             border-bottom: 5px solid white;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
         }
 
         /* Mode 2 Pemain: Kembali ke jalur normal (tidak tumpang tindih) */
         .race-track-area.two-player {
-            justify-content: space-evenly; 
-            gap: 0; 
+            justify-content: space-evenly;
+            gap: 0;
         }
-        
+
         /* Tinggi jalur dikembalikan normal untuk jarak */
         .race-track-area.two-player .track-lane {
-            height: 25%; 
-            border-top: 3px solid var(--line-color); 
+            height: 25%;
+            border-top: 3px solid var(--line-color);
             border-bottom: 3px solid var(--line-color);
         }
+
         .track-lane {
             position: relative;
-            height: 20%; /* Cukup lebar untuk 4 jalur */
+            height: 20%;
+            /* Cukup lebar untuk 4 jalur */
             width: 100%;
-            border-top: 3px solid var(--line-color); 
-            border-bottom: 3px solid var(--line-color); 
+            border-top: 3px solid var(--line-color);
+            border-bottom: 3px solid var(--line-color);
             display: flex;
             align-items: center;
         }
-        .track-lane.hidden { display: none; }
+
+        .track-lane.hidden {
+            display: none;
+        }
 
         /* Nomor Jalur */
         .lane-number {
             position: absolute;
-            left: 2%; 
+            left: 2%;
             font-size: 3rem;
-            color: rgba(255,255,255,0.4);
+            color: rgba(255, 255, 255, 0.4);
             font-weight: 900;
             font-family: 'Arial Black', sans-serif;
             z-index: 0;
@@ -333,18 +457,21 @@
         /* Garis Start - DIPINDAH KE PALING KIRI */
         .start-line {
             position: absolute;
-            left: 0%; /* Paling kiri */
+            left: 0%;
+            /* Paling kiri */
             top: 0;
             bottom: 0;
             width: 8px;
             background-color: white;
             z-index: 1;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
         }
+
         /* Teks Start - DIPINDAH AGAR BERADA DI DEPAN GARIS */
         .start-text {
             position: absolute;
-            left: 3%; /* Setelah garis start 0% */
+            left: 3%;
+            /* Setelah garis start 0% */
             top: 50%;
             transform: translateY(-50%) rotate(-90deg);
             color: white;
@@ -352,7 +479,7 @@
             letter-spacing: 3px;
             font-size: 2rem;
             opacity: 0.9;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
         }
 
         /* Garis Finish */
@@ -366,33 +493,36 @@
             z-index: 1;
             border-left: 3px solid white;
             border-right: 3px solid white;
-            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
         }
 
         .bike {
             position: absolute;
-            left: 4%; /* Posisi awal setelah garis start */
-            width: 120px; 
+            left: 4%;
+            /* Posisi awal setelah garis start */
+            width: 120px;
             height: 100px;
             transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 2;
-            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5));
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
         }
+
         .bike img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
-        
+
         /* QUIZ AREA (35% LAYAR - BERJAJAR 4 KOLOM) */
         .quiz-area {
-            height: 35%; 
+            height: 35%;
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             gap: 4px;
             padding: 5px;
             background-color: #ecf0f1;
         }
+
         .quiz-area.two-player {
             grid-template-columns: 1fr 1fr;
         }
@@ -412,16 +542,26 @@
             border: 2px solid transparent;
             background: white;
         }
-        .player-zone.hidden { display: none; }
 
-        .zone-p1 { background-color: var(--p1-bg); border-color: var(--p1-color); }
-        .zone-p2 { background-color: var(--p2-bg); border-color: var(--p2-color); }
+        .player-zone.hidden {
+            display: none;
+        }
+
+        .zone-p1 {
+            background-color: var(--p1-bg);
+            border-color: var(--p1-color);
+        }
+
+        .zone-p2 {
+            background-color: var(--p2-bg);
+            border-color: var(--p2-color);
+        }
 
         .player-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255,255,255,0.8);
+            background: rgba(255, 255, 255, 0.8);
             padding: 2px 4px;
             border-radius: 3px;
             margin-bottom: 2px;
@@ -429,26 +569,36 @@
             color: #333;
             font-weight: bold;
         }
-        .p-name { text-transform: uppercase; max-width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .p-stats { font-size: 0.7rem; }
+
+        .p-name {
+            text-transform: uppercase;
+            max-width: 50%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .p-stats {
+            font-size: 0.7rem;
+        }
 
         .question-box {
             background: white;
             padding: 5px;
             border-radius: 4px;
-            flex-grow: 1; 
+            flex-grow: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             margin-bottom: 4px;
-            box-shadow: inset 0 0 3px rgba(0,0,0,0.1);
+            box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
             font-size: 0.9rem;
             font-weight: 700;
             line-height: 1.2;
-            overflow-y: auto; 
+            overflow-y: auto;
             color: #2c3e50;
-            min-height: 0; 
+            min-height: 0;
         }
 
         .options-grid {
@@ -474,39 +624,86 @@
             transition: background 0.2s;
             min-height: 30px;
         }
+
         .option-btn.disabled {
             pointer-events: none;
             opacity: 0.7;
         }
-        .option-btn:active { background-color: #ddd; }
+
+        .option-btn:active {
+            background-color: #ddd;
+        }
+
         .option-btn.selected-answer {
-            background-color: #2ecc71; /* Green for correct answer */
+            background-color: #2ecc71;
+            /* Green for correct answer */
             color: white;
             border-color: #27ae60;
         }
 
-        .correct-feedback { background-color: #2ecc71 !important; color: white !important; border-color: #27ae60 !important; }
-        .wrong-feedback { background-color: #e74c3c !important; color: white !important; border-color: #c0392b !important; animation: shake 0.3s; }
+        .correct-feedback {
+            background-color: #2ecc71 !important;
+            color: white !important;
+            border-color: #27ae60 !important;
+        }
+
+        .wrong-feedback {
+            background-color: #e74c3c !important;
+            color: white !important;
+            border-color: #c0392b !important;
+            animation: shake 0.3s;
+        }
 
         @keyframes shake {
-            0% { transform: translateX(0); }
-            25% { transform: translateX(-3px); }
-            75% { transform: translateX(3px); }
-            100% { transform: translateX(0); }
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-3px);
+            }
+
+            75% {
+                transform: translateX(3px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
         }
 
         #result-screen {
             display: none;
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9); z-index: 200; color: white;
-            flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
         }
-        #winner-text { font-size: 3rem; margin-bottom: 20px; color: #f1c40f; }
-        #loading-msg { margin-top: 10px; font-size: 0.9rem; color: #bdc3c7; }
+
+        #winner-text {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+
+        #loading-msg {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
 
         /* Styles for two-player results summary */
         #two-player-results-container {
-            display: none; /* Hidden by default, shown for 2 players */
+            display: none;
+            /* Hidden by default, shown for 2 players */
             flex-direction: row;
             justify-content: center;
             gap: 20px;
@@ -518,34 +715,43 @@
             background: rgba(255, 255, 255, 0.9);
             padding: 20px;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             text-align: center;
             color: #2c3e50;
             width: 100%;
-            max-width: 350px; /* Max width for each player box */
+            max-width: 350px;
+            /* Max width for each player box */
             display: flex;
             flex-direction: column;
             gap: 10px;
             border: 2px solid transparent;
         }
 
-        .player-summary-box.p1-border { border-color: var(--p1-color); }
-        .player-summary-box.p2-border { border-color: var(--p2-color); }
+        .player-summary-box.p1-border {
+            border-color: var(--p1-color);
+        }
+
+        .player-summary-box.p2-border {
+            border-color: var(--p2-color);
+        }
 
         .player-summary-box h3 {
             font-size: 1.8rem;
             margin-bottom: 5px;
             color: #34495e;
         }
+
         .player-summary-box .dominant-style-text {
             font-size: 1.2rem;
             font-weight: bold;
             color: #e67e22;
         }
+
         .player-summary-box .style-counts {
             font-size: 0.9rem;
             color: #7f8c8d;
         }
+
         .player-summary-box .reco-btn-player {
             margin-top: 15px;
             padding: 10px 20px;
@@ -557,54 +763,68 @@
             font-size: 1rem;
             transition: background-color 0.2s;
         }
-        .player-summary-box .reco-btn-player:hover { background-color: #2980b9; }
+
+        .player-summary-box .reco-btn-player:hover {
+            background-color: #2980b9;
+        }
 
 
         /* Ultra-wide / 4K+ screens (2560px ke atas) */
         @media (min-width: 2560px) {
+
             /* Dashboard Utama */
             .login-container {
                 padding: 60px 80px;
                 max-width: 900px;
                 gap: 30px;
             }
+
             .dashboard-header h1 {
                 font-size: 6rem;
             }
+
             .dashboard-header .subtitle {
                 font-size: 1.8rem;
                 max-width: 600px;
             }
+
             .dashboard-header i.fa-running {
                 font-size: 5rem;
                 margin-bottom: 20px;
             }
+
             .mode-selection {
                 gap: 40px;
                 margin-top: 50px;
             }
+
             .mode-selection button {
                 padding: 30px;
                 width: 280px;
                 height: 220px;
                 border-radius: 25px;
             }
+
             .mode-selection button i {
                 font-size: 6rem;
                 margin-bottom: 15px;
             }
+
             .mode-selection button .mode-text {
                 font-size: 1.8rem;
             }
+
             .mode-selection button .mode-tagline {
                 font-size: 1.2rem;
             }
+
             #back-to-home-dashboard {
                 margin-top: 40px;
                 padding: 18px 40px;
                 font-size: 1.8rem;
                 border-radius: 40px;
-                max-width: 400px; /* Lebarkan tombol */
+                max-width: 400px;
+                /* Lebarkan tombol */
             }
 
             /* Halaman Registrasi */
@@ -613,26 +833,36 @@
                 max-width: 1000px;
                 gap: 25px;
             }
+
             #setup-title {
                 font-size: 3.5rem;
                 margin-bottom: 20px;
             }
-            .topic-grid, .school-row, .players-grid-input {
+
+            .topic-grid,
+            .school-row,
+            .players-grid-input {
                 gap: 20px;
             }
+
             .input-group label {
                 font-size: 1.2rem;
                 margin-bottom: 5px;
             }
-            input, select {
+
+            input,
+            select {
                 padding: 15px;
                 font-size: 1.5rem;
                 border-radius: 8px;
             }
+
             .player-input-box label {
                 font-size: 1.3rem;
             }
-            #start-btn, #back-to-menu {
+
+            #start-btn,
+            #back-to-menu {
                 padding: 18px 30px;
                 font-size: 2rem;
                 border-radius: 40px;
@@ -641,67 +871,89 @@
 
             /* Area Permainan */
             .race-track-area {
-                height: 70%; /* Lebih besar untuk arena balap */
+                height: 70%;
+                /* Lebih besar untuk arena balap */
                 padding: 30px 0;
             }
+
             .track-lane {
-                height: 22%; /* Menyesuaikan untuk 4 jalur */
-                border-width: 5px; /* Garis jalur lebih tebal */
+                height: 22%;
+                /* Menyesuaikan untuk 4 jalur */
+                border-width: 5px;
+                /* Garis jalur lebih tebal */
             }
+
             .race-track-area.two-player .track-lane {
-                height: 35%; /* Lebih besar untuk 2 jalur */
+                height: 35%;
+                /* Lebih besar untuk 2 jalur */
             }
+
             .lane-number {
                 font-size: 4rem;
                 left: 1%;
             }
+
             .start-line {
                 width: 12px;
             }
+
             .start-text {
                 left: 2%;
                 font-size: 3rem;
             }
+
             .finish-line {
                 right: 3%;
-                width: 40px; /* Garis finish lebih lebar */
+                width: 40px;
+                /* Garis finish lebih lebar */
                 background-image: repeating-linear-gradient(45deg, #000, #000 15px, #fff 15px, #fff 30px);
                 border-left: 5px solid white;
                 border-right: 5px solid white;
             }
+
             .bike {
-                width: 180px; /* Ukuran pelari lebih besar */
+                width: 180px;
+                /* Ukuran pelari lebih besar */
                 height: 150px;
-                left: 3%; /* Sesuaikan posisi awal */
+                left: 3%;
+                /* Sesuaikan posisi awal */
             }
 
             .quiz-area {
-                height: 30%; /* Lebih kecil untuk kontrol kuis */
+                height: 30%;
+                /* Lebih kecil untuk kontrol kuis */
                 gap: 8px;
                 padding: 10px;
             }
+
             .player-zone {
                 padding: 8px;
                 border-radius: 10px;
                 border-width: 3px;
             }
+
             .player-header {
                 padding: 4px 8px;
                 font-size: 1rem;
                 margin-bottom: 5px;
             }
-            .p-name, .p-stats {
+
+            .p-name,
+            .p-stats {
                 font-size: 1.1rem;
             }
+
             .question-box {
                 padding: 10px;
                 font-size: 1.4rem;
                 min-height: 70px;
                 margin-bottom: 8px;
             }
+
             .options-grid {
                 gap: 5px;
             }
+
             .option-btn {
                 padding: 8px 5px;
                 font-size: 1.2rem;
@@ -713,14 +965,17 @@
             #result-screen {
                 padding: 40px;
             }
+
             #winner-text {
                 font-size: 4.5rem;
                 margin-bottom: 30px;
             }
+
             #loading-msg {
                 font-size: 1.5rem;
                 margin-top: 20px;
             }
+
             #result-screen button {
                 padding: 18px 40px;
                 font-size: 1.8rem;
@@ -744,29 +999,509 @@
                 transition: background-color 0.2s, transform 0.2s;
             }
 
-            #view-recommendation-btn, #self-learn-ai-btn, #two-player-reco-btn-p1, #two-player-reco-btn-p2 {
+            #view-recommendation-btn,
+            #self-learn-ai-btn,
+            #two-player-reco-btn-p1,
+            #two-player-reco-btn-p2 {
                 background-color: #3498db;
                 color: white;
             }
-            #view-recommendation-btn:hover, #self-learn-ai-btn:hover, #two-player-reco-btn-p1:hover, #two-player-reco-btn-p2:hover {
-                background-color: #2980b9; transform: translateY(-2px); 
+
+            #view-recommendation-btn:hover,
+            #self-learn-ai-btn:hover,
+            #two-player-reco-btn-p1:hover,
+            #two-player-reco-btn-p2:hover {
+                background-color: #2980b9;
+                transform: translateY(-2px);
             }
 
         }
+
+        /* ============================================
+           RESPONSIVE DESIGN - MOBILE FIRST APPROACH
+           ============================================ */
+
+        /* Small Phones (320px - 374px) */
+        @media (max-width: 374px) {
+
+            /* Login Screen */
+            #setup-title {
+                font-size: 1.3rem;
+            }
+
+            .player-input-box label {
+                font-size: 1rem;
+            }
+
+            input,
+            select {
+                padding: 10px;
+                font-size: 1rem;
+            }
+
+            #start-btn,
+            #back-to-menu {
+                padding: 12px 20px;
+                font-size: 1.2rem;
+                min-height: 44px;
+            }
+
+            /* Race Track */
+            .race-track-area {
+                height: 45%;
+                padding: 10px 0;
+            }
+
+            .lane-number {
+                font-size: 2rem;
+                left: 2%;
+            }
+
+            .start-text {
+                font-size: 1.5rem;
+            }
+
+            .bike {
+                width: 80px;
+                height: 65px;
+            }
+
+            /* Quiz Area */
+            .quiz-area {
+                height: 55%;
+                padding: 5px;
+                gap: 5px;
+            }
+
+            .player-header {
+                font-size: 0.7rem;
+                padding: 3px 6px;
+            }
+
+            .p-name,
+            .p-stats {
+                font-size: 0.75rem;
+            }
+
+            .question-box {
+                font-size: 0.75rem;
+                padding: 6px;
+                min-height: 50px;
+                margin-bottom: 5px;
+            }
+
+            .answer-btn {
+                font-size: 0.7rem;
+                padding: 8px 10px;
+                min-height: 44px;
+            }
+
+            /* Result Screen */
+            #result-screen h1 {
+                font-size: 1.3rem;
+            }
+
+            .player-summary-box {
+                padding: 10px;
+                margin: 8px 0;
+            }
+
+            .player-summary-box h3 {
+                font-size: 1rem;
+            }
+
+            .dominant-style-text {
+                font-size: 0.9rem;
+            }
+
+            .reco-btn-player {
+                font-size: 0.8rem;
+                padding: 10px;
+                min-height: 44px;
+            }
+        }
+
+        /* Standard Phones (375px - 428px) */
+        @media (min-width: 375px) and (max-width: 428px) {
+
+            /* Login */
+            #setup-title {
+                font-size: 1.5rem;
+            }
+
+            input,
+            select {
+                padding: 12px;
+                font-size: 1.1rem;
+            }
+
+            #start-btn {
+                font-size: 1.4rem;
+                padding: 14px 24px;
+            }
+
+            /* Race & Quiz */
+            .lane-number {
+                font-size: 2.5rem;
+            }
+
+            .bike {
+                width: 100px;
+                height: 80px;
+            }
+
+            .question-box {
+                font-size: 0.85rem;
+                padding: 8px;
+                min-height: 55px;
+            }
+
+            .answer-btn {
+                font-size: 0.8rem;
+                padding: 10px 12px;
+            }
+
+            .player-header {
+                font-size: 0.8rem;
+            }
+
+            .p-name,
+            .p-stats {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Large Phones (429px - 767px) */
+        @media (min-width: 429px) and (max-width: 767px) {
+            .lane-number {
+                font-size: 3rem;
+            }
+
+            .bike {
+                width: 120px;
+                height: 100px;
+            }
+
+            .question-box {
+                font-size: 0.95rem;
+                padding: 10px;
+                min-height: 60px;
+            }
+
+            .answer-btn {
+                font-size: 0.9rem;
+                padding: 10px 15px;
+            }
+
+            .player-header {
+                font-size: 0.9rem;
+            }
+
+            .p-name,
+            .p-stats {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Tablet Portrait (768px - 1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .question-box {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+
+            .answer-btn {
+                font-size: 1rem;
+                padding: 12px 18px;
+            }
+
+            .bike {
+                width: 140px;
+                height: 120px;
+            }
+
+            .player-header {
+                font-size: 1rem;
+            }
+
+            #setup-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Landscape Mode - Phones & Tablets */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .race-track-area {
+                height: 55%;
+                padding: 5px 0;
+            }
+
+            .quiz-area {
+                height: 45%;
+                padding: 5px;
+            }
+
+            .question-box {
+                font-size: 0.75rem;
+                min-height: 40px;
+                padding: 5px;
+                margin-bottom: 3px;
+            }
+
+            .answer-btn {
+                font-size: 0.7rem;
+                padding: 6px 10px;
+                min-height: 40px;
+            }
+
+            .player-header {
+                font-size: 0.7rem;
+                padding: 2px 5px;
+                margin-bottom: 3px;
+            }
+
+            .bike {
+                width: 90px;
+                height: 70px;
+            }
+
+            .lane-number {
+                font-size: 2rem;
+            }
+
+            /* Login Screen in Landscape */
+            #login-screen {
+                padding: 10px;
+            }
+
+            #setup-title {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+
+            .player-input-box {
+                margin-bottom: 8px;
+            }
+
+            input,
+            select {
+                padding: 8px;
+                font-size: 0.9rem;
+            }
+
+            #start-btn {
+                padding: 10px 20px;
+                font-size: 1.1rem;
+                margin-top: 10px;
+            }
+
+            /* Result Screen in Landscape */
+            #result-screen {
+                padding: 10px;
+            }
+
+            #result-content {
+                padding: 15px;
+            }
+
+            #result-screen h1 {
+                font-size: 1.3rem;
+                margin-bottom: 10px;
+            }
+
+            .player-summary-box {
+                padding: 10px;
+                margin: 5px 0;
+            }
+
+            #two-player-results-container {
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .reco-btn-player {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Touch-friendly improvements for mobile */
+        @media (max-width: 767px) {
+
+            /* ===== FIX MOBILE SCROLLING ===== */
+            /* Enable vertical scrolling on mobile */
+            body {
+                overflow-y: auto !important;
+                overflow-x: hidden;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            /* Login screen scrollable */
+            #login-screen {
+                overflow-y: auto;
+                height: auto;
+                min-height: 100vh;
+                padding: 20px 10px;
+            }
+
+            #login-screen .login-container {
+                height: auto;
+                max-height: none;
+                overflow-y: visible;
+            }
+
+            /* Result screen scrollable */
+            #result-screen {
+                overflow-y: auto;
+                height: auto;
+                min-height: 100vh;
+                padding: 20px 10px 80px;
+            }
+
+            #result-content {
+                height: auto;
+                max-height: none;
+                overflow-y: visible;
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            /* Game screen adjustments */
+            #game-screen {
+                height: auto;
+                min-height: 100vh;
+                overflow: visible;
+            }
+
+            /* ===== TOUCH TARGETS ===== */
+            /* Ensure all buttons meet minimum touch target */
+            button,
+            .answer-btn,
+            .reco-btn-player {
+                min-height: 44px;
+                min-width: 44px;
+                touch-action: manipulation;
+            }
+
+            /* Add spacing between touch targets */
+            .options-grid {
+                gap: 8px;
+            }
+
+            .answer-btn {
+                margin: 4px 0;
+            }
+
+            /* Improve form inputs for mobile */
+            input,
+            select {
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+                border: 2px solid #ddd;
+            }
+
+            input:focus,
+            select:focus {
+                border-color: #3498db;
+                outline: none;
+            }
+
+            /* Prevent zoom on input focus (iOS) */
+            input,
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+
+            /* Better spacing for result buttons */
+            .result-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .result-actions button {
+                width: 100%;
+                min-height: 48px;
+            }
+
+            /* Stack player results on small screens */
+            #two-player-results-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .player-summary-box {
+                width: 100%;
+            }
+        }
+
+        /* Very Small Devices - Additional Adjustments */
+        @media (max-width: 320px) {
+            .question-box {
+                font-size: 0.7rem;
+                padding: 5px;
+                min-height: 45px;
+            }
+
+            .answer-btn {
+                font-size: 0.65rem;
+                padding: 7px 8px;
+            }
+
+            .bike {
+                width: 70px;
+                height: 55px;
+            }
+
+            .lane-number {
+                font-size: 1.8rem;
+            }
+
+            .p-name,
+            .p-stats {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Tablet Landscape & Small Laptops (1024px - 1365px) */
+        @media (min-width: 1024px) and (max-width: 1365px) {
+            .container {
+                max-width: 95%;
+            }
+
+            .question-box {
+                font-size: 1.2rem;
+            }
+
+            .answer-btn {
+                font-size: 1.1rem;
+            }
+        }
     </style>
 </head>
+
 <body>
     <!-- Latar Belakang Animasi -->
     <div class="animated-background">
-        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
-        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
     </div>
 
     <!-- HALAMAN REGISTRASI (Akan langsung ditampilkan) -->
     <div id="login-screen" style="display: flex;">
         <div class="login-container">
             <h2 id="setup-title">Registrasi 2 Pelari</h2>
-            
+
             <div class="identity-section">
                 <div class="school-row">
                     <div class="input-group">
@@ -802,17 +1537,19 @@
             <div class="start-text">START</div>
             <div class="start-line"></div>
             <div class="finish-line"></div>
-            
+
             <!-- Jalur P1 (RUNNER) -->
             <div class="track-lane p1-track">
                 <div class="bike" id="bike-p1" style="left: 16%;">
-                    <img src="https://iili.io/fxHmCCl.png" alt="Player 1 Icon" style="width: 100%; height: 100%; object-fit: contain;">
+                    <img src="https://iili.io/fxHmCCl.png" alt="Player 1 Icon"
+                        style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
             </div>
             <!-- Jalur P2 (RUNNER) -->
             <div class="track-lane p2-track">
                 <div class="bike" id="bike-p2" style="left: 16%;">
-                    <img src="https://iili.io/fxHmIa9.png" alt="Player 2 Icon" style="width: 100%; height: 100%; object-fit: contain;">
+                    <img src="https://iili.io/fxHmIa9.png" alt="Player 2 Icon"
+                        style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
             </div>
         </div>
@@ -867,8 +1604,11 @@
             <p>Data dikirim...</p>
             <div id="loading-msg">Tunggu...</div>
             <div class="result-actions">
-                <button id="view-recommendation-btn" onclick="displayRecommendation()" style="display: none;">Lihat Rekomendasi</button>
-                <button id="self-learn-ai-btn" onclick="window.open('https://wampiaigayabelajar.netlify.app/', '_blank')">Mencoba Belajar Sendiri (AI)</button>
+                <button id="view-recommendation-btn" onclick="displayRecommendation()" style="display: none;">Lihat
+                    Rekomendasi</button>
+                <button id="self-learn-ai-btn"
+                    onclick="window.open('https://wampiaigayabelajar.netlify.app/', '_blank')">Mencoba Belajar Sendiri
+                    (AI)</button>
                 <button onclick="location.reload()">Main Lagi</button>
             </div>
         </div>
@@ -876,10 +1616,10 @@
 
     <script>
         // URL WEB APP ANDA DARI DEPLOYMENT APPS SCRIPT TERAKHIR:
-        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYjZTeV3WXv9ZhxQSHHsscMUKSr1uPag6gMLDfv3WFkoOXURpfjbXYxL1pYoHscSwHqg/exec"; 
-        
-        var TOTAL_STEPS = 15; 
-        var playerCount = 2; 
+        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5UYqswnEZBTCNKCp7dp1jMCgjr_nEoROeg6-ZHSgbv63cVnhxcXIfoJPcNf4yfIKc/exec";
+
+        var TOTAL_STEPS = 23;
+        var playerCount = 2;
         var isSetupComplete = false;
 
         var questions = [
@@ -1002,11 +1742,75 @@
                     { text: "Mendengarkan guru menjelaskan rumus dan logika.", type: 'A' },
                     { text: "Menggunakan benda-benda (seperti balok) untuk membantu saya berhitung.", type: 'K' }
                 ]
+            },
+            {
+                q: "Ketika harus mempresentasikan suatu topik, saya lebih suka...",
+                a: [
+                    { text: "Menggunakan slide presentasi dengan banyak gambar dan diagram.", type: 'V' },
+                    { text: "Berbicara dan menjelaskan tanpa banyak alat bantu visual.", type: 'A' },
+                    { text: "Melakukan demonstrasi atau praktek langsung.", type: 'K' }
+                ]
+            },
+            {
+                q: "Saya mengingat tugas atau pekerjaan rumah dengan cara...",
+                a: [
+                    { text: "Menulis di agenda atau sticky notes berwarna-warni.", type: 'V' },
+                    { text: "Mengingat dari pengumuman lisan guru di kelas.", type: 'A' },
+                    { text: "Mengatur alarm atau pengingat yang bisa saya sentuh/pegang.", type: 'K' }
+                ]
+            },
+            {
+                q: "Ketika belajar bahasa asing, saya paling mudah mengingat kosakata jika...",
+                a: [
+                    { text: "Melihat kata-kata tertulis dan gambar ilustrasinya.", type: 'V' },
+                    { text: "Mendengar dan mengulang pengucapannya berkali-kali.", type: 'A' },
+                    { text: "Menggunakan kata tersebut dalam percakapan atau roleplay.", type: 'K' }
+                ]
+            },
+            {
+                q: "Saat menghadapi masalah yang rumit, saya cenderung...",
+                a: [
+                    { text: "Menggambar diagram atau membuat daftar langkah-langkah.", type: 'V' },
+                    { text: "Mendiskusikan masalah dengan teman atau guru.", type: 'A' },
+                    { text: "Langsung mencoba berbagai solusi (trial and error).", type: 'K' }
+                ]
+            },
+            {
+                q: "Ketika menonton pertunjukan atau konser, yang paling menarik perhatian saya adalah...",
+                a: [
+                    { text: "Tata panggung, kostum, dan efek visual.", type: 'V' },
+                    { text: "Musik, lirik lagu, dan dialog.", type: 'A' },
+                    { text: "Gerakan tarian atau aksi para pemain.", type: 'K' }
+                ]
+            },
+            {
+                q: "Saya bisa berkonsentrasi paling baik ketika...",
+                a: [
+                    { text: "Ruangan rapi, terorganisir, dan pencahayaan bagus.", type: 'V' },
+                    { text: "Lingkungan tenang tanpa gangguan suara.", type: 'A' },
+                    { text: "Saya bisa sambil bergerak atau melakukan aktivitas fisik ringan.", type: 'K' }
+                ]
+            },
+            {
+                q: "Ketika belajar menggunakan gadget atau alat baru, saya...",
+                a: [
+                    { text: "Membaca buku manual atau tutorial dengan gambar.", type: 'V' },
+                    { text: "Bertanya kepada orang yang sudah tahu cara pakainya.", type: 'A' },
+                    { text: "Langsung mencoba-coba sendiri hingga paham.", type: 'K' }
+                ]
+            },
+            {
+                q: "Ketika saya sedang senang atau sedih, saya lebih suka...",
+                a: [
+                    { text: "Menulis di buku diary atau menggambar.", type: 'V' },
+                    { text: "Bercerita kepada teman atau keluarga.", type: 'A' },
+                    { text: "Melakukan aktivitas fisik seperti olahraga atau menari.", type: 'K' }
+                ]
             }
         ];
 
         var players = {
-            p1: { id: 'p1', name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 }, 
+            p1: { id: 'p1', name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 },
             p2: { id: 'p2', name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 }
         };
         var startTime;
@@ -1023,7 +1827,7 @@
         function checkAllFinished() {
             const activePlayers = getActivePlayersId();
             const allFinished = activePlayers.every(pid => players[pid].isFinished);
-            
+
             if (allFinished) {
                 const winnerId = determineWinner(activePlayers);
                 endGame(winnerId);
@@ -1033,7 +1837,7 @@
         function determineWinner(activeIds) {
             let maxScore = -1;
             let winners = [];
-            
+
             for (const pid of activeIds) {
                 if (players[pid].score > maxScore) {
                     maxScore = players[pid].score;
@@ -1042,26 +1846,25 @@
                     winners.push(pid);
                 }
             }
-            
+
             return winners[0] || activeIds[0];
         }
 
         function showPlayerSetup(mode) {
             playerCount = 2; // Paksa 2 pemain
-            
+
             document.querySelectorAll('.player-input-box').forEach(box => box.classList.add('hidden'));
             document.querySelectorAll('.p1-box, .p2-box').forEach(box => box.classList.remove('hidden'));
             document.getElementById('setup-title').innerText = "Registrasi 2 Pelari";
-            document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr'; 
+            document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
 
             document.getElementById('main-dashboard').style.display = 'none';
             document.getElementById('login-screen').style.display = 'flex';
-            checkInputs(); 
+            checkInputs();
         }
 
         function returnToDashboard() {
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('main-dashboard').style.display = 'flex';
+            window.location.href = 'index.html';
         }
 
         function checkInputs() {
@@ -1074,7 +1877,7 @@
             if (school && city && p1) btn.classList.add('active');
             else btn.classList.remove('active');
         }
-        
+
         function shuffleArray(array) {
             let newArr = JSON.parse(JSON.stringify(array));
             for (let i = newArr.length - 1; i > 0; i--) {
@@ -1091,28 +1894,28 @@
 
             players.p1.name = document.getElementById('p1-name').value;
             players.p2.name = document.getElementById('p2-name').value; // This might be empty for 1 player mode
-            
-            const activePlayers = getActivePlayersId(); 
 
-                // Set playerCount based on activePlayers length
+            const activePlayers = getActivePlayersId();
+
+            // Set playerCount based on activePlayers length
             playerCount = activePlayers.length;
 
             activePlayers.forEach(pid => {
                 document.getElementById(`disp-${pid}-name`).innerText = players[pid].name;
                 document.getElementById(`score-${pid}`).innerText = "0";
                 document.getElementById(`q-count-${pid}`).innerText = "1/" + TOTAL_STEPS;
-                document.getElementById(`bike-${pid}`).style.left = '4%'; 
+                document.getElementById(`bike-${pid}`).style.left = '4%';
                 players[pid].score = 0;
                 players[pid].qIndex = 0;
                 players[pid].isFrozen = false;
-                players[pid].isFinished = false; 
+                players[pid].isFinished = false;
                 players[pid].vCount = 0; // Reset V count
                 players[pid].aCount = 0; // Reset A count
                 players[pid].kCount = 0; // Reset K count
-                document.getElementById(`zone-${pid}`).style.pointerEvents = 'auto'; 
+                document.getElementById(`zone-${pid}`).style.pointerEvents = 'auto';
                 document.getElementById(`q-box-${pid}`).innerText = "Memuat...";
             });
-            
+
             // Sembunyikan atau tampilkan elemen pemain 2 sesuai jumlah pemain
             const p2Elements = document.querySelectorAll('.p2-track, #zone-p2');
             p2Elements.forEach(el => {
@@ -1124,9 +1927,9 @@
             quizAreaContainer.classList.toggle('one-player', playerCount === 1);
 
             document.querySelector('.race-track-area').classList.toggle('two-player', playerCount === 2);
-            
-            let currentQuestions = questions; 
-            
+
+            let currentQuestions = questions;
+
             // Gandakan pertanyaan jika kurang dari 20 untuk memastikan permainan berjalan
             while (currentQuestions.length < TOTAL_STEPS) currentQuestions = currentQuestions.concat(currentQuestions);
             // Potong jika lebih dari 20 (agar konsisten)
@@ -1208,11 +2011,11 @@
             const p = players[pid];
             const qBox = document.getElementById(`q-box-${pid}`);
             const optsContainer = document.getElementById(`opts-${pid}`);
-            
+
             if (p.isFinished) {
-                 qBox.innerText = `KUESIONER SELESAI! Menunggu hasil akhir...`;
-                 optsContainer.innerHTML = '';
-                 return;
+                qBox.innerText = `KUESIONER SELESAI! Menunggu hasil akhir...`;
+                optsContainer.innerHTML = '';
+                return;
             }
 
             // Atur hitungan soal yang sedang dicoba
@@ -1224,8 +2027,8 @@
             const qData = p.qList[p.qIndex];
 
             qBox.innerHTML = qData.q;
-            
-            optsContainer.innerHTML = ''; 
+
+            optsContainer.innerHTML = '';
 
             let choices = shuffleArray(qData.a);
 
@@ -1233,7 +2036,7 @@
                 const btn = document.createElement('button');
                 btn.className = 'option-btn';
                 btn.innerText = c.text;
-                btn.setAttribute('data-type', c.type); 
+                btn.setAttribute('data-type', c.type);
                 btn.onclick = (event) => handleAnswer(pid, c.type, event.target);
                 optsContainer.appendChild(btn);
             });
@@ -1248,7 +2051,7 @@
 
         function moveToNextQuestion(pid, delay) {
             const p = players[pid];
-            
+
             // Periksa apakah ini soal ke-20
             if (p.qIndex + 1 >= TOTAL_STEPS) {
                 p.isFinished = true;
@@ -1269,12 +2072,12 @@
         function handleAnswer(pid, chosenType, btnElement) {
             const p = players[pid];
             if (!gameActive || p.isFinished || p.isFrozen) return;
-            
+
             // Tandai pemain sedang dalam proses (frozen)
             p.isFrozen = true;
-            
+
             // Nonaktifkan semua opsi saat proses validasi
-            disableAllOptions(pid, true); 
+            disableAllOptions(pid, true);
             btnElement.classList.add('selected-answer'); // Tambahkan kelas untuk menandai jawaban yang dipilih
 
             // Rekam tipe gaya belajar
@@ -1289,7 +2092,7 @@
 
             // Langsung pindah ke soal berikutnya (delay lebih singkat)
             moveToNextQuestion(pid, 800);
-            
+
         }
 
         function updateBike(pid) {
@@ -1301,12 +2104,12 @@
         function endGame(wid) {
             gameActive = false;
             const duration = ((new Date() - startTime) / 1000).toFixed(1);
-            
+
             // Karena ini kuesioner, "pemenang" ditentukan oleh gaya belajar dominan
             let winnerText = "Hasil Kuesioner:";
             let dominantStyle = '';
             let maxCount = -1;
-            
+
             const activePlayers = getActivePlayersId();
 
             // Sembunyikan elemen 1-player secara default
@@ -1330,15 +2133,15 @@
 
                 dominantStyle = dominantStyles.join('/'); // Update dominantStyle to reflect ties
 
-                winnerText = `${p1.name} memiliki Gaya Belajar: ${dominantStyle}`; 
+                winnerText = `${p1.name} memiliki Gaya Belajar: ${dominantStyle}`;
                 document.getElementById('player-result-summary').innerHTML = `(Visual: ${p1.vCount}, Auditori: ${p1.aCount}, Kinestetik: ${p1.kCount})`;
                 document.getElementById('player-result-summary').style.display = 'block';
 
                 // Tampilkan tombol rekomendasi dan AI untuk 1 pemain
                 const recoBtn = document.getElementById('view-recommendation-btn');
                 recoBtn.style.display = 'inline-block';
-                recoBtn.onclick = () => { 
-                    window.location.href = `rekomendasi.html?style=${dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`; 
+                recoBtn.onclick = () => {
+                    window.location.href = `rekomendasi.html?style=${dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
                 };
 
                 document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
@@ -1376,7 +2179,7 @@
                 const p2Counts = { V: p2.vCount, A: p2.aCount, K: p2.kCount };
                 let p2Max = -1;
                 const p2DominantStyles = [];
-                
+
                 if (p2Counts.V > p2Max) { p2Max = p2Counts.V; p2DominantStyles.splice(0, p2DominantStyles.length, 'Visual'); }
                 else if (p2Counts.V === p2Max) { p2DominantStyles.push('Visual'); }
                 if (p2Counts.A > p2Max) { p2Max = p2Counts.A; p2DominantStyles.splice(0, p2DominantStyles.length, 'Auditori'); }
@@ -1394,37 +2197,37 @@
                 // Pastikan tombol AI dan Main Lagi terlihat
                 document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
             }
-            
+
             document.getElementById('winner-text').innerHTML = winnerText;
             document.getElementById('result-screen').style.display = 'flex';
             document.getElementById('result-content').style.display = 'block';
-            
+
             const playersToSend = getActivePlayersId();
 
             playersToSend.forEach(pid => {
-                 const playerResult = players[pid];
-                 const counts = { V: playerResult.vCount, A: playerResult.aCount, K: playerResult.kCount };
-                 let dominant = '';
-                 let maxC = -1;
-                 const domStyles = [];
+                const playerResult = players[pid];
+                const counts = { V: playerResult.vCount, A: playerResult.aCount, K: playerResult.kCount };
+                let dominant = '';
+                let maxC = -1;
+                const domStyles = [];
 
-                 if (counts.V > maxC) { maxC = counts.V; domStyles.splice(0, domStyles.length, 'Visual'); }
-                 else if (counts.V === maxC) { domStyles.push('Visual'); }
-                 if (counts.A > maxC) { maxC = counts.A; domStyles.splice(0, domStyles.length, 'Auditori'); }
-                 else if (counts.A === maxC) { domStyles.push('Auditori'); }
-                 if (counts.K > maxC) { maxC = counts.K; domStyles.splice(0, domStyles.length, 'Kinestetik'); }
-                 else if (counts.K === maxC) { domStyles.push('Kinestetik'); }
+                if (counts.V > maxC) { maxC = counts.V; domStyles.splice(0, domStyles.length, 'Visual'); }
+                else if (counts.V === maxC) { domStyles.push('Visual'); }
+                if (counts.A > maxC) { maxC = counts.A; domStyles.splice(0, domStyles.length, 'Auditori'); }
+                else if (counts.A === maxC) { domStyles.push('Auditori'); }
+                if (counts.K > maxC) { maxC = counts.K; domStyles.splice(0, domStyles.length, 'Kinestetik'); }
+                else if (counts.K === maxC) { domStyles.push('Kinestetik'); }
                 dominant = domStyles.join('/');
 
-                 sendData(
-                     players[pid], 
-                     'Selesai Kuesioner', // Status generic for kuesioner
-                     playerResult.vCount, 
-                     playerResult.aCount,
-                     playerResult.kCount, 
-                     duration, 
-                     `Kuesioner Gaya Belajar ${playerCount} Pemain`, 
-                     dominant 
+                sendData(
+                    players[pid],
+                    'Selesai Kuesioner', // Status generic for kuesioner
+                    playerResult.vCount,
+                    playerResult.aCount,
+                    playerResult.kCount,
+                    duration,
+                    `Kuesioner Gaya Belajar ${playerCount} Pemain`,
+                    dominant
                 );
             });
 
@@ -1471,16 +2274,16 @@
             formData.append('nama', playerObj.name);
             formData.append('sekolah', document.getElementById('shared-school').value);
             formData.append('kota', document.getElementById('shared-city').value);
-            formData.append('total_visual', vCount); 
-            formData.append('total_auditori', aCount); 
-            formData.append('total_kinestetik', kCount); 
+            formData.append('total_visual', vCount);
+            formData.append('total_auditori', aCount);
+            formData.append('total_kinestetik', kCount);
             formData.append('status', status);
             formData.append('waktu', waktu);
             formData.append('jenis_kuis', jenis);
             formData.append('gaya_belajar_dominan', gayaBelajarDominan);
 
             fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
-            .catch(err => console.error("Error sending data", err));
+                .catch(err => console.error("Error sending data", err));
         }
 
         function backToHome() {
@@ -1526,4 +2329,5 @@
 
     </script>
 </body>
+
 </html>
