@@ -1048,7 +1048,7 @@
 
             /* Race Track */
             .race-track-area {
-                height: 45%;
+                height: 65vh;
                 padding: 10px 0;
             }
 
@@ -1068,7 +1068,7 @@
 
             /* Quiz Area */
             .quiz-area {
-                height: 55%;
+                height: 35vh;
                 padding: 5px;
                 gap: 5px;
             }
@@ -1232,12 +1232,12 @@
         /* Landscape Mode - Phones & Tablets */
         @media (max-height: 500px) and (orientation: landscape) {
             .race-track-area {
-                height: 55%;
+                height: 70%;
                 padding: 5px 0;
             }
 
             .quiz-area {
-                height: 45%;
+                height: 30%;
                 padding: 5px;
             }
 
@@ -1329,19 +1329,17 @@
         @media (max-width: 767px) {
 
             /* ===== FIX MOBILE SCROLLING ===== */
-            /* Enable vertical scrolling on mobile */
+            /* Ensure game screen fits exactly in viewport */
             body {
-                overflow-y: auto !important;
-                overflow-x: hidden;
-                height: auto;
-                min-height: 100vh;
+                overflow: hidden !important;
+                height: 100vh;
+                width: 100vw;
             }
 
-            /* Login screen scrollable */
+            /* Login screen scrollable if content overflows */
             #login-screen {
                 overflow-y: auto;
-                height: auto;
-                min-height: 100vh;
+                height: 100vh;
                 padding: 20px 10px;
             }
 
@@ -1369,9 +1367,9 @@
 
             /* Game screen adjustments */
             #game-screen {
-                height: auto;
-                min-height: 100vh;
-                overflow: visible;
+                height: 100vh;
+                overflow: hidden;
+                flex-direction: column;
             }
 
             /* ===== TOUCH TARGETS ===== */
