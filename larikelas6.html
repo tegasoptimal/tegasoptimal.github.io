@@ -579,8 +579,8 @@
             height: 25%;
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 2px;
-            padding: 2px;
+            gap: 0; /* Reduced from 2px */
+            padding: 0; /* Reduced from 2px */
             background-color: #ecf0f1;
         }
 
@@ -593,7 +593,7 @@
         }
 
         .player-zone {
-            padding: 4px;
+            padding: 1px; /* Reduced from 4px */
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
@@ -623,10 +623,10 @@
             justify-content: space-between;
             align-items: center;
             background: rgba(255, 255, 255, 0.8);
-            padding: 2px 4px;
-            border-radius: 3px;
-            margin-bottom: 2px;
-            font-size: 0.7rem;
+            padding: 1px 2px; /* Reduced padding */
+            border-radius: 2px;
+            margin-bottom: 1px; /* Reduced from 2px */
+            font-size: 0.65rem; /* Slightly smaller */
             color: #333;
             font-weight: bold;
         }
@@ -645,7 +645,7 @@
 
         .question-box {
             background: white;
-            padding: 2px;
+            padding: 4px;
             border-radius: 4px;
             flex-grow: 1;
             display: flex;
@@ -654,9 +654,9 @@
             text-align: center;
             margin-bottom: 2px;
             box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
-            font-size: 0.85rem;
+            font-size: 1rem; /* Slightly larger question text */
             font-weight: 700;
-            line-height: 1.1;
+            line-height: 1.2;
             overflow-y: auto;
             color: #2c3e50;
             min-height: 0;
@@ -669,21 +669,21 @@
         }
 
         .option-btn {
-            padding: 2px 2px;
+            padding: 0; /* Completely removed padding */
             border: 1px solid #bdc3c7;
             border-bottom: none;
             background: white;
             color: #333;
-            font-size: 0.7rem;
-            font-weight: 600;
+            font-size: 1rem; /* Maximize font size */
+            font-weight: 800; /* Extra bold */
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            line-height: 1.1;
+            line-height: 1.0;
             transition: background 0.2s;
-            min-height: 25px;
+            min-height: 35px; /* Increased height to fit larger text comfortably */
         }
         .option-btn:first-child {
             border-top-left-radius: 4px;
