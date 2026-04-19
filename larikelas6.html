@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lomba Lari Kelas 6 - Dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Tegas Optimal - Lomba Lari Kelas 6</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         :root {
             --p1-color: #e74c3c;
@@ -30,14 +32,13 @@
         }
 
         body {
+            /* Overriding style.css for game viewport */
             height: 100vh;
             width: 100vw;
             overflow: hidden;
-            /* Desktop - no scroll for game screen */
             display: flex;
             flex-direction: column;
             position: relative;
-            background-color: #f0f3f4;
         }
 
         /* --- ANIMASI LATAR BELAKANG (Dashboard Style) --- */
@@ -163,10 +164,11 @@
         }
 
         .login-container {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(26, 32, 44, 0.9);
+            backdrop-filter: blur(10px);
             padding: 30px 40px;
-            border-radius: 25px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
             width: 100%;
             max-width: 600px;
             display: flex;
@@ -175,7 +177,12 @@
             max-height: 95vh;
             overflow-y: auto;
             text-align: center;
-            border: 1px solid rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        
+        .login-container h2 {
+            color: #ffffff;
         }
 
         /* DASHBOARD UTAMA (LOMBA LARI) */
@@ -262,7 +269,7 @@
         /* REGISTRATION FORM STYLES */
         h2 {
             margin: 0 0 10px 0;
-            color: var(--text-color);
+            color: #ffffff;
             font-size: 1.5rem;
         }
 
@@ -275,14 +282,17 @@
         }
 
         .identity-section {
-            background: linear-gradient(145deg, #fff9c4 0%, #ffcc80 100%);
+            background: rgba(255, 255, 255, 0.05);
             padding: 15px;
             border-radius: 8px;
-            border: 1px solid #e9ecef;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             flex-direction: column;
             gap: 8px;
             text-align: left;
+        }
+        .identity-section label {
+            color: #ffffff !important;
         }
 
         .school-row {
@@ -313,10 +323,14 @@
         select {
             width: 100%;
             padding: 8px;
-            border: 1px solid #ccc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 4px;
             font-size: 14px;
-            background-color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
         }
 
         .player-input-box {
@@ -340,6 +354,15 @@
         .player-input-box label {
             font-weight: bold;
             font-size: 0.85rem;
+            color: #000000 !important;
+        }
+        .player-input-box input {
+            color: #000000 !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(0, 0, 0, 0.3) !important;
+        }
+        .player-input-box input::placeholder {
+            color: rgba(0, 0, 0, 0.6) !important;
         }
 
         #start-btn {
@@ -349,20 +372,21 @@
             font-size: 18px;
             font-weight: bold;
             color: white;
-            background-color: #27ae60;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
             border: none;
             border-radius: 50px;
             cursor: pointer;
             opacity: 0.5;
             pointer-events: none;
-            transition: all 0.2s;
-            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
         }
 
         #start-btn.active {
             opacity: 1;
             pointer-events: all;
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
         }
 
         .player-input-box.hidden {
@@ -371,66 +395,103 @@
 
         #back-to-menu {
             margin-top: 10px;
-            background: #e0e0e0;
-            color: #333;
-            border: 1px solid #ccc;
+            background: transparent;
+            color: var(--primary-color, #00f2ea);
+            border: 1px solid var(--primary-color, #00f2ea);
             padding: 8px 15px;
             border-radius: 20px;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.3s ease;
             width: 100%;
         }
 
         #back-to-menu:hover {
-            background: #d4d4d4;
+            background: var(--primary-color, #00f2ea);
+            color: var(--dark-bg, #121222);
         }
 
         /* --- AREA GAME --- */
         #game-screen {
             display: none;
             flex-direction: column;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
             height: 100%;
             z-index: 10;
         }
 
-        /* LINTASAN BALAP LARI (Running Track Style) */
+        /* Animasi Scrolling (Pelan dari kanan ke kiri) */
+        @keyframes scrollTrack {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: -52px 0, 0 0; } /* Vertikal tetap, horizontal bergerak -52px */
+        }
+        
+        @keyframes scrollStadiumImg {
+            from { background-position-x: 0; }
+            to { background-position-x: -10000px; }
+        }
+
+        /* LINTASAN BALAP LARI (Stadion Style) */
         .race-track-area {
-            height: 65%;
+            height: 75%;
             background-color: var(--track-bg);
             background-image:
-                repeating-linear-gradient(90deg, transparent 0, transparent 50px, rgba(255, 255, 255, 0.05) 50px, rgba(255, 255, 255, 0.05) 52px),
-                repeating-linear-gradient(0deg, transparent 0, transparent 50px, rgba(0, 0, 0, 0.02) 50px, rgba(0, 0, 0, 0.02) 52px);
-
+                repeating-linear-gradient(90deg, transparent 0, transparent 50px, rgba(255, 255, 255, 0.15) 50px, rgba(255, 255, 255, 0.15) 52px),
+                repeating-linear-gradient(0deg, transparent 0, transparent 50px, rgba(0, 0, 0, 0.1) 50px, rgba(0, 0, 0, 0.1) 52px);
             position: relative;
             display: flex;
             flex-direction: column;
-            justify-content: space-evenly;
-            /* Distribusi merata antar pelari */
-            padding: 20px 0;
+            justify-content: flex-end;
+            padding-bottom: 0; /* Rapat ke bawah */
             overflow: hidden;
-            border-top: 5px solid white;
-            border-bottom: 5px solid white;
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+            border-top: 4px solid #27ae60;
+            border-bottom: 4px solid #27ae60;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+            /* Tambahkan animasi lintasan bergeser */
+            animation: scrollTrack 0.6s linear infinite;
         }
 
-        /* Mode 2 Pemain: Kembali ke jalur normal (tidak tumpang tindih) */
+        /* Penonton Atas Stadion (Gambar) */
+        .race-track-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30%; /* Sedikit diperlebar agar gambar lebih jelas */
+            background: url('stadium_crowd.png') repeat-x center bottom;
+            background-size: auto 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            z-index: 0;
+            border-bottom: 4px solid #fff;
+            /* Tambahkan animasi penonton bergeser (sedikit lebih pelan u/ efek paralaks) */
+            animation: scrollStadiumImg 150s linear infinite;
+        }
+
+        .start-text {
+            z-index: 2;
+        }
+
+        /* Mode 2 Pemain: Lintasan ditata di bawah berdekatan */
         .race-track-area.two-player {
-            justify-content: space-evenly;
-            gap: 0;
+            justify-content: flex-end;
+            gap: 10px;
         }
 
-        /* Tinggi jalur dikembalikan normal untuk jarak */
+        /* Tinggi jalur diperbesar agar sangat luas untuk berlari */
         .race-track-area.two-player .track-lane {
-            height: 25%;
+            height: 33%;
             border-top: 3px solid var(--line-color);
             border-bottom: 3px solid var(--line-color);
         }
 
         .track-lane {
             position: relative;
-            height: 20%;
-            /* Cukup lebar untuk 4 jalur */
+            height: 33%;
+            /* Cukup lebar untuk 2 jalur besar */
             width: 100%;
             border-top: 3px solid var(--line-color);
             border-bottom: 3px solid var(--line-color);
@@ -458,8 +519,8 @@
         .start-line {
             position: absolute;
             left: 0%;
-            /* Paling kiri */
-            top: 0;
+            /* Terbatas pada area lari (di bawah stadion 30%) */
+            top: 30%;
             bottom: 0;
             width: 8px;
             background-color: white;
@@ -470,9 +531,9 @@
         /* Teks Start - DIPINDAH AGAR BERADA DI DEPAN GARIS */
         .start-text {
             position: absolute;
-            left: 3%;
+            left: 1%;
             /* Setelah garis start 0% */
-            top: 50%;
+            top: 65%; /* Berada di tengah-tengah area lari (rata-rata 30% s.d 100%) */
             transform: translateY(-50%) rotate(-90deg);
             color: white;
             font-weight: 800;
@@ -486,7 +547,7 @@
         .finish-line {
             position: absolute;
             right: 5%;
-            top: 0;
+            top: 30%; /* Berada di bawah area stadion penonton */
             bottom: 0;
             width: 25px;
             background-image: repeating-linear-gradient(45deg, #000, #000 10px, #fff 10px, #fff 20px);
@@ -498,8 +559,8 @@
 
         .bike {
             position: absolute;
-            left: 4%;
-            /* Posisi awal setelah garis start */
+            left: 1%;
+            /* Posisi awal tepat setelah garis start */
             width: 120px;
             height: 100px;
             transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -513,13 +574,13 @@
             object-fit: contain;
         }
 
-        /* QUIZ AREA (35% LAYAR - BERJAJAR 4 KOLOM) */
+        /* QUIZ AREA (25% LAYAR - BERJAJAR 4 KOLOM) */
         .quiz-area {
-            height: 35%;
+            height: 25%;
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 4px;
-            padding: 5px;
+            gap: 2px;
+            padding: 2px;
             background-color: #ecf0f1;
         }
 
@@ -584,18 +645,18 @@
 
         .question-box {
             background: white;
-            padding: 5px;
+            padding: 2px;
             border-radius: 4px;
             flex-grow: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.1;
             overflow-y: auto;
             color: #2c3e50;
             min-height: 0;
@@ -604,16 +665,16 @@
         .options-grid {
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 0;
         }
 
         .option-btn {
-            padding: 4px 2px;
+            padding: 2px 2px;
             border: 1px solid #bdc3c7;
-            border-radius: 4px;
+            border-bottom: none;
             background: white;
             color: #333;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -622,7 +683,16 @@
             text-align: center;
             line-height: 1.1;
             transition: background 0.2s;
-            min-height: 30px;
+            min-height: 25px;
+        }
+        .option-btn:first-child {
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+        .option-btn:last-child {
+            border-bottom: 1px solid #bdc3c7;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
         }
 
         .option-btn.disabled {
@@ -1384,11 +1454,11 @@
 
             /* Add spacing between touch targets */
             .options-grid {
-                gap: 8px;
+                gap: 0;
             }
 
             .answer-btn {
-                margin: 4px 0;
+                margin: 0;
             }
 
             /* Improve form inputs for mobile */
@@ -1502,22 +1572,52 @@
 </head>
 
 <body>
-    <!-- Latar Belakang Animasi -->
-    <div class="animated-background">
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
+    <header class="navbar navbar-expand-lg navbar-dark p-3 px-md-4 mb-0 shadow-sm" style="flex-shrink: 0; background: rgba(26, 32, 44, 0.95); z-index: 1000; border-bottom: 3px solid rgba(255, 255, 255, 0.1);">
+        <div class="container-fluid">
+            <a href="index.html" class="navbar-brand fw-bold">TEGAS OPTIMAL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kuesioner.html"><i class="fas fa-tasks me-1"></i>Kuesioner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rekomendasi.html"><i class="fas fa-chart-bar me-1"></i>Rekomendasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sumber.html"><i class="fas fa-book me-1"></i>Sumber</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://aplikasiaigaya.github.io/index.html"><i class="fas fa-robot me-1"></i>AI Gaya Belajar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="log.html"><i class="fas fa-comment-dots me-1"></i>Log & Umpan Balik</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div id="main-content-wrapper" style="flex: 1; position: relative; width: 100%; overflow: hidden;">
+        <div class="animated-background"></div>
+        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        
+    <!-- DASHBOARD UTAMA (Pilih Mode) -->
+    <div id="main-dashboard" style="display: flex; position: absolute; z-index: 110; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); backdrop-filter: blur(5px);">
+        <div class="dashboard-header" style="text-align: center; background: rgba(255,255,255,0.95); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <i class="fas fa-running text-warning" style="font-size: 4rem;"></i>
+            <h1 style="color: #2c3e50; font-weight: 800; margin-top: 15px; font-size: 2.5rem;">LOMBA LARI KELAS 6</h1>
+            <p class="subtitle" style="font-weight: bold; color: #7f8c8d; font-size: 1.2rem;">Pilih Mode Permainan</p>
+            <div class="mode-selection d-flex justify-content-center gap-4 mt-4 flex-wrap">
+                <button id="btn-1-player" onclick="showPlayerSetup(1)" class="btn btn-outline-primary" style="width: 160px; height: 150px; border-radius: 15px; border-width: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s; background: white;">
+                    <i class="fas fa-user mb-3 text-primary" style="font-size: 3rem;"></i>
+                    <span class="mode-text fs-5 fw-bold text-dark">1 Pemain</span>
+                </button>
+                <button id="btn-2-player" onclick="showPlayerSetup(2)" class="btn btn-outline-warning" style="width: 160px; height: 150px; border-radius: 15px; border-width: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s; background: white;">
+                    <i class="fas fa-user-friends mb-3 text-warning" style="font-size: 3rem;"></i>
+                    <span class="mode-text fs-5 fw-bold text-dark">2 Pemain</span>
+                </button>
+            </div>
+            <button onclick="window.location.href='index.html'" class="btn btn-secondary mt-4 w-100 fw-bold" style="border-radius: 12px; padding: 12px;">Kembali ke Beranda</button>
+        </div>
     </div>
 
-    <!-- HALAMAN REGISTRASI (Akan langsung ditampilkan) -->
-    <div id="login-screen" style="display: flex;">
+    <!-- HALAMAN REGISTRASI -->
+    <div id="login-screen" style="display: none;">
         <div class="login-container">
             <h2 id="setup-title">Registrasi 2 Pelari</h2>
 
@@ -1559,14 +1659,14 @@
 
             <!-- Jalur P1 (RUNNER) -->
             <div class="track-lane p1-track">
-                <div class="bike" id="bike-p1" style="left: 16%;">
+                <div class="bike" id="bike-p1" style="left: 1%;">
                     <img src="https://iili.io/fxHmCCl.png" alt="Player 1 Icon"
                         style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
             </div>
             <!-- Jalur P2 (RUNNER) -->
             <div class="track-lane p2-track">
-                <div class="bike" id="bike-p2" style="left: 16%;">
+                <div class="bike" id="bike-p2" style="left: 1%;">
                     <img src="https://iili.io/fxHmIa9.png" alt="Player 2 Icon"
                         style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
@@ -1628,7 +1728,7 @@
                 <button id="self-learn-ai-btn"
                     onclick="window.open('https://wampiaigayabelajar.netlify.app/', '_blank')">Mencoba Belajar Sendiri
                     (AI)</button>
-                <button onclick="location.reload()">Main Lagi</button>
+                <button style="background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; border: none; font-weight: bold;" onclick="resetGameAndShowLogin()">Main Lagi</button>
             </div>
         </div>
     </div>
@@ -1837,7 +1937,7 @@
 
         function getActivePlayersId() {
             const activeIds = ['p1'];
-            if (document.getElementById('p2-name').value) {
+            if (playerCount === 2) {
                 activeIds.push('p2');
             }
             return activeIds;
@@ -1870,12 +1970,20 @@
         }
 
         function showPlayerSetup(mode) {
-            playerCount = 2; // Paksa 2 pemain
+            playerCount = mode;
 
             document.querySelectorAll('.player-input-box').forEach(box => box.classList.add('hidden'));
-            document.querySelectorAll('.p1-box, .p2-box').forEach(box => box.classList.remove('hidden'));
-            document.getElementById('setup-title').innerText = "Registrasi 2 Pelari";
-            document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
+            document.querySelector('.p1-box').classList.remove('hidden');
+            
+            if (mode === 2) {
+                document.querySelector('.p2-box').classList.remove('hidden');
+                document.getElementById('setup-title').innerText = "Registrasi 2 Pelari";
+                document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
+            } else {
+                document.getElementById('setup-title').innerText = "Registrasi 1 Pelari";
+                document.getElementById('player-inputs').style.gridTemplateColumns = '1fr';
+                document.getElementById('p2-name').value = '';
+            }
 
             document.getElementById('main-dashboard').style.display = 'none';
             document.getElementById('login-screen').style.display = 'flex';
@@ -1883,7 +1991,8 @@
         }
 
         function returnToDashboard() {
-            window.location.href = 'index.html';
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-dashboard').style.display = 'flex';
         }
 
         function checkInputs() {
@@ -1893,7 +2002,7 @@
             const p2 = document.getElementById('p2-name').value;
 
             const btn = document.getElementById('start-btn');
-            if (school && city && p1) btn.classList.add('active');
+            if (school && city && p1 && (playerCount === 1 || p2)) btn.classList.add('active');
             else btn.classList.remove('active');
         }
 
@@ -1923,7 +2032,7 @@
                 document.getElementById(`disp-${pid}-name`).innerText = players[pid].name;
                 document.getElementById(`score-${pid}`).innerText = "0";
                 document.getElementById(`q-count-${pid}`).innerText = "1/" + TOTAL_STEPS;
-                document.getElementById(`bike-${pid}`).style.left = '4%';
+                document.getElementById(`bike-${pid}`).style.left = '1%';
                 players[pid].score = 0;
                 players[pid].qIndex = 0;
                 players[pid].isFrozen = false;
@@ -2311,7 +2420,8 @@
 
         function resetGameAndShowLogin() {
             sessionStorage.clear(); // Clear saved results
-            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('main-dashboard').style.display = 'flex';
+            document.getElementById('login-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'none';
             document.getElementById('result-screen').style.display = 'none';
 
@@ -2326,27 +2436,21 @@
             for (const pid in players) {
                 players[pid] = { id: pid, name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 };
             }
-            playerCount = 2; // Reset to default 2-player setup logic
-            showPlayerSetup(playerCount);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             loadResultsFromSession(); // Try to load results first
             if (document.getElementById('result-screen').style.display !== 'flex') {
-                // If no results loaded, show login screen and check inputs
-                document.getElementById('login-screen').style.display = 'flex';
-                checkInputs();
-            }
-            // Ensure player setup is for 2 players initially if not loading results
-            if (playerCount === 2) {
-                document.querySelectorAll('.p1-box, .p2-box').forEach(box => box.classList.remove('hidden'));
-                document.getElementById('setup-title').innerText = "Registrasi 2 Pelari";
-                document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
+                // If no results loaded, show dashboard Mode Selection
+                document.getElementById('main-dashboard').style.display = 'flex';
+                document.getElementById('login-screen').style.display = 'none';
             }
         });
 
 
     </script>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

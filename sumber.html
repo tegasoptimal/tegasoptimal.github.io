@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -873,6 +873,10 @@
             const visualSourceSection = document.getElementById('visual-source');
             const kinestheticSourceSection = document.getElementById('kinesthetic-source');
 
+            const vCount = urlParams.get('v') || '';
+            const aCount = urlParams.get('a') || '';
+            const kCount = urlParams.get('k') || '';
+
             if (playerName) {
                 sourceTitle.innerText = `Sumber Informasi untuk ${playerName}`;
                 sourceIntroText.innerText = `Berikut adalah sumber-sumber yang relevan dengan gaya belajar ${dominantStyle} Anda:`;
@@ -906,9 +910,9 @@
                 document.querySelector('.container ul').style.display = 'block';
             }
 
-            // Ensure back button preserves style and name parameters
+            // Ensure back button preserves style, name, and score parameters
             backToRecoBtn.onclick = function () {
-                window.location.href = `rekomendasi.html?style=${dominantStyle || ''}&name=${playerName || ''}`;
+                window.location.href = `rekomendasi.html?style=${dominantStyle || ''}&name=${encodeURIComponent(playerName || '')}&v=${vCount}&a=${aCount}&k=${kCount}`;
             };
         });
 
