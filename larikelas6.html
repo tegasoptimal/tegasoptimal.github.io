@@ -669,21 +669,24 @@
         }
 
         .option-btn {
-            padding: 0; /* Completely removed padding */
+            padding: 4px; /* Added padding to give text breathing room */
             border: 1px solid #bdc3c7;
             border-bottom: none;
             background: white;
             color: #333;
-            font-size: 1rem; /* Maximize font size */
-            font-weight: 800; /* Extra bold */
+            font-size: 0.85rem; /* Adjusted base font-size */
+            font-weight: 700; /* Changed from 800 so it wraps better */
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            line-height: 1.0;
+            line-height: 1.2; /* Increased from 1.0 to prevent overlapping */
             transition: background 0.2s;
-            min-height: 35px; /* Increased height to fit larger text comfortably */
+            min-height: 35px; /* Minimal height to accommodate touch */
+            word-wrap: break-word; /* Ensure long words break */
+            white-space: normal; /* Allow text to wrap if too long */
+            width: 100%;
         }
         .option-btn:first-child {
             border-top-left-radius: 4px;
@@ -1406,6 +1409,23 @@
                 width: 100vw;
             }
 
+            /* Adjust layout proportions so quiz area is larger on mobile */
+            .race-track-area {
+                height: 65% !important;
+            }
+            .quiz-area {
+                height: 35% !important;
+            }
+
+            /* Adjust question box for mobile so it leaves room for buttons */
+            .question-box {
+                flex-grow: 0 !important;
+                max-height: 40% !important;
+                font-size: 0.85rem !important;
+                padding: 4px !important;
+                margin-bottom: 2px !important;
+            }
+
             /* Login screen scrollable if content overflows */
             #login-screen {
                 overflow-y: auto;
@@ -1445,7 +1465,7 @@
             /* ===== TOUCH TARGETS ===== */
             /* Ensure all buttons meet minimum touch target */
             button,
-            .answer-btn,
+            .option-btn,
             .reco-btn-player {
                 min-height: 44px;
                 min-width: 44px;
@@ -1457,7 +1477,7 @@
                 gap: 0;
             }
 
-            .answer-btn {
+            .option-btn {
                 margin: 0;
             }
 
@@ -1534,9 +1554,9 @@
                 min-height: 45px;
             }
 
-            .answer-btn {
+            .option-btn {
                 font-size: 0.65rem;
-                padding: 7px 8px;
+                padding: 4px 5px;
             }
 
             .bike {
@@ -1564,7 +1584,7 @@
                 font-size: 1.2rem;
             }
 
-            .answer-btn {
+            .option-btn {
                 font-size: 1.1rem;
             }
         }
@@ -1660,14 +1680,14 @@
             <!-- Jalur P1 (RUNNER) -->
             <div class="track-lane p1-track">
                 <div class="bike" id="bike-p1" style="left: 1%;">
-                    <img src="https://iili.io/fxHmCCl.png" alt="Player 1 Icon"
+                    <img src="https://images2.imgbox.com/de/32/eH8Ad7bQ_o.png" alt="Player 1 Icon"
                         style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
             </div>
             <!-- Jalur P2 (RUNNER) -->
             <div class="track-lane p2-track">
                 <div class="bike" id="bike-p2" style="left: 1%;">
-                    <img src="https://iili.io/fxHmIa9.png" alt="Player 2 Icon"
+                    <img src="https://images2.imgbox.com/97/78/3xBWK4lU_o.png" alt="Player 2 Icon"
                         style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
             </div>
