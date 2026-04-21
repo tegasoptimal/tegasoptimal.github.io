@@ -905,7 +905,7 @@
 
         /* LINTASAN BALAP LARI (Stadion Style) */
         .race-track-area {
-            height: 75%;
+            height: 65%;
             background-color: var(--track-bg);
             background-image:
                 repeating-linear-gradient(90deg, transparent 0, transparent 50px, rgba(255, 255, 255, 0.15) 50px, rgba(255, 255, 255, 0.15) 52px),
@@ -1053,7 +1053,7 @@
 
         /* QUIZ AREA wrapper */
         .quiz-area {
-            height: 25%;
+            height: 35%;
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             gap: 6px;
@@ -1076,16 +1076,14 @@
             display: flex;
             flex-direction: column;
             border-radius: 8px;
-            overflow: hidden;
-            border: none;
-            /* Hapus border kuis */
-            background: white;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            min-height: 0;
             height: 100%;
+            min-height: 0;
+            overflow-y: auto;
             box-sizing: border-box;
             position: relative;
             gap: 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .player-zone.hidden {
@@ -1142,39 +1140,28 @@
 
         /* Question box - Standar */
         .question-box {
-            padding: 12px 15px;
-            flex: 0 1 auto;
-            min-height: 0;
-            max-height: 45%;
+            padding: 10px 15px;
+            flex: 0 0 auto;
+            min-height: 50px;
+            max-height: none;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             margin: 0;
-            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
-            /* Warna biru muda menarik */
-            border-bottom: 6px solid #f1f3f5;
-            /* Pembatas persegi panjang seukuran margin */
-            font-size: 0.95rem;
-            font-weight: 500;
-            line-height: 1.35;
+            background: #0f172a; /* Biru Tua pekat */
+            border: none; /* Batas dihapus agar menyatu */
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1.4;
             overflow-y: auto;
-            color: #0369a1;
-            /* Warna teks biru gelap agar kontras */
+            color: #ffffff;
             border-radius: 0;
             transition: all 0.2s ease;
-            /* Transisi halus */
             cursor: default;
         }
 
-        /* Efek Hover di Area Soal */
-        .question-box:hover {
-            font-weight: 800;
-            /* Menjadi Bold saat hover */
-            color: #0c4a6e;
-            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%);
-            transform: scale(1.01);
-        }
+
 
         /* Options grid */
         .options-grid {
@@ -1184,18 +1171,19 @@
             padding: 0;
             flex: 1 1 0;
             min-height: 0;
-            overflow: hidden;
+            max-height: none;
+            overflow-y: auto;
             background: white;
             /* Konsisten putih, hapus warna abu/coklat */
         }
 
         /* Option buttons - Standar kuis */
         .option-btn {
-            padding: 10px 15px;
+            padding: 5px 10px;
             border: 1px solid #eee;
             background: white;
             color: #333;
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -1204,8 +1192,8 @@
             text-align: center;
             line-height: 1.25;
             transition: all 0.2s;
-            flex: 1 1 0;
-            min-height: 0;
+            flex: 0 1 auto;
+            min-height: 40px;
             word-wrap: break-word;
             white-space: normal;
             width: 100%;
@@ -1237,12 +1225,7 @@
             pointer-events: none;
         }
 
-        .option-btn:hover {
-            background-color: #f0f9ff;
-            font-weight: 800;
-            color: #0369a1;
-            border-color: #bae6fd;
-        }
+
 
         .option-btn:active {
             background-color: #e9ecef;
@@ -1492,7 +1475,7 @@
 
             /* Area Permainan */
             .race-track-area {
-                height: 70%;
+                height: 65%;
                 /* Lebih besar untuk arena balap */
                 padding: 30px 0;
             }
@@ -1541,7 +1524,7 @@
             }
 
             .quiz-area {
-                height: 30%;
+                height: 35%;
                 /* Lebih kecil untuk kontrol kuis */
                 gap: 8px;
                 padding: 10px;
@@ -1566,9 +1549,9 @@
 
             .question-box {
                 padding: 10px;
-                font-size: 1.4rem;
-                min-height: 70px;
-                margin-bottom: 8px;
+                font-size: 1.6rem;
+                padding: 15px;
+                min-height: 100px;
             }
 
             .options-grid {
@@ -1576,8 +1559,8 @@
             }
 
             .option-btn {
-                padding: 8px 5px;
-                font-size: 1.2rem;
+                padding: 4px 6px;
+                font-size: 1.1rem;
                 min-height: 50px;
                 border-radius: 8px;
             }
@@ -1705,15 +1688,15 @@
             }
 
             .question-box {
-                font-size: 0.75rem;
+                font-size: 1.4rem;
                 padding: 6px;
                 min-height: 50px;
                 margin-bottom: 5px;
             }
 
             .answer-btn {
-                font-size: 0.7rem;
-                padding: 8px 10px;
+                font-size: 0.65rem;
+                padding: 4px 6px;
                 min-height: 44px;
             }
 
@@ -1772,7 +1755,7 @@
             }
 
             .question-box {
-                font-size: 0.85rem;
+                font-size: 1.2rem;
                 padding: 8px;
                 min-height: 55px;
             }
@@ -1804,7 +1787,7 @@
             }
 
             .question-box {
-                font-size: 0.95rem;
+                font-size: 1.4rem;
                 padding: 10px;
                 min-height: 60px;
             }
@@ -1827,12 +1810,12 @@
         /* Tablet Portrait (768px - 1023px) */
         @media (min-width: 768px) and (max-width: 1023px) {
             .question-box {
-                font-size: 1.1rem;
+                font-size: 1.3rem;
                 padding: 12px;
             }
 
-            .answer-btn {
-                font-size: 1rem;
+            .option-btn {
+                font-size: 1.1rem;
                 padding: 12px 18px;
             }
 
@@ -1959,11 +1942,11 @@
 
             /* Adjust layout proportions so quiz area is larger on mobile */
             .race-track-area {
-                height: 58% !important;
+                height: 55% !important;
             }
 
             .quiz-area {
-                height: 42% !important;
+                height: 45% !important;
             }
 
             /* Adjust question box for mobile so it leaves room for buttons */
@@ -2136,11 +2119,13 @@
             }
 
             .question-box {
-                font-size: 1.2rem;
+                font-size: 1.15rem;
+                padding: 10px;
             }
 
             .option-btn {
-                font-size: 1.1rem;
+                font-size: 0.95rem;
+                padding: 5px 10px;
             }
         }
     </style>
