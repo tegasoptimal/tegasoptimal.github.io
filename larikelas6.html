@@ -31,6 +31,15 @@
             user-select: none;
         }
 
+        /* Pastikan input selalu bisa diketik */
+        input,
+        textarea,
+        select {
+            user-select: text !important;
+            -webkit-user-select: text !important;
+            pointer-events: auto !important;
+        }
+
         body {
             /* Overriding style.css for game viewport */
             height: 100vh;
@@ -180,7 +189,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: #ffffff;
         }
-        
+
         .login-container h2 {
             color: #ffffff;
         }
@@ -213,202 +222,650 @@
             transform: rotate(0deg);
         }
 
-        /* Style untuk tombol pilihan mode */
-        .mode-selection {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 30px;
+        /* ============================================
+           PREMIUM DASHBOARD CARD STYLES
+           ============================================ */
+
+        /* Animated rotating border using conic-gradient */
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
         }
 
-        .mode-selection button {
+        @keyframes spin-border {
+            from {
+                --angle: 0deg;
+            }
+
+            to {
+                --angle: 360deg;
+            }
+        }
+
+        @keyframes shine-sweep {
+            0% {
+                left: -120%;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            60% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 130%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+            }
+        }
+
+        @keyframes float-icon {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        @keyframes title-glow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(255, 180, 0, 0.4);
+            }
+
+            50% {
+                text-shadow: 0 0 40px rgba(255, 180, 0, 0.9), 0 0 60px rgba(255, 100, 0, 0.4);
+            }
+        }
+
+        /* Dashboard overlay */
+        .dashboard-overlay {
+            position: absolute;
+            inset: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            background: rgba(5, 10, 30, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 20px;
-            width: 180px;
-            height: 150px;
-            background: white;
-            border: 2px solid #ddd;
-            border-radius: 15px;
+        }
+
+        /* Main dashboard card */
+        .dashboard-card-main {
+            position: relative;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.97) 0%, rgba(30, 41, 70, 0.97) 100%);
+            border-radius: 28px;
+            padding: 44px 50px 36px;
+            text-align: center;
+            max-width: 560px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        /* Dashboard header icon */
+        .dash-icon-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            margin-bottom: 18px;
+            animation: float-icon 3s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.45);
+        }
+
+        .dash-icon-wrap i {
+            font-size: 2.4rem;
+            color: white;
+        }
+
+        /* Dashboard title */
+        .dash-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #fbbf24, #f97316, #fbbf24);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: title-glow 3s ease-in-out infinite;
+            margin-bottom: 6px;
+            line-height: 1.1;
+        }
+
+        .dash-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+
+        /* Separator line */
+        .dash-separator {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            border-radius: 2px;
+            margin: 0 auto 32px;
+        }
+
+        /* Mode selection wrapper */
+        .mode-selection {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        /* --- Rotating border card wrapper --- */
+        .mode-card-wrapper {
+            position: relative;
+            border-radius: 22px;
+            padding: 3px;
+            /* thickness of the border */
+            background: conic-gradient(from var(--angle), #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff, #ff6b6b);
+            animation: spin-border 3s linear infinite;
             cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        .mode-selection button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-            border-color: #3498db;
+        .mode-card-wrapper:hover {
+            transform: translateY(-8px) scale(1.04);
         }
 
-        .mode-selection button i {
-            font-size: 3rem;
+        /* Glow aura that appears at hover */
+        .mode-card-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 26px;
+            background: conic-gradient(from var(--angle), #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff, #ff6b6b);
+            filter: blur(14px);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.4s;
+            animation: spin-border 3s linear infinite;
+        }
+
+        .mode-card-wrapper:hover::after {
+            opacity: 0.7;
+        }
+
+        /* Inner card */
+        .mode-card-inner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            width: 170px;
+            height: 165px;
+            background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Shine sweep overlay */
+        .mode-card-inner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+            transform: skewX(-15deg);
+            opacity: 0;
+            transition: none;
+            pointer-events: none;
+        }
+
+        .mode-card-wrapper:hover .mode-card-inner::before {
+            animation: shine-sweep 0.7s ease forwards;
+        }
+
+        /* Card icon circle */
+        .card-icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-icon-circle.blue {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .card-icon-circle.amber {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+        }
+
+        .card-icon-circle i {
+            font-size: 1.9rem;
+            color: white;
+        }
+
+        /* Card label */
+        .card-label {
+            font-size: 1rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.95);
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .card-sub {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.38);
+            margin-top: -8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Back button */
+        .dash-back-btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        .dash-back-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ============================================
+           PREMIUM REGISTRATION FORM STYLES
+           ============================================ */
+
+        @keyframes input-focus-glow {
+            from {
+                box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+            }
+
+            to {
+                box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+            }
+        }
+
+        /* Login screen overlay */
+        #login-screen {
+            position: absolute;
+            inset: 0;
+            z-index: 105;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 10, 30, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 16px;
+        }
+
+        /* Registration card */
+        .login-container {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.98) 0%, rgba(22, 34, 60, 0.98) 100%);
+            backdrop-filter: blur(20px);
+            padding: 36px 40px 30px;
+            border-radius: 26px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            width: 100%;
+            max-width: 580px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-height: 95vh;
+            overflow-y: auto;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        /* Registration title */
+        .reg-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .reg-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            margin-bottom: 4px;
+        }
+
+        .reg-icon-wrap i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        #setup-title {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reg-subtitle-text {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.38);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Section label */
+        .reg-section-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
             margin-bottom: 10px;
         }
 
-        .mode-selection button .mode-text {
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: #333;
+        .reg-section-label::before,
+        .reg-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
         }
 
-        .mode-selection button .mode-tagline {
-            font-size: 0.8rem;
-            color: #777;
-        }
-
-        #btn-2-player i {
-            color: #f1c40f;
-        }
-
-        #btn-4-player i {
-            color: #2ecc71;
-        }
-
-        /* REGISTRATION FORM STYLES */
-        h2 {
-            margin: 0 0 10px 0;
-            color: #ffffff;
-            font-size: 1.5rem;
-        }
-
-        .topic-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed #ccc;
-        }
-
+        /* School info section */
         .identity-section {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 12px;
             text-align: left;
-        }
-        .identity-section label {
-            color: #ffffff !important;
         }
 
         .school-row {
             display: flex;
-            gap: 10px;
-        }
-
-        .players-grid-input {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 12px;
         }
 
         .input-group {
             display: flex;
             flex-direction: column;
             flex: 1;
+            gap: 6px;
         }
 
-        .input-group label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 2px;
-            color: #34495e;
+        .input-group label,
+        .identity-section label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5) !important;
         }
 
         input,
         select {
             width: 100%;
-            padding: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
+            padding: 11px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
             font-size: 14px;
-            background-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
             color: #ffffff;
-        }
-        input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
+            transition: border-color 0.25s, background 0.25s;
+            outline: none;
         }
 
+        input:focus,
+        select:focus {
+            border-color: rgba(251, 191, 36, 0.6);
+            background: rgba(255, 255, 255, 0.1);
+            animation: input-focus-glow 0.3s forwards;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Players grid */
+        .players-grid-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Player input box - premium style */
         .player-input-box {
-            padding: 8px;
-            border-radius: 6px;
+            padding: 14px;
+            border-radius: 14px;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 8px;
+            border: 1px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-input-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            opacity: 0.07;
+            pointer-events: none;
+            /* jangan blokir klik ke input di dalamnya */
+            z-index: 0;
+        }
+
+        .player-input-box input,
+        .player-input-box label,
+        .player-badge {
+            position: relative;
+            z-index: 1;
         }
 
         .p1-box {
-            background-color: var(--p1-bg);
-            border: 1px solid var(--p1-color);
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.12), rgba(231, 76, 60, 0.04));
+            border-color: rgba(231, 76, 60, 0.45);
+            box-shadow: 0 4px 20px rgba(231, 76, 60, 0.12);
         }
 
         .p2-box {
-            background-color: var(--p2-bg);
-            border: 1px solid var(--p2-color);
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.12), rgba(52, 152, 219, 0.04));
+            border-color: rgba(52, 152, 219, 0.45);
+            box-shadow: 0 4px 20px rgba(52, 152, 219, 0.12);
         }
 
         .player-input-box label {
-            font-weight: bold;
-            font-size: 0.85rem;
-            color: #000000 !important;
-        }
-        .player-input-box input {
-            color: #000000 !important;
-            background-color: rgba(255, 255, 255, 0.9) !important;
-            border: 1px solid rgba(0, 0, 0, 0.3) !important;
-        }
-        .player-input-box input::placeholder {
-            color: rgba(0, 0, 0, 0.6) !important;
+            font-weight: 700 !important;
+            font-size: 0.72rem !important;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
         }
 
+        .p1-box label {
+            color: #fc8181 !important;
+        }
+
+        .p2-box label {
+            color: #63b3ed !important;
+        }
+
+        .player-input-box input {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        }
+
+        .p1-box input:focus {
+            border-color: rgba(231, 76, 60, 0.7) !important;
+            background: rgba(231, 76, 60, 0.1) !important;
+        }
+
+        .p2-box input:focus {
+            border-color: rgba(52, 152, 219, 0.7) !important;
+            background: rgba(52, 152, 219, 0.1) !important;
+        }
+
+        .player-input-box input::placeholder {
+            color: rgba(255, 255, 255, 0.25) !important;
+        }
+
+        /* Player badge inside box */
+        .player-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .player-badge .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .p1-box .badge-dot {
+            background: #fc8181;
+            box-shadow: 0 0 6px #fc8181;
+        }
+
+        .p2-box .badge-dot {
+            background: #63b3ed;
+            box-shadow: 0 0 6px #63b3ed;
+        }
+
+        /* Start button */
         #start-btn {
-            margin-top: 5px;
+            margin-top: 4px;
             width: 100%;
-            padding: 12px;
-            font-size: 18px;
-            font-weight: bold;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
             color: white;
-            background: linear-gradient(45deg, #3498db, #2ecc71);
+            background: linear-gradient(90deg, #f59e0b, #ef4444, #f59e0b);
+            background-size: 200% auto;
             border: none;
-            border-radius: 50px;
+            border-radius: 14px;
             cursor: pointer;
-            opacity: 0.5;
+            opacity: 0.4;
             pointer-events: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2);
         }
 
         #start-btn.active {
             opacity: 1;
             pointer-events: all;
+            box-shadow: 0 8px 30px rgba(239, 68, 68, 0.45);
+            animation: btn-shine 2.5s linear infinite;
+        }
+
+        @keyframes btn-shine {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        #start-btn.active:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            box-shadow: 0 12px 35px rgba(239, 68, 68, 0.6);
         }
 
         .player-input-box.hidden {
             display: none;
         }
 
+        /* Back to menu button */
         #back-to-menu {
-            margin-top: 10px;
-            background: transparent;
-            color: var(--primary-color, #00f2ea);
-            border: 1px solid var(--primary-color, #00f2ea);
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+            margin-top: 0;
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 11px 15px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             width: 100%;
+            letter-spacing: 0.5px;
         }
 
         #back-to-menu:hover {
-            background: var(--primary-color, #00f2ea);
-            color: var(--dark-bg, #121222);
+            background: rgba(255, 255, 255, 0.10);
+            color: rgba(255, 255, 255, 0.85);
+            border-color: rgba(255, 255, 255, 0.25);
         }
 
         /* --- AREA GAME --- */
@@ -425,13 +882,25 @@
 
         /* Animasi Scrolling (Pelan dari kanan ke kiri) */
         @keyframes scrollTrack {
-            from { background-position: 0 0, 0 0; }
-            to { background-position: -52px 0, 0 0; } /* Vertikal tetap, horizontal bergerak -52px */
+            from {
+                background-position: 0 0, 0 0;
+            }
+
+            to {
+                background-position: -52px 0, 0 0;
+            }
+
+            /* Vertikal tetap, horizontal bergerak -52px */
         }
-        
+
         @keyframes scrollStadiumImg {
-            from { background-position-x: 0; }
-            to { background-position-x: -10000px; }
+            from {
+                background-position-x: 0;
+            }
+
+            to {
+                background-position-x: -10000px;
+            }
         }
 
         /* LINTASAN BALAP LARI (Stadion Style) */
@@ -445,7 +914,8 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding-bottom: 0; /* Rapat ke bawah */
+            padding-bottom: 0;
+            /* Rapat ke bawah */
             overflow: hidden;
             border-top: 4px solid #27ae60;
             border-bottom: 4px solid #27ae60;
@@ -461,10 +931,11 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 30%; /* Sedikit diperlebar agar gambar lebih jelas */
+            height: 30%;
+            /* Sedikit diperlebar agar gambar lebih jelas */
             background: url('stadium_crowd.png') repeat-x center bottom;
             background-size: auto 100%;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
             z-index: 0;
             border-bottom: 4px solid #fff;
             /* Tambahkan animasi penonton bergeser (sedikit lebih pelan u/ efek paralaks) */
@@ -533,7 +1004,8 @@
             position: absolute;
             left: 1%;
             /* Setelah garis start 0% */
-            top: 65%; /* Berada di tengah-tengah area lari (rata-rata 30% s.d 100%) */
+            top: 65%;
+            /* Berada di tengah-tengah area lari (rata-rata 30% s.d 100%) */
             transform: translateY(-50%) rotate(-90deg);
             color: white;
             font-weight: 800;
@@ -547,7 +1019,8 @@
         .finish-line {
             position: absolute;
             right: 5%;
-            top: 30%; /* Berada di bawah area stadion penonton */
+            top: 30%;
+            /* Berada di bawah area stadion penonton */
             bottom: 0;
             width: 25px;
             background-image: repeating-linear-gradient(45deg, #000, #000 10px, #fff 10px, #fff 20px);
@@ -574,14 +1047,20 @@
             object-fit: contain;
         }
 
-        /* QUIZ AREA (25% LAYAR - BERJAJAR 4 KOLOM) */
+        /* ============================================
+           QUIZ AREA - MODERN PROFESSIONAL DARK THEME
+           ============================================ */
+
+        /* QUIZ AREA wrapper */
         .quiz-area {
             height: 25%;
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 0; /* Reduced from 2px */
-            padding: 0; /* Reduced from 2px */
-            background-color: #ecf0f1;
+            gap: 6px;
+            padding: 6px;
+            background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+            border-top: 2px solid rgba(255, 255, 255, 0.06);
+            box-sizing: border-box;
         }
 
         .quiz-area.two-player {
@@ -592,48 +1071,63 @@
             grid-template-columns: 1fr;
         }
 
+        /* Each player zone - CLEAN STANDAR STYLE */
         .player-zone {
-            padding: 1px; /* Reduced from 4px */
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
-            position: relative;
-            border-radius: 6px;
+            border-radius: 8px;
             overflow: hidden;
-            border: 2px solid transparent;
+            border: none;
+            /* Hapus border kuis */
             background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            min-height: 0;
+            height: 100%;
+            box-sizing: border-box;
+            position: relative;
+            gap: 0;
         }
 
         .player-zone.hidden {
             display: none;
         }
 
+        /* Tanpa border warna di bingkai kuis */
         .zone-p1 {
-            background-color: var(--p1-bg);
-            border-color: var(--p1-color);
+            border: none;
         }
 
         .zone-p2 {
-            background-color: var(--p2-bg);
-            border-color: var(--p2-color);
+            border: none;
         }
 
+        /* Player header bar */
         .player-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.8);
-            padding: 1px 2px; /* Reduced padding */
-            border-radius: 2px;
-            margin-bottom: 1px; /* Reduced from 2px */
-            font-size: 0.65rem; /* Slightly smaller */
-            color: #333;
+            padding: 5px 10px;
+            background: #f8f9fa;
+            border: none;
+            font-size: 0.75rem;
             font-weight: bold;
+            color: #333;
+            flex-shrink: 0;
+        }
+
+        .zone-p1 .player-header {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .zone-p2 .player-header {
+            background-color: #dbeafe;
+            color: #1d4ed8;
         }
 
         .p-name {
             text-transform: uppercase;
-            max-width: 50%;
+            max-width: 60%;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -641,87 +1135,141 @@
 
         .p-stats {
             font-size: 0.7rem;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 1px 6px;
+            border-radius: 4px;
         }
 
+        /* Question box - Standar */
         .question-box {
-            background: white;
-            padding: 4px;
-            border-radius: 4px;
-            flex-grow: 1;
+            padding: 12px 15px;
+            flex: 0 1 auto;
+            min-height: 0;
+            max-height: 45%;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            margin-bottom: 2px;
-            box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
-            font-size: 1rem; /* Slightly larger question text */
-            font-weight: 700;
-            line-height: 1.2;
+            margin: 0;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            /* Warna biru muda menarik */
+            border-bottom: 6px solid #f1f3f5;
+            /* Pembatas persegi panjang seukuran margin */
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.35;
             overflow-y: auto;
-            color: #2c3e50;
-            min-height: 0;
+            color: #0369a1;
+            /* Warna teks biru gelap agar kontras */
+            border-radius: 0;
+            transition: all 0.2s ease;
+            /* Transisi halus */
+            cursor: default;
         }
 
+        /* Efek Hover di Area Soal */
+        .question-box:hover {
+            font-weight: 800;
+            /* Menjadi Bold saat hover */
+            color: #0c4a6e;
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%);
+            transform: scale(1.01);
+        }
+
+        /* Options grid */
         .options-grid {
             display: flex;
             flex-direction: column;
             gap: 0;
+            padding: 0;
+            flex: 1 1 0;
+            min-height: 0;
+            overflow: hidden;
+            background: white;
+            /* Konsisten putih, hapus warna abu/coklat */
         }
 
+        /* Option buttons - Standar kuis */
         .option-btn {
-            padding: 4px; /* Added padding to give text breathing room */
-            border: 1px solid #bdc3c7;
-            border-bottom: none;
+            padding: 10px 15px;
+            border: 1px solid #eee;
             background: white;
             color: #333;
-            font-size: 0.85rem; /* Adjusted base font-size */
-            font-weight: 700; /* Changed from 800 so it wraps better */
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            line-height: 1.2; /* Increased from 1.0 to prevent overlapping */
-            transition: background 0.2s;
-            min-height: 35px; /* Minimal height to accommodate touch */
-            word-wrap: break-word; /* Ensure long words break */
-            white-space: normal; /* Allow text to wrap if too long */
+            line-height: 1.25;
+            transition: all 0.2s;
+            flex: 1 1 0;
+            min-height: 0;
+            word-wrap: break-word;
+            white-space: normal;
             width: 100%;
+            /* Penuh */
+            margin: 0;
+            /* Menempel rapat */
+            border-radius: 0;
+            border-bottom: 1px solid #ddd;
+            /* Pemisah halus antar tombol */
+            position: relative;
+            overflow: hidden;
+            /* Penting untuk efek kilau */
         }
-        .option-btn:first-child {
-            border-top-left-radius: 4px;
-            border-top-right-radius: 4px;
+
+        /* Lapisan Kilauan (Shine) */
+        .option-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.4),
+                    transparent);
+            transform: skewX(-20deg);
+            transition: none;
+            pointer-events: none;
         }
-        .option-btn:last-child {
-            border-bottom: 1px solid #bdc3c7;
-            border-bottom-left-radius: 4px;
-            border-bottom-right-radius: 4px;
+
+        .option-btn:hover {
+            background-color: #f0f9ff;
+            font-weight: 800;
+            color: #0369a1;
+            border-color: #bae6fd;
+        }
+
+        .option-btn:active {
+            background-color: #e9ecef;
         }
 
         .option-btn.disabled {
             pointer-events: none;
-            opacity: 0.7;
+            opacity: 0.6;
         }
 
-        .option-btn:active {
-            background-color: #ddd;
-        }
-
-        .option-btn.selected-answer {
-            background-color: #2ecc71;
-            /* Green for correct answer */
-            color: white;
-            border-color: #27ae60;
-        }
-
+        /* Sederhanakan feedback + Jalankan Efek Kilauan */
+        .option-btn.selected-answer,
         .correct-feedback {
-            background-color: #2ecc71 !important;
+            background: #2ecc71 !important;
             color: white !important;
             border-color: #27ae60 !important;
         }
 
+        /* Trigger kilauan saat dipilih */
+        .option-btn.selected-answer::after,
+        .correct-feedback::after,
+        .wrong-feedback::after {
+            animation: shine-sweep 0.75s ease-in-out forwards;
+        }
+
         .wrong-feedback {
-            background-color: #e74c3c !important;
+            background: #e74c3c !important;
             color: white !important;
             border-color: #c0392b !important;
             animation: shake 0.3s;
@@ -1411,19 +1959,21 @@
 
             /* Adjust layout proportions so quiz area is larger on mobile */
             .race-track-area {
-                height: 65% !important;
+                height: 58% !important;
             }
+
             .quiz-area {
-                height: 35% !important;
+                height: 42% !important;
             }
 
             /* Adjust question box for mobile so it leaves room for buttons */
             .question-box {
-                flex-grow: 0 !important;
-                max-height: 40% !important;
-                font-size: 0.85rem !important;
+                flex: 0 1 auto !important;
+                max-height: 35% !important;
+                font-size: 0.8rem !important;
                 padding: 4px !important;
                 margin-bottom: 2px !important;
+                line-height: 1.2 !important;
             }
 
             /* Login screen scrollable if content overflows */
@@ -1465,10 +2015,15 @@
             /* ===== TOUCH TARGETS ===== */
             /* Ensure all buttons meet minimum touch target */
             button,
-            .option-btn,
             .reco-btn-player {
                 min-height: 44px;
                 min-width: 44px;
+                touch-action: manipulation;
+            }
+
+            /* Option btn TIDAK pakai min-height agar tidak overflow di HP kecil */
+            .option-btn {
+                min-height: 0;
                 touch-action: manipulation;
             }
 
@@ -1592,7 +2147,8 @@
 </head>
 
 <body>
-    <header class="navbar navbar-expand-lg navbar-dark p-3 px-md-4 mb-0 shadow-sm" style="flex-shrink: 0; background: rgba(26, 32, 44, 0.95); z-index: 1000; border-bottom: 3px solid rgba(255, 255, 255, 0.1);">
+    <header class="navbar navbar-expand-lg navbar-dark p-3 px-md-4 mb-0 shadow-sm"
+        style="flex-shrink: 0; background: rgba(26, 32, 44, 0.95); z-index: 1000; border-bottom: 3px solid rgba(255, 255, 255, 0.1);">
         <div class="container-fluid">
             <a href="index.html" class="navbar-brand fw-bold">TEGAS OPTIMAL</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -1601,12 +2157,18 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="kuesioner.html"><i class="fas fa-tasks me-1"></i>Kuesioner</a></li>
-                    <li class="nav-item"><a class="nav-link" href="rekomendasi.html"><i class="fas fa-chart-bar me-1"></i>Rekomendasi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="sumber.html"><i class="fas fa-book me-1"></i>Sumber</a></li>
-                    <li class="nav-item"><a class="nav-link" href="https://aplikasiaigaya.github.io/index.html"><i class="fas fa-robot me-1"></i>AI Gaya Belajar</a></li>
-                    <li class="nav-item"><a class="nav-link" href="log.html"><i class="fas fa-comment-dots me-1"></i>Log & Umpan Balik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i
+                                class="fas fa-home me-1"></i>Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kuesioner.html"><i
+                                class="fas fa-tasks me-1"></i>Kuesioner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rekomendasi.html"><i
+                                class="fas fa-chart-bar me-1"></i>Rekomendasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sumber.html"><i
+                                class="fas fa-book me-1"></i>Sumber</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://aplikasiaigaya.github.io/index.html"><i
+                                class="fas fa-robot me-1"></i>AI Gaya Belajar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="log.html"><i class="fas fa-comment-dots me-1"></i>Log
+                            & Umpan Balik</a></li>
                 </ul>
             </div>
         </div>
@@ -1614,861 +2176,929 @@
 
     <div id="main-content-wrapper" style="flex: 1; position: relative; width: 100%; overflow: hidden;">
         <div class="animated-background"></div>
-        <div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle"></div>
-        
-    <!-- DASHBOARD UTAMA (Pilih Mode) -->
-    <div id="main-dashboard" style="display: flex; position: absolute; z-index: 110; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); backdrop-filter: blur(5px);">
-        <div class="dashboard-header" style="text-align: center; background: rgba(255,255,255,0.95); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-            <i class="fas fa-running text-warning" style="font-size: 4rem;"></i>
-            <h1 style="color: #2c3e50; font-weight: 800; margin-top: 15px; font-size: 2.5rem;">LOMBA LARI KELAS 6</h1>
-            <p class="subtitle" style="font-weight: bold; color: #7f8c8d; font-size: 1.2rem;">Pilih Mode Permainan</p>
-            <div class="mode-selection d-flex justify-content-center gap-4 mt-4 flex-wrap">
-                <button id="btn-1-player" onclick="showPlayerSetup(1)" class="btn btn-outline-primary" style="width: 160px; height: 150px; border-radius: 15px; border-width: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s; background: white;">
-                    <i class="fas fa-user mb-3 text-primary" style="font-size: 3rem;"></i>
-                    <span class="mode-text fs-5 fw-bold text-dark">1 Pemain</span>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+
+        <!-- DASHBOARD UTAMA (Pilih Mode) -->
+        <div id="main-dashboard" style="display: flex; position: absolute; z-index: 110; width: 100%; height: 100%;">
+            <div class="dashboard-overlay">
+                <div class="dashboard-card-main">
+
+                    <!-- Icon & Title -->
+                    <div class="dash-icon-wrap">
+                        <i class="fas fa-person-running"></i>
+                    </div>
+                    <h1 class="dash-title">Lomba Lari</h1>
+                    <p class="dash-subtitle">Test Gaya Belajarmu &mdash; Tegas Optimal</p>
+                    <div class="dash-separator"></div>
+
+                    <!-- Mode Cards -->
+                    <p
+                        style="color: rgba(255,255,255,0.45); font-size: 0.8rem; letter-spacing: 2px; text-transform:uppercase; margin-bottom: 20px;">
+                        Pilih Mode Permainan</p>
+
+                    <div class="mode-selection">
+
+                        <!-- 1 Pemain -->
+                        <div class="mode-card-wrapper" onclick="showPlayerSetup(1)">
+                            <div class="mode-card-inner">
+                                <div class="card-icon-circle blue">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <div class="card-label">1 Pemain</div>
+                                    <div class="card-sub">Solo Mode</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2 Pemain -->
+                        <div class="mode-card-wrapper" onclick="showPlayerSetup(2)">
+                            <div class="mode-card-inner">
+                                <div class="card-icon-circle amber">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <div>
+                                    <div class="card-label">2 Pemain</div>
+                                    <div class="card-sub">Versus Mode</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Back Button -->
+                    <button class="dash-back-btn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-arrow-left me-2"></i>Kembali ke Beranda
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- HALAMAN REGISTRASI -->
+        <div id="login-screen" style="display: none;">
+            <div class="login-container">
+
+                <!-- Header -->
+                <div class="reg-header">
+                    <div class="reg-icon-wrap">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <h2 id="setup-title">Registrasi Pelari</h2>
+                    <span class="reg-subtitle-text">Tegas Optimal &mdash; Gaya Belajar</span>
+                </div>
+
+                <!-- Identitas Sekolah -->
+                <div class="identity-section">
+                    <div class="reg-section-label">Identitas Sekolah</div>
+                    <div class="school-row">
+                        <div class="input-group">
+                            <label>Asal Sekolah</label>
+                            <input type="text" id="shared-school" placeholder="Nama Sekolah" onkeyup="checkInputs()">
+                        </div>
+                        <div class="input-group">
+                            <label>Kota / Kab</label>
+                            <input type="text" id="shared-city" placeholder="Nama Kota" onkeyup="checkInputs()">
+                        </div>
+                    </div>
+
+                    <!-- Player Inputs -->
+                    <div class="reg-section-label" style="margin-top:4px;">Data Pelari</div>
+                    <div class="players-grid-input" id="player-inputs">
+                        <div class="player-input-box p1-box">
+                            <div class="player-badge">
+                                <span class="badge-dot"></span>
+                                <label>Pelari 1 &mdash; Merah</label>
+                            </div>
+                            <input type="text" id="p1-name" placeholder="Masukkan nama..." onkeyup="checkInputs()">
+                        </div>
+                        <div class="player-input-box p2-box">
+                            <div class="player-badge">
+                                <span class="badge-dot"></span>
+                                <label>Pelari 2 &mdash; Biru</label>
+                            </div>
+                            <input type="text" id="p2-name" placeholder="Masukkan nama..." onkeyup="checkInputs()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <button id="start-btn" onclick="startGame()">
+                    <i class="fas fa-rocket me-2"></i>MULAI LOMBA!
                 </button>
-                <button id="btn-2-player" onclick="showPlayerSetup(2)" class="btn btn-outline-warning" style="width: 160px; height: 150px; border-radius: 15px; border-width: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s; background: white;">
-                    <i class="fas fa-user-friends mb-3 text-warning" style="font-size: 3rem;"></i>
-                    <span class="mode-text fs-5 fw-bold text-dark">2 Pemain</span>
+                <button id="back-to-menu" onclick="returnToDashboard()">
+                    <i class="fas fa-arrow-left me-2"></i>Kembali ke Menu Utama
                 </button>
+
             </div>
-            <button onclick="window.location.href='index.html'" class="btn btn-secondary mt-4 w-100 fw-bold" style="border-radius: 12px; padding: 12px;">Kembali ke Beranda</button>
         </div>
-    </div>
 
-    <!-- HALAMAN REGISTRASI -->
-    <div id="login-screen" style="display: none;">
-        <div class="login-container">
-            <h2 id="setup-title">Registrasi 2 Pelari</h2>
+        <!-- AREA PERMAINAN -->
+        <div id="game-screen">
+            <div class="race-track-area">
+                <div class="start-text">START</div>
+                <div class="start-line"></div>
+                <div class="finish-line"></div>
 
-            <div class="identity-section">
-                <div class="school-row">
-                    <div class="input-group">
-                        <label>Asal Sekolah</label>
-                        <input type="text" id="shared-school" placeholder="Nama Sekolah" onkeyup="checkInputs()">
-                    </div>
-                    <div class="input-group">
-                        <label>Kota / Kab</label>
-                        <input type="text" id="shared-city" placeholder="Nama Kota" onkeyup="checkInputs()">
+                <!-- Jalur P1 (RUNNER) -->
+                <div class="track-lane p1-track">
+                    <div class="bike" id="bike-p1" style="left: 1%;">
+                        <img src="https://images2.imgbox.com/de/32/eH8Ad7bQ_o.png" alt="Player 1 Icon"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
                 </div>
-
-                <div class="players-grid-input" id="player-inputs">
-                    <div class="player-input-box p1-box">
-                        <label style="color: var(--p1-color);">Pelari 1 (Merah)</label>
-                        <input type="text" id="p1-name" placeholder="Nama..." onkeyup="checkInputs()">
-                    </div>
-                    <div class="player-input-box p2-box">
-                        <label style="color: var(--p2-color);">Pelari 2 (Biru)</label>
-                        <input type="text" id="p2-name" placeholder="Nama..." onkeyup="checkInputs()">
+                <!-- Jalur P2 (RUNNER) -->
+                <div class="track-lane p2-track">
+                    <div class="bike" id="bike-p2" style="left: 1%;">
+                        <img src="https://images2.imgbox.com/97/78/3xBWK4lU_o.png" alt="Player 2 Icon"
+                            style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
                 </div>
             </div>
 
-            <button id="start-btn" onclick="startGame()">MULAI LOMBA!</button>
-            <button id="back-to-menu" onclick="returnToDashboard()">Kembali ke Menu Utama</button>
-        </div>
-    </div>
-
-    <!-- AREA PERMAINAN -->
-    <div id="game-screen">
-        <div class="race-track-area">
-            <div class="start-text">START</div>
-            <div class="start-line"></div>
-            <div class="finish-line"></div>
-
-            <!-- Jalur P1 (RUNNER) -->
-            <div class="track-lane p1-track">
-                <div class="bike" id="bike-p1" style="left: 1%;">
-                    <img src="https://images2.imgbox.com/de/32/eH8Ad7bQ_o.png" alt="Player 1 Icon"
-                        style="width: 100%; height: 100%; object-fit: contain;">
+            <!-- QUIZ AREA -->
+            <div class="quiz-area" id="quiz-area-container">
+                <!-- P1 -->
+                <div class="player-zone zone-p1" id="zone-p1">
+                    <div class="player-header">
+                        <div id="disp-p1-name" class="p-name">P1</div>
+                        <div class="p-stats"><span id="score-p1">0</span> | <span id="q-count-p1">1/20</span></div>
+                    </div>
+                    <div class="question-box" id="q-box-p1">Memuat...</div>
+                    <div class="options-grid" id="opts-p1"></div>
                 </div>
-            </div>
-            <!-- Jalur P2 (RUNNER) -->
-            <div class="track-lane p2-track">
-                <div class="bike" id="bike-p2" style="left: 1%;">
-                    <img src="https://images2.imgbox.com/97/78/3xBWK4lU_o.png" alt="Player 2 Icon"
-                        style="width: 100%; height: 100%; object-fit: contain;">
+                <!-- P2 -->
+                <div class="player-zone zone-p2" id="zone-p2">
+                    <div class="player-header">
+                        <div id="disp-p2-name" class="p-name">P2</div>
+                        <div class="p-stats"><span id="score-p2">0</span> | <span id="q-count-p2">1/20</span></div>
+                    </div>
+                    <div class="question-box" id="q-box-p2">Memuat...</div>
+                    <div class="options-grid" id="opts-p2"></div>
                 </div>
             </div>
         </div>
 
-        <!-- QUIZ AREA -->
-        <div class="quiz-area" id="quiz-area-container">
-            <!-- P1 -->
-            <div class="player-zone zone-p1" id="zone-p1">
-                <div class="player-header">
-                    <div id="disp-p1-name" class="p-name">P1</div>
-                    <div class="p-stats"><span id="score-p1">0</span> | <span id="q-count-p1">1/20</span></div>
+        <!-- HASIL -->
+        <div id="result-screen">
+            <div id="result-content">
+                <h1 id="winner-text">Hasil Kuesioner:</h1>
+                <p id="player-result-summary" style="display: none;"></p> <!-- Hide for 2 players -->
+
+                <!-- New container for 2-player results -->
+                <div id="two-player-results-container">
+                    <!-- Player 1 Result Box -->
+                    <div id="p1-two-player-summary" class="player-summary-box p1-border">
+                        <h3 id="p1-two-player-name"></h3>
+                        <p class="dominant-style-text" id="p1-two-player-dominant"></p>
+                        <p class="style-counts" id="p1-two-player-counts"></p>
+                        <button class="reco-btn-player" id="two-player-reco-btn-p1">Lihat Rekomendasi P1</button>
+                    </div>
+                    <!-- Player 2 Result Box -->
+                    <div id="p2-two-player-summary" class="player-summary-box p2-border">
+                        <h3 id="p2-two-player-name"></h3>
+                        <p class="dominant-style-text" id="p2-two-player-dominant"></p>
+                        <p class="style-counts" id="p2-two-player-counts"></p>
+                        <button class="reco-btn-player" id="two-player-reco-btn-p2">Lihat Rekomendasi P2</button>
+                    </div>
                 </div>
-                <div class="question-box" id="q-box-p1">Memuat...</div>
-                <div class="options-grid" id="opts-p1"></div>
-            </div>
-            <!-- P2 -->
-            <div class="player-zone zone-p2" id="zone-p2">
-                <div class="player-header">
-                    <div id="disp-p2-name" class="p-name">P2</div>
-                    <div class="p-stats"><span id="score-p2">0</span> | <span id="q-count-p2">1/20</span></div>
+
+                <p>Data dikirim...</p>
+                <div id="loading-msg">Tunggu...</div>
+                <div class="result-actions">
+                    <button id="view-recommendation-btn" onclick="displayRecommendation()" style="display: none;">Lihat
+                        Rekomendasi</button>
+                    <button id="self-learn-ai-btn"
+                        onclick="window.open('https://wampiaigayabelajar.netlify.app/', '_blank')">Mencoba Belajar
+                        Sendiri
+                        (AI)</button>
+                    <button
+                        style="background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; border: none; font-weight: bold;"
+                        onclick="resetGameAndShowLogin()">Main Lagi</button>
                 </div>
-                <div class="question-box" id="q-box-p2">Memuat...</div>
-                <div class="options-grid" id="opts-p2"></div>
             </div>
         </div>
-    </div>
 
-    <!-- HASIL -->
-    <div id="result-screen">
-        <div id="result-content">
-            <h1 id="winner-text">Hasil Kuesioner:</h1>
-            <p id="player-result-summary" style="display: none;"></p> <!-- Hide for 2 players -->
+        <script>
+            // URL WEB APP ANDA DARI DEPLOYMENT APPS SCRIPT TERAKHIR:
+            var SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5UYqswnEZBTCNKCp7dp1jMCgjr_nEoROeg6-ZHSgbv63cVnhxcXIfoJPcNf4yfIKc/exec";
 
-            <!-- New container for 2-player results -->
-            <div id="two-player-results-container">
-                <!-- Player 1 Result Box -->
-                <div id="p1-two-player-summary" class="player-summary-box p1-border">
-                    <h3 id="p1-two-player-name"></h3>
-                    <p class="dominant-style-text" id="p1-two-player-dominant"></p>
-                    <p class="style-counts" id="p1-two-player-counts"></p>
-                    <button class="reco-btn-player" id="two-player-reco-btn-p1">Lihat Rekomendasi P1</button>
-                </div>
-                <!-- Player 2 Result Box -->
-                <div id="p2-two-player-summary" class="player-summary-box p2-border">
-                    <h3 id="p2-two-player-name"></h3>
-                    <p class="dominant-style-text" id="p2-two-player-dominant"></p>
-                    <p class="style-counts" id="p2-two-player-counts"></p>
-                    <button class="reco-btn-player" id="two-player-reco-btn-p2">Lihat Rekomendasi P2</button>
-                </div>
-            </div>
+            var TOTAL_STEPS = 23;
+            var playerCount = 2;
+            var isSetupComplete = false;
 
-            <p>Data dikirim...</p>
-            <div id="loading-msg">Tunggu...</div>
-            <div class="result-actions">
-                <button id="view-recommendation-btn" onclick="displayRecommendation()" style="display: none;">Lihat
-                    Rekomendasi</button>
-                <button id="self-learn-ai-btn"
-                    onclick="window.open('https://wampiaigayabelajar.netlify.app/', '_blank')">Mencoba Belajar Sendiri
-                    (AI)</button>
-                <button style="background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; border: none; font-weight: bold;" onclick="resetGameAndShowLogin()">Main Lagi</button>
-            </div>
-        </div>
-    </div>
+            var questions = [
+                {
+                    q: "Ketika saya merakit sesuatu, saya lebih suka...",
+                    a: [
+                        { text: "Mengikuti ilustrasi atau diagram.", type: 'V' },
+                        { text: "Mendengarkan instruksi lisan.", type: 'A' },
+                        { text: "Langsung mencoba merakitnya sendiri.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saat belajar materi baru, saya paling ingat jika...",
+                    a: [
+                        { text: "Melihatnya dalam bentuk tulisan, grafik, atau video.", type: 'V' },
+                        { text: "Mendengarkan penjelasan dari guru atau teman.", type: 'A' },
+                        { text: "Mencoba mempraktikkannya secara langsung.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Apa yang paling mungkin mengganggu saya di dalam kelas?",
+                    a: [
+                        { text: "Pemandangan atau aktivitas di luar jendela.", type: 'V' },
+                        { text: "Suara bising atau orang berbicara.", type: 'A' },
+                        { text: "Harus duduk diam untuk waktu yang lama.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika saya bertemu orang baru, saya paling mudah mengingat...",
+                    a: [
+                        { text: "Wajah mereka.", type: 'V' },
+                        { text: "Nama mereka setelah mendengarnya.", type: 'A' },
+                        { text: "Sesuatu yang kami lakukan bersama.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saya lebih suka membaca...",
+                    a: [
+                        { text: "Buku dengan banyak gambar atau ilustrasi.", type: 'V' },
+                        { text: "Buku yang diceritakan dengan baik lewat audiobook.", type: 'A' },
+                        { text: "Buku cerita petualangan yang membuat saya ingin bergerak.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saat memberikan petunjuk arah, saya cenderung...",
+                    a: [
+                        { text: "Menggambar peta atau menggunakan gerakan tangan untuk menunjukkan.", type: 'V' },
+                        { text: "Memberikan penjelasan lisan yang detail.", type: 'A' },
+                        { text: "Berjalan bersama orang tersebut untuk menunjukkan jalannya.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Di waktu luang, saya lebih menikmati...",
+                    a: [
+                        { text: "Menonton film atau pergi ke pameran seni.", type: 'V' },
+                        { text: "Mendengarkan musik atau podcast.", type: 'A' },
+                        { text: "Berolahraga atau melakukan aktivitas fisik.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Jika saya harus menghafal informasi, saya akan...",
+                    a: [
+                        { text: "Menulisnya berulang kali atau membuat catatan visual (mind map).", type: 'V' },
+                        { text: "Mengucapkannya berulang kali dengan suara keras.", type: 'A' },
+                        { text: "Berjalan bolak-balik sambil menghafal.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saat mengeja kata yang sulit, saya...",
+                    a: [
+                        { text: "Mencoba membayangkan bagaimana kata itu terlihat tertulis.", type: 'V' },
+                        { text: "Mengucapkannya huruf per huruf.", type: 'A' },
+                        { text: "Menulisnya di kertas untuk merasakan bentuknya.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saya paling mudah memahami ide-ide jika...",
+                    a: [
+                        { text: "Disajikan dalam bentuk grafik atau diagram alur.", type: 'V' },
+                        { text: "Dijelaskan melalui diskusi atau debat.", type: 'A' },
+                        { text: "Didemonstrasikan atau melalui simulasi.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika mengingat suatu peristiwa, saya paling sering teringat...",
+                    a: [
+                        { text: "Seperti apa pemandangannya.", type: 'V' },
+                        { text: "Apa yang dikatakan orang-orang.", type: 'A' },
+                        { text: "Apa yang saya rasakan dan lakukan saat itu.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saya lebih suka jika guru...",
+                    a: [
+                        { text: "Menggunakan papan tulis atau proyektor untuk penjelasan visual.", type: 'V' },
+                        { text: "Memberikan ceramah dan mendorong diskusi.", type: 'A' },
+                        { text: "Mengadakan kegiatan kelompok atau eksperimen.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saat berbelanja dan melihat barang baru, saya biasanya...",
+                    a: [
+                        { text: "Memperhatikan kemasan dan penampilannya.", type: 'V' },
+                        { text: "Bertanya kepada penjual tentang fitur-fiturnya.", type: 'A' },
+                        { text: "Memegang atau mencobanya terlebih dahulu.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika saya merasa bosan, saya kemungkinan besar akan... ",
+                    a: [
+                        { text: "Mencoret-coret atau menggambar.", type: 'V' },
+                        { text: "Berbicara dengan diri sendiri atau menyenandungkan lagu.", type: 'A' },
+                        { text: "Menggoyangkan kaki atau mengetukkan jari.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saya belajar matematika paling baik dengan...",
+                    a: [
+                        { text: "Melihat guru mengerjakan soal di papan tulis.", type: 'V' },
+                        { text: "Mendengarkan guru menjelaskan rumus dan logika.", type: 'A' },
+                        { text: "Menggunakan benda-benda (seperti balok) untuk membantu saya berhitung.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika harus mempresentasikan suatu topik, saya lebih suka...",
+                    a: [
+                        { text: "Menggunakan slide presentasi dengan banyak gambar dan diagram.", type: 'V' },
+                        { text: "Berbicara dan menjelaskan tanpa banyak alat bantu visual.", type: 'A' },
+                        { text: "Melakukan demonstrasi atau praktek langsung.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saya mengingat tugas atau pekerjaan rumah dengan cara...",
+                    a: [
+                        { text: "Menulis di agenda atau sticky notes berwarna-warni.", type: 'V' },
+                        { text: "Mengingat dari pengumuman lisan guru di kelas.", type: 'A' },
+                        { text: "Mengatur alarm atau pengingat yang bisa saya sentuh/pegang.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika belajar bahasa asing, saya paling mudah mengingat kosakata jika...",
+                    a: [
+                        { text: "Melihat kata-kata tertulis dan gambar ilustrasinya.", type: 'V' },
+                        { text: "Mendengar dan mengulang pengucapannya berkali-kali.", type: 'A' },
+                        { text: "Menggunakan kata tersebut dalam percakapan atau roleplay.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saat menghadapi masalah yang rumit, saya cenderung...",
+                    a: [
+                        { text: "Menggambar diagram atau membuat daftar langkah-langkah.", type: 'V' },
+                        { text: "Mendiskusikan masalah dengan teman atau guru.", type: 'A' },
+                        { text: "Langsung mencoba berbagai solusi (trial and error).", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika menonton pertunjukan atau konser, yang paling menarik perhatian saya adalah...",
+                    a: [
+                        { text: "Tata panggung, kostum, dan efek visual.", type: 'V' },
+                        { text: "Musik, lirik lagu, dan dialog.", type: 'A' },
+                        { text: "Gerakan tarian atau aksi para pemain.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Saya bisa berkonsentrasi paling baik ketika...",
+                    a: [
+                        { text: "Ruangan rapi, terorganisir, dan pencahayaan bagus.", type: 'V' },
+                        { text: "Lingkungan tenang tanpa gangguan suara.", type: 'A' },
+                        { text: "Saya bisa sambil bergerak atau melakukan aktivitas fisik ringan.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika belajar menggunakan gadget atau alat baru, saya...",
+                    a: [
+                        { text: "Membaca buku manual atau tutorial dengan gambar.", type: 'V' },
+                        { text: "Bertanya kepada orang yang sudah tahu cara pakainya.", type: 'A' },
+                        { text: "Langsung mencoba-coba sendiri hingga paham.", type: 'K' }
+                    ]
+                },
+                {
+                    q: "Ketika saya sedang senang atau sedih, saya lebih suka...",
+                    a: [
+                        { text: "Menulis di buku diary atau menggambar.", type: 'V' },
+                        { text: "Bercerita kepada teman atau keluarga.", type: 'A' },
+                        { text: "Melakukan aktivitas fisik seperti olahraga atau menari.", type: 'K' }
+                    ]
+                }
+            ];
 
-    <script>
-        // URL WEB APP ANDA DARI DEPLOYMENT APPS SCRIPT TERAKHIR:
-        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5UYqswnEZBTCNKCp7dp1jMCgjr_nEoROeg6-ZHSgbv63cVnhxcXIfoJPcNf4yfIKc/exec";
+            var players = {
+                p1: { id: 'p1', name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 },
+                p2: { id: 'p2', name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 }
+            };
+            var startTime;
+            var gameActive = false;
 
-        var TOTAL_STEPS = 23;
-        var playerCount = 2;
-        var isSetupComplete = false;
-
-        var questions = [
-            {
-                q: "Ketika saya merakit sesuatu, saya lebih suka...",
-                a: [
-                    { text: "Mengikuti ilustrasi atau diagram.", type: 'V' },
-                    { text: "Mendengarkan instruksi lisan.", type: 'A' },
-                    { text: "Langsung mencoba merakitnya sendiri.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saat belajar materi baru, saya paling ingat jika...",
-                a: [
-                    { text: "Melihatnya dalam bentuk tulisan, grafik, atau video.", type: 'V' },
-                    { text: "Mendengarkan penjelasan dari guru atau teman.", type: 'A' },
-                    { text: "Mencoba mempraktikkannya secara langsung.", type: 'K' }
-                ]
-            },
-            {
-                q: "Apa yang paling mungkin mengganggu saya di dalam kelas?",
-                a: [
-                    { text: "Pemandangan atau aktivitas di luar jendela.", type: 'V' },
-                    { text: "Suara bising atau orang berbicara.", type: 'A' },
-                    { text: "Harus duduk diam untuk waktu yang lama.", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika saya bertemu orang baru, saya paling mudah mengingat...",
-                a: [
-                    { text: "Wajah mereka.", type: 'V' },
-                    { text: "Nama mereka setelah mendengarnya.", type: 'A' },
-                    { text: "Sesuatu yang kami lakukan bersama.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saya lebih suka membaca...",
-                a: [
-                    { text: "Buku dengan banyak gambar atau ilustrasi.", type: 'V' },
-                    { text: "Buku yang diceritakan dengan baik lewat audiobook.", type: 'A' },
-                    { text: "Buku cerita petualangan yang membuat saya ingin bergerak.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saat memberikan petunjuk arah, saya cenderung...",
-                a: [
-                    { text: "Menggambar peta atau menggunakan gerakan tangan untuk menunjukkan.", type: 'V' },
-                    { text: "Memberikan penjelasan lisan yang detail.", type: 'A' },
-                    { text: "Berjalan bersama orang tersebut untuk menunjukkan jalannya.", type: 'K' }
-                ]
-            },
-            {
-                q: "Di waktu luang, saya lebih menikmati...",
-                a: [
-                    { text: "Menonton film atau pergi ke pameran seni.", type: 'V' },
-                    { text: "Mendengarkan musik atau podcast.", type: 'A' },
-                    { text: "Berolahraga atau melakukan aktivitas fisik.", type: 'K' }
-                ]
-            },
-            {
-                q: "Jika saya harus menghafal informasi, saya akan...",
-                a: [
-                    { text: "Menulisnya berulang kali atau membuat catatan visual (mind map).", type: 'V' },
-                    { text: "Mengucapkannya berulang kali dengan suara keras.", type: 'A' },
-                    { text: "Berjalan bolak-balik sambil menghafal.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saat mengeja kata yang sulit, saya...",
-                a: [
-                    { text: "Mencoba membayangkan bagaimana kata itu terlihat tertulis.", type: 'V' },
-                    { text: "Mengucapkannya huruf per huruf.", type: 'A' },
-                    { text: "Menulisnya di kertas untuk merasakan bentuknya.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saya paling mudah memahami ide-ide jika...",
-                a: [
-                    { text: "Disajikan dalam bentuk grafik atau diagram alur.", type: 'V' },
-                    { text: "Dijelaskan melalui diskusi atau debat.", type: 'A' },
-                    { text: "Didemonstrasikan atau melalui simulasi.", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika mengingat suatu peristiwa, saya paling sering teringat...",
-                a: [
-                    { text: "Seperti apa pemandangannya.", type: 'V' },
-                    { text: "Apa yang dikatakan orang-orang.", type: 'A' },
-                    { text: "Apa yang saya rasakan dan lakukan saat itu.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saya lebih suka jika guru...",
-                a: [
-                    { text: "Menggunakan papan tulis atau proyektor untuk penjelasan visual.", type: 'V' },
-                    { text: "Memberikan ceramah dan mendorong diskusi.", type: 'A' },
-                    { text: "Mengadakan kegiatan kelompok atau eksperimen.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saat berbelanja dan melihat barang baru, saya biasanya...",
-                a: [
-                    { text: "Memperhatikan kemasan dan penampilannya.", type: 'V' },
-                    { text: "Bertanya kepada penjual tentang fitur-fiturnya.", type: 'A' },
-                    { text: "Memegang atau mencobanya terlebih dahulu.", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika saya merasa bosan, saya kemungkinan besar akan... ",
-                a: [
-                    { text: "Mencoret-coret atau menggambar.", type: 'V' },
-                    { text: "Berbicara dengan diri sendiri atau menyenandungkan lagu.", type: 'A' },
-                    { text: "Menggoyangkan kaki atau mengetukkan jari.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saya belajar matematika paling baik dengan...",
-                a: [
-                    { text: "Melihat guru mengerjakan soal di papan tulis.", type: 'V' },
-                    { text: "Mendengarkan guru menjelaskan rumus dan logika.", type: 'A' },
-                    { text: "Menggunakan benda-benda (seperti balok) untuk membantu saya berhitung.", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika harus mempresentasikan suatu topik, saya lebih suka...",
-                a: [
-                    { text: "Menggunakan slide presentasi dengan banyak gambar dan diagram.", type: 'V' },
-                    { text: "Berbicara dan menjelaskan tanpa banyak alat bantu visual.", type: 'A' },
-                    { text: "Melakukan demonstrasi atau praktek langsung.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saya mengingat tugas atau pekerjaan rumah dengan cara...",
-                a: [
-                    { text: "Menulis di agenda atau sticky notes berwarna-warni.", type: 'V' },
-                    { text: "Mengingat dari pengumuman lisan guru di kelas.", type: 'A' },
-                    { text: "Mengatur alarm atau pengingat yang bisa saya sentuh/pegang.", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika belajar bahasa asing, saya paling mudah mengingat kosakata jika...",
-                a: [
-                    { text: "Melihat kata-kata tertulis dan gambar ilustrasinya.", type: 'V' },
-                    { text: "Mendengar dan mengulang pengucapannya berkali-kali.", type: 'A' },
-                    { text: "Menggunakan kata tersebut dalam percakapan atau roleplay.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saat menghadapi masalah yang rumit, saya cenderung...",
-                a: [
-                    { text: "Menggambar diagram atau membuat daftar langkah-langkah.", type: 'V' },
-                    { text: "Mendiskusikan masalah dengan teman atau guru.", type: 'A' },
-                    { text: "Langsung mencoba berbagai solusi (trial and error).", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika menonton pertunjukan atau konser, yang paling menarik perhatian saya adalah...",
-                a: [
-                    { text: "Tata panggung, kostum, dan efek visual.", type: 'V' },
-                    { text: "Musik, lirik lagu, dan dialog.", type: 'A' },
-                    { text: "Gerakan tarian atau aksi para pemain.", type: 'K' }
-                ]
-            },
-            {
-                q: "Saya bisa berkonsentrasi paling baik ketika...",
-                a: [
-                    { text: "Ruangan rapi, terorganisir, dan pencahayaan bagus.", type: 'V' },
-                    { text: "Lingkungan tenang tanpa gangguan suara.", type: 'A' },
-                    { text: "Saya bisa sambil bergerak atau melakukan aktivitas fisik ringan.", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika belajar menggunakan gadget atau alat baru, saya...",
-                a: [
-                    { text: "Membaca buku manual atau tutorial dengan gambar.", type: 'V' },
-                    { text: "Bertanya kepada orang yang sudah tahu cara pakainya.", type: 'A' },
-                    { text: "Langsung mencoba-coba sendiri hingga paham.", type: 'K' }
-                ]
-            },
-            {
-                q: "Ketika saya sedang senang atau sedih, saya lebih suka...",
-                a: [
-                    { text: "Menulis di buku diary atau menggambar.", type: 'V' },
-                    { text: "Bercerita kepada teman atau keluarga.", type: 'A' },
-                    { text: "Melakukan aktivitas fisik seperti olahraga atau menari.", type: 'K' }
-                ]
+            function getActivePlayersId() {
+                const activeIds = ['p1'];
+                if (playerCount === 2) {
+                    activeIds.push('p2');
+                }
+                return activeIds;
             }
-        ];
 
-        var players = {
-            p1: { id: 'p1', name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 },
-            p2: { id: 'p2', name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 }
-        };
-        var startTime;
-        var gameActive = false;
+            function checkAllFinished() {
+                const activePlayers = getActivePlayersId();
+                const allFinished = activePlayers.every(pid => players[pid].isFinished);
 
-        function getActivePlayersId() {
-            const activeIds = ['p1'];
-            if (playerCount === 2) {
-                activeIds.push('p2');
-            }
-            return activeIds;
-        }
-
-        function checkAllFinished() {
-            const activePlayers = getActivePlayersId();
-            const allFinished = activePlayers.every(pid => players[pid].isFinished);
-
-            if (allFinished) {
-                const winnerId = determineWinner(activePlayers);
-                endGame(winnerId);
-            }
-        }
-
-        function determineWinner(activeIds) {
-            let maxScore = -1;
-            let winners = [];
-
-            for (const pid of activeIds) {
-                if (players[pid].score > maxScore) {
-                    maxScore = players[pid].score;
-                    winners = [pid];
-                } else if (players[pid].score === maxScore) {
-                    winners.push(pid);
+                if (allFinished) {
+                    const winnerId = determineWinner(activePlayers);
+                    endGame(winnerId);
                 }
             }
 
-            return winners[0] || activeIds[0];
-        }
+            function determineWinner(activeIds) {
+                let maxScore = -1;
+                let winners = [];
 
-        function showPlayerSetup(mode) {
-            playerCount = mode;
+                for (const pid of activeIds) {
+                    if (players[pid].score > maxScore) {
+                        maxScore = players[pid].score;
+                        winners = [pid];
+                    } else if (players[pid].score === maxScore) {
+                        winners.push(pid);
+                    }
+                }
 
-            document.querySelectorAll('.player-input-box').forEach(box => box.classList.add('hidden'));
-            document.querySelector('.p1-box').classList.remove('hidden');
-            
-            if (mode === 2) {
-                document.querySelector('.p2-box').classList.remove('hidden');
-                document.getElementById('setup-title').innerText = "Registrasi 2 Pelari";
-                document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
-            } else {
-                document.getElementById('setup-title').innerText = "Registrasi 1 Pelari";
-                document.getElementById('player-inputs').style.gridTemplateColumns = '1fr';
-                document.getElementById('p2-name').value = '';
+                return winners[0] || activeIds[0];
             }
 
-            document.getElementById('main-dashboard').style.display = 'none';
-            document.getElementById('login-screen').style.display = 'flex';
-            checkInputs();
-        }
+            function showPlayerSetup(mode) {
+                playerCount = mode;
 
-        function returnToDashboard() {
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('main-dashboard').style.display = 'flex';
-        }
+                document.querySelectorAll('.player-input-box').forEach(box => box.classList.add('hidden'));
+                document.querySelector('.p1-box').classList.remove('hidden');
 
-        function checkInputs() {
-            const school = document.getElementById('shared-school').value;
-            const city = document.getElementById('shared-city').value;
-            const p1 = document.getElementById('p1-name').value;
-            const p2 = document.getElementById('p2-name').value;
+                if (mode === 2) {
+                    document.querySelector('.p2-box').classList.remove('hidden');
+                    document.getElementById('setup-title').innerText = "Registrasi 2 Pelari";
+                    document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
+                } else {
+                    document.getElementById('setup-title').innerText = "Registrasi 1 Pelari";
+                    document.getElementById('player-inputs').style.gridTemplateColumns = '1fr';
+                    document.getElementById('p2-name').value = '';
+                }
 
-            const btn = document.getElementById('start-btn');
-            if (school && city && p1 && (playerCount === 1 || p2)) btn.classList.add('active');
-            else btn.classList.remove('active');
-        }
-
-        function shuffleArray(array) {
-            let newArr = JSON.parse(JSON.stringify(array));
-            for (let i = newArr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+                document.getElementById('main-dashboard').style.display = 'none';
+                document.getElementById('login-screen').style.display = 'flex';
+                checkInputs();
             }
-            return newArr;
-        }
 
-        function startGame() {
-            const school = document.getElementById('shared-school').value;
-            const city = document.getElementById('shared-city').value;
-            if (!school || !city) return;
-
-            players.p1.name = document.getElementById('p1-name').value;
-            players.p2.name = document.getElementById('p2-name').value; // This might be empty for 1 player mode
-
-            const activePlayers = getActivePlayersId();
-
-            // Set playerCount based on activePlayers length
-            playerCount = activePlayers.length;
-
-            activePlayers.forEach(pid => {
-                document.getElementById(`disp-${pid}-name`).innerText = players[pid].name;
-                document.getElementById(`score-${pid}`).innerText = "0";
-                document.getElementById(`q-count-${pid}`).innerText = "1/" + TOTAL_STEPS;
-                document.getElementById(`bike-${pid}`).style.left = '1%';
-                players[pid].score = 0;
-                players[pid].qIndex = 0;
-                players[pid].isFrozen = false;
-                players[pid].isFinished = false;
-                players[pid].vCount = 0; // Reset V count
-                players[pid].aCount = 0; // Reset A count
-                players[pid].kCount = 0; // Reset K count
-                document.getElementById(`zone-${pid}`).style.pointerEvents = 'auto';
-                document.getElementById(`q-box-${pid}`).innerText = "Memuat...";
-            });
-
-            // Sembunyikan atau tampilkan elemen pemain 2 sesuai jumlah pemain
-            const p2Elements = document.querySelectorAll('.p2-track, #zone-p2');
-            p2Elements.forEach(el => {
-                el.classList.toggle('hidden', playerCount === 1);
-            });
-
-            const quizAreaContainer = document.getElementById('quiz-area-container');
-            quizAreaContainer.classList.toggle('two-player', playerCount === 2);
-            quizAreaContainer.classList.toggle('one-player', playerCount === 1);
-
-            document.querySelector('.race-track-area').classList.toggle('two-player', playerCount === 2);
-
-            let currentQuestions = questions;
-
-            // Gandakan pertanyaan jika kurang dari 20 untuk memastikan permainan berjalan
-            while (currentQuestions.length < TOTAL_STEPS) currentQuestions = currentQuestions.concat(currentQuestions);
-            // Potong jika lebih dari 20 (agar konsisten)
-            if (currentQuestions.length > TOTAL_STEPS) currentQuestions = currentQuestions.slice(0, TOTAL_STEPS);
-
-            activePlayers.forEach(pid => {
-                players[pid].qList = shuffleArray(currentQuestions);
-                renderQuestion(pid);
-            });
-
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('game-screen').style.display = 'flex';
-            startTime = new Date();
-            gameActive = true;
-        }
-
-        function loadResultsFromSession() {
-            const savedResults = sessionStorage.getItem('kuesionerResults');
-            if (!savedResults) return;
-
-            const sessionResults = JSON.parse(savedResults);
-            playerCount = sessionResults.playerCount;
-
-            document.getElementById('shared-school').value = sessionResults.sharedSchool || '';
-            document.getElementById('shared-city').value = sessionResults.sharedCity || '';
-
-            // Restore player data
-            for (const pid in sessionResults.playersData) {
-                players[pid] = { ...players[pid], ...sessionResults.playersData[pid] };
-                // Also populate registration inputs, so they are not empty if user returns
-                const nameInput = document.getElementById(`${pid}-name`);
-                if (nameInput) nameInput.value = players[pid].name;
+            function returnToDashboard() {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-dashboard').style.display = 'flex';
             }
-            checkInputs(); // Update start button state
 
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('game-screen').style.display = 'none';
-            document.getElementById('result-screen').style.display = 'flex';
-            document.getElementById('result-content').style.display = 'block';
+            function checkInputs() {
+                const school = document.getElementById('shared-school').value;
+                const city = document.getElementById('shared-city').value;
+                const p1 = document.getElementById('p1-name').value;
+                const p2 = document.getElementById('p2-name').value;
 
-            document.getElementById('winner-text').innerHTML = sessionResults.winnerText;
-
-            if (playerCount === 1) {
-                const p1 = players[getActivePlayersId()[0]];
-                document.getElementById('player-result-summary').innerHTML = `(Visual: ${p1.vCount}, Auditori: ${p1.aCount}, Kinestetik: ${p1.kCount})`;
-                document.getElementById('player-result-summary').style.display = 'block';
-                document.getElementById('view-recommendation-btn').style.display = 'inline-block';
-                document.getElementById('view-recommendation-btn').onclick = () => {
-                    window.location.href = `rekomendasi.html?style=${p1.dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
-                };
-                document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
-                document.getElementById('two-player-results-container').style.display = 'none';
-            } else if (playerCount === 2) {
-                document.getElementById('two-player-results-container').style.display = 'flex';
-                document.getElementById('player-result-summary').style.display = 'none';
-                document.getElementById('view-recommendation-btn').style.display = 'none';
-
-                const p1 = players.p1;
-                const p2 = players.p2;
-
-                document.getElementById('p1-two-player-name').innerText = p1.name;
-                document.getElementById('p1-two-player-dominant').innerText = `Gaya Belajar: ${p1.dominantStyle}`;
-                document.getElementById('p1-two-player-counts').innerText = `(V: ${p1.vCount}, A: ${p1.aCount}, K: ${p1.kCount})`;
-                document.getElementById('two-player-reco-btn-p1').onclick = () => {
-                    window.location.href = `rekomendasi.html?style=${p1.dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
-                };
-
-                document.getElementById('p2-two-player-name').innerText = p2.name;
-                document.getElementById('p2-two-player-dominant').innerText = `Gaya Belajar: ${p2.dominantStyle}`;
-                document.getElementById('p2-two-player-counts').innerText = `(V: ${p2.vCount}, A: ${p2.aCount}, K: ${p2.kCount})`;
-                document.getElementById('two-player-reco-btn-p2').onclick = () => {
-                    window.location.href = `rekomendasi.html?style=${p2.dominantStyle}&name=${encodeURIComponent(p2.name)}&v=${p2.vCount}&a=${p2.aCount}&k=${p2.kCount}`;
-                };
-                document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
+                const btn = document.getElementById('start-btn');
+                if (school && city && p1 && (playerCount === 1 || p2)) btn.classList.add('active');
+                else btn.classList.remove('active');
             }
-        }
 
-        function renderQuestion(pid) {
-            const p = players[pid];
-            const qBox = document.getElementById(`q-box-${pid}`);
-            const optsContainer = document.getElementById(`opts-${pid}`);
+            function shuffleArray(array) {
+                let newArr = JSON.parse(JSON.stringify(array));
+                for (let i = newArr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+                }
+                return newArr;
+            }
 
-            if (p.isFinished) {
-                qBox.innerText = `KUESIONER SELESAI! Menunggu hasil akhir...`;
+            function startGame() {
+                const school = document.getElementById('shared-school').value;
+                const city = document.getElementById('shared-city').value;
+                if (!school || !city) return;
+
+                players.p1.name = document.getElementById('p1-name').value;
+                players.p2.name = document.getElementById('p2-name').value; // This might be empty for 1 player mode
+
+                const activePlayers = getActivePlayersId();
+
+                // Set playerCount based on activePlayers length
+                playerCount = activePlayers.length;
+
+                activePlayers.forEach(pid => {
+                    document.getElementById(`disp-${pid}-name`).innerText = players[pid].name;
+                    document.getElementById(`score-${pid}`).innerText = "0";
+                    document.getElementById(`q-count-${pid}`).innerText = "1/" + TOTAL_STEPS;
+                    document.getElementById(`bike-${pid}`).style.left = '1%';
+                    players[pid].score = 0;
+                    players[pid].qIndex = 0;
+                    players[pid].isFrozen = false;
+                    players[pid].isFinished = false;
+                    players[pid].vCount = 0; // Reset V count
+                    players[pid].aCount = 0; // Reset A count
+                    players[pid].kCount = 0; // Reset K count
+                    document.getElementById(`zone-${pid}`).style.pointerEvents = 'auto';
+                    document.getElementById(`q-box-${pid}`).innerText = "Memuat...";
+                });
+
+                // Sembunyikan atau tampilkan elemen pemain 2 sesuai jumlah pemain
+                const p2Elements = document.querySelectorAll('.p2-track, #zone-p2');
+                p2Elements.forEach(el => {
+                    el.classList.toggle('hidden', playerCount === 1);
+                });
+
+                const quizAreaContainer = document.getElementById('quiz-area-container');
+                quizAreaContainer.classList.toggle('two-player', playerCount === 2);
+                quizAreaContainer.classList.toggle('one-player', playerCount === 1);
+
+                document.querySelector('.race-track-area').classList.toggle('two-player', playerCount === 2);
+
+                let currentQuestions = questions;
+
+                // Gandakan pertanyaan jika kurang dari 20 untuk memastikan permainan berjalan
+                while (currentQuestions.length < TOTAL_STEPS) currentQuestions = currentQuestions.concat(currentQuestions);
+                // Potong jika lebih dari 20 (agar konsisten)
+                if (currentQuestions.length > TOTAL_STEPS) currentQuestions = currentQuestions.slice(0, TOTAL_STEPS);
+
+                activePlayers.forEach(pid => {
+                    players[pid].qList = shuffleArray(currentQuestions);
+                    renderQuestion(pid);
+                });
+
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('game-screen').style.display = 'flex';
+                startTime = new Date();
+                gameActive = true;
+            }
+
+            function loadResultsFromSession() {
+                const savedResults = sessionStorage.getItem('kuesionerResults');
+                if (!savedResults) return;
+
+                const sessionResults = JSON.parse(savedResults);
+                playerCount = sessionResults.playerCount;
+
+                document.getElementById('shared-school').value = sessionResults.sharedSchool || '';
+                document.getElementById('shared-city').value = sessionResults.sharedCity || '';
+
+                // Restore player data
+                for (const pid in sessionResults.playersData) {
+                    players[pid] = { ...players[pid], ...sessionResults.playersData[pid] };
+                    // Also populate registration inputs, so they are not empty if user returns
+                    const nameInput = document.getElementById(`${pid}-name`);
+                    if (nameInput) nameInput.value = players[pid].name;
+                }
+                checkInputs(); // Update start button state
+
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('game-screen').style.display = 'none';
+                document.getElementById('result-screen').style.display = 'flex';
+                document.getElementById('result-content').style.display = 'block';
+
+                document.getElementById('winner-text').innerHTML = sessionResults.winnerText;
+
+                if (playerCount === 1) {
+                    const p1 = players[getActivePlayersId()[0]];
+                    document.getElementById('player-result-summary').innerHTML = `(Visual: ${p1.vCount}, Auditori: ${p1.aCount}, Kinestetik: ${p1.kCount})`;
+                    document.getElementById('player-result-summary').style.display = 'block';
+                    document.getElementById('view-recommendation-btn').style.display = 'inline-block';
+                    document.getElementById('view-recommendation-btn').onclick = () => {
+                        window.location.href = `rekomendasi.html?style=${p1.dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
+                    };
+                    document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
+                    document.getElementById('two-player-results-container').style.display = 'none';
+                } else if (playerCount === 2) {
+                    document.getElementById('two-player-results-container').style.display = 'flex';
+                    document.getElementById('player-result-summary').style.display = 'none';
+                    document.getElementById('view-recommendation-btn').style.display = 'none';
+
+                    const p1 = players.p1;
+                    const p2 = players.p2;
+
+                    document.getElementById('p1-two-player-name').innerText = p1.name;
+                    document.getElementById('p1-two-player-dominant').innerText = `Gaya Belajar: ${p1.dominantStyle}`;
+                    document.getElementById('p1-two-player-counts').innerText = `(V: ${p1.vCount}, A: ${p1.aCount}, K: ${p1.kCount})`;
+                    document.getElementById('two-player-reco-btn-p1').onclick = () => {
+                        window.location.href = `rekomendasi.html?style=${p1.dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
+                    };
+
+                    document.getElementById('p2-two-player-name').innerText = p2.name;
+                    document.getElementById('p2-two-player-dominant').innerText = `Gaya Belajar: ${p2.dominantStyle}`;
+                    document.getElementById('p2-two-player-counts').innerText = `(V: ${p2.vCount}, A: ${p2.aCount}, K: ${p2.kCount})`;
+                    document.getElementById('two-player-reco-btn-p2').onclick = () => {
+                        window.location.href = `rekomendasi.html?style=${p2.dominantStyle}&name=${encodeURIComponent(p2.name)}&v=${p2.vCount}&a=${p2.aCount}&k=${p2.kCount}`;
+                    };
+                    document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
+                }
+            }
+
+            function renderQuestion(pid) {
+                const p = players[pid];
+                const qBox = document.getElementById(`q-box-${pid}`);
+                const optsContainer = document.getElementById(`opts-${pid}`);
+
+                if (p.isFinished) {
+                    qBox.innerText = `KUESIONER SELESAI! Menunggu hasil akhir...`;
+                    optsContainer.innerHTML = '';
+                    return;
+                }
+
+                // Atur hitungan soal yang sedang dicoba
+                const displayQIndex = p.qIndex < TOTAL_STEPS ? p.qIndex + 1 : TOTAL_STEPS;
+                document.getElementById(`q-count-${pid}`).innerText = `${displayQIndex}/${TOTAL_STEPS}`;
+
+
+                if (p.qIndex >= p.qList.length) p.qIndex = 0;
+                const qData = p.qList[p.qIndex];
+
+                qBox.innerHTML = qData.q;
+
                 optsContainer.innerHTML = '';
-                return;
+
+                let choices = shuffleArray(qData.a);
+
+                choices.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = c.text;
+                    btn.setAttribute('data-type', c.type);
+                    btn.onclick = (event) => handleAnswer(pid, c.type, event.target);
+                    optsContainer.appendChild(btn);
+                });
             }
 
-            // Atur hitungan soal yang sedang dicoba
-            const displayQIndex = p.qIndex < TOTAL_STEPS ? p.qIndex + 1 : TOTAL_STEPS;
-            document.getElementById(`q-count-${pid}`).innerText = `${displayQIndex}/${TOTAL_STEPS}`;
-
-
-            if (p.qIndex >= p.qList.length) p.qIndex = 0;
-            const qData = p.qList[p.qIndex];
-
-            qBox.innerHTML = qData.q;
-
-            optsContainer.innerHTML = '';
-
-            let choices = shuffleArray(qData.a);
-
-            choices.forEach(c => {
-                const btn = document.createElement('button');
-                btn.className = 'option-btn';
-                btn.innerText = c.text;
-                btn.setAttribute('data-type', c.type);
-                btn.onclick = (event) => handleAnswer(pid, c.type, event.target);
-                optsContainer.appendChild(btn);
-            });
-        }
-
-        function disableAllOptions(pid, disable) {
-            const container = document.getElementById(`opts-${pid}`);
-            container.querySelectorAll('.option-btn').forEach(btn => {
-                btn.classList.toggle('disabled', disable);
-            });
-        }
-
-        function moveToNextQuestion(pid, delay) {
-            const p = players[pid];
-
-            // Periksa apakah ini soal ke-20
-            if (p.qIndex + 1 >= TOTAL_STEPS) {
-                p.isFinished = true;
-                document.getElementById(`zone-${pid}`).style.pointerEvents = 'none';
-                document.getElementById(`q-box-${pid}`).innerText = `KUESIONER SELESAI! Menunggu hasil akhir...`;
-                checkAllFinished();
-                return;
+            function disableAllOptions(pid, disable) {
+                const container = document.getElementById(`opts-${pid}`);
+                container.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.classList.toggle('disabled', disable);
+                });
             }
 
-            setTimeout(() => {
-                p.qIndex++;
-                renderQuestion(pid);
-                p.isFrozen = false;
-            }, delay);
-        }
+            function moveToNextQuestion(pid, delay) {
+                const p = players[pid];
+
+                // Periksa apakah ini soal ke-20
+                if (p.qIndex + 1 >= TOTAL_STEPS) {
+                    p.isFinished = true;
+                    document.getElementById(`zone-${pid}`).style.pointerEvents = 'none';
+                    document.getElementById(`q-box-${pid}`).innerText = `KUESIONER SELESAI! Menunggu hasil akhir...`;
+                    checkAllFinished();
+                    return;
+                }
+
+                setTimeout(() => {
+                    p.qIndex++;
+                    renderQuestion(pid);
+                    p.isFrozen = false;
+                }, delay);
+            }
 
 
-        function handleAnswer(pid, chosenType, btnElement) {
-            const p = players[pid];
-            if (!gameActive || p.isFinished || p.isFrozen) return;
+            function handleAnswer(pid, chosenType, btnElement) {
+                const p = players[pid];
+                if (!gameActive || p.isFinished || p.isFrozen) return;
 
-            // Tandai pemain sedang dalam proses (frozen)
-            p.isFrozen = true;
+                // Tandai pemain sedang dalam proses (frozen)
+                p.isFrozen = true;
 
-            // Nonaktifkan semua opsi saat proses validasi
-            disableAllOptions(pid, true);
-            btnElement.classList.add('selected-answer'); // Tambahkan kelas untuk menandai jawaban yang dipilih
+                // Nonaktifkan semua opsi saat proses validasi
+                disableAllOptions(pid, true);
+                btnElement.classList.add('selected-answer'); // Tambahkan kelas untuk menandai jawaban yang dipilih
 
-            // Rekam tipe gaya belajar
-            if (chosenType === 'V') p.vCount++;
-            else if (chosenType === 'A') p.aCount++;
-            else if (chosenType === 'K') p.kCount++;
+                // Rekam tipe gaya belajar
+                if (chosenType === 'V') p.vCount++;
+                else if (chosenType === 'A') p.aCount++;
+                else if (chosenType === 'K') p.kCount++;
 
-            // Update progress (score) untuk menggerakkan sepeda
-            p.score++;
-            document.getElementById(`score-${pid}`).innerText = p.score; // Skor sekarang menunjukkan jumlah soal dijawab
-            updateBike(pid);
+                // Update progress (score) untuk menggerakkan sepeda
+                p.score++;
+                document.getElementById(`score-${pid}`).innerText = p.score; // Skor sekarang menunjukkan jumlah soal dijawab
+                updateBike(pid);
 
-            // Langsung pindah ke soal berikutnya (delay lebih singkat)
-            moveToNextQuestion(pid, 800);
+                // Langsung pindah ke soal berikutnya (delay lebih singkat)
+                moveToNextQuestion(pid, 800);
 
-        }
+            }
 
-        function updateBike(pid) {
-            // Bergerak dari 4% ke 95% (total 91% perjalanan)
-            const progress = (players[pid].score / TOTAL_STEPS) * 91;
-            document.getElementById(`bike-${pid}`).style.left = (4 + progress) + '%';
-        }
+            function updateBike(pid) {
+                // Bergerak dari 4% ke 95% (total 91% perjalanan)
+                const progress = (players[pid].score / TOTAL_STEPS) * 91;
+                document.getElementById(`bike-${pid}`).style.left = (4 + progress) + '%';
+            }
 
-        function endGame(wid) {
-            gameActive = false;
-            const duration = ((new Date() - startTime) / 1000).toFixed(1);
+            function endGame(wid) {
+                gameActive = false;
+                const duration = ((new Date() - startTime) / 1000).toFixed(1);
 
-            // Karena ini kuesioner, "pemenang" ditentukan oleh gaya belajar dominan
-            let winnerText = "Hasil Kuesioner:";
-            let dominantStyle = '';
-            let maxCount = -1;
+                // Karena ini kuesioner, "pemenang" ditentukan oleh gaya belajar dominan
+                let winnerText = "Hasil Kuesioner:";
+                let dominantStyle = '';
+                let maxCount = -1;
 
-            const activePlayers = getActivePlayersId();
+                const activePlayers = getActivePlayersId();
 
-            // Sembunyikan elemen 1-player secara default
-            document.getElementById('player-result-summary').style.display = 'none';
-            document.getElementById('view-recommendation-btn').style.display = 'none';
-            document.getElementById('two-player-results-container').style.display = 'none';
-
-            if (activePlayers.length === 1) {
-                const p1 = players[activePlayers[0]];
-                const counts = { V: p1.vCount, A: p1.aCount, K: p1.kCount };
-
-                if (counts.V > maxCount) { maxCount = counts.V; dominantStyle = 'Visual'; }
-                if (counts.A > maxCount) { maxCount = counts.A; dominantStyle = 'Auditori'; }
-                if (counts.K > maxCount) { maxCount = counts.K; dominantStyle = 'Kinestetik'; }
-
-                // Handle ties
-                const dominantStyles = [];
-                if (p1.vCount === maxCount) dominantStyles.push('Visual');
-                if (p1.aCount === maxCount) dominantStyles.push('Auditori');
-                if (p1.kCount === maxCount) dominantStyles.push('Kinestetik');
-
-                dominantStyle = dominantStyles.join('/'); // Update dominantStyle to reflect ties
-
-                winnerText = `${p1.name} memiliki Gaya Belajar: ${dominantStyle}`;
-                document.getElementById('player-result-summary').innerHTML = `(Visual: ${p1.vCount}, Auditori: ${p1.aCount}, Kinestetik: ${p1.kCount})`;
-                document.getElementById('player-result-summary').style.display = 'block';
-
-                // Tampilkan tombol rekomendasi dan AI untuk 1 pemain
-                const recoBtn = document.getElementById('view-recommendation-btn');
-                recoBtn.style.display = 'inline-block';
-                recoBtn.onclick = () => {
-                    window.location.href = `rekomendasi.html?style=${dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
-                };
-
-                document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
-
-            } else if (activePlayers.length === 2) {
-                const p1 = players[activePlayers[0]];
-                const p2 = players[activePlayers[1]];
-
-                document.getElementById('two-player-results-container').style.display = 'flex';
+                // Sembunyikan elemen 1-player secara default
                 document.getElementById('player-result-summary').style.display = 'none';
                 document.getElementById('view-recommendation-btn').style.display = 'none';
+                document.getElementById('two-player-results-container').style.display = 'none';
 
-                // --- Player 1 Results ---
-                document.getElementById('p1-two-player-name').innerText = p1.name;
-                const p1Counts = { V: p1.vCount, A: p1.aCount, K: p1.kCount };
-                let p1Max = -1;
-                const p1DominantStyles = [];
+                if (activePlayers.length === 1) {
+                    const p1 = players[activePlayers[0]];
+                    const counts = { V: p1.vCount, A: p1.aCount, K: p1.kCount };
 
-                if (p1Counts.V > p1Max) { p1Max = p1Counts.V; p1DominantStyles.splice(0, p1DominantStyles.length, 'Visual'); }
-                else if (p1Counts.V === p1Max) { p1DominantStyles.push('Visual'); }
-                if (p1Counts.A > p1Max) { p1Max = p1Counts.A; p1DominantStyles.splice(0, p1DominantStyles.length, 'Auditori'); }
-                else if (p1Counts.A === p1Max) { p1DominantStyles.push('Auditori'); }
-                if (p1Counts.K > p1Max) { p1Max = p1Counts.K; p1DominantStyles.splice(0, p1DominantStyles.length, 'Kinestetik'); }
-                else if (p1Counts.K === p1Max) { p1DominantStyles.push('Kinestetik'); }
-                const p1Dominant = p1DominantStyles.join('/');
+                    if (counts.V > maxCount) { maxCount = counts.V; dominantStyle = 'Visual'; }
+                    if (counts.A > maxCount) { maxCount = counts.A; dominantStyle = 'Auditori'; }
+                    if (counts.K > maxCount) { maxCount = counts.K; dominantStyle = 'Kinestetik'; }
 
-                document.getElementById('p1-two-player-dominant').innerText = `Gaya Belajar: ${p1Dominant}`;
-                document.getElementById('p1-two-player-counts').innerText = `(V: ${p1.vCount}, A: ${p1.aCount}, K: ${p1.kCount})`;
-                document.getElementById('two-player-reco-btn-p1').onclick = () => {
-                    window.location.href = `rekomendasi.html?style=${p1Dominant}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
+                    // Handle ties
+                    const dominantStyles = [];
+                    if (p1.vCount === maxCount) dominantStyles.push('Visual');
+                    if (p1.aCount === maxCount) dominantStyles.push('Auditori');
+                    if (p1.kCount === maxCount) dominantStyles.push('Kinestetik');
+
+                    dominantStyle = dominantStyles.join('/'); // Update dominantStyle to reflect ties
+
+                    winnerText = `${p1.name} memiliki Gaya Belajar: ${dominantStyle}`;
+                    document.getElementById('player-result-summary').innerHTML = `(Visual: ${p1.vCount}, Auditori: ${p1.aCount}, Kinestetik: ${p1.kCount})`;
+                    document.getElementById('player-result-summary').style.display = 'block';
+
+                    // Tampilkan tombol rekomendasi dan AI untuk 1 pemain
+                    const recoBtn = document.getElementById('view-recommendation-btn');
+                    recoBtn.style.display = 'inline-block';
+                    recoBtn.onclick = () => {
+                        window.location.href = `rekomendasi.html?style=${dominantStyle}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
+                    };
+
+                    document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
+
+                } else if (activePlayers.length === 2) {
+                    const p1 = players[activePlayers[0]];
+                    const p2 = players[activePlayers[1]];
+
+                    document.getElementById('two-player-results-container').style.display = 'flex';
+                    document.getElementById('player-result-summary').style.display = 'none';
+                    document.getElementById('view-recommendation-btn').style.display = 'none';
+
+                    // --- Player 1 Results ---
+                    document.getElementById('p1-two-player-name').innerText = p1.name;
+                    const p1Counts = { V: p1.vCount, A: p1.aCount, K: p1.kCount };
+                    let p1Max = -1;
+                    const p1DominantStyles = [];
+
+                    if (p1Counts.V > p1Max) { p1Max = p1Counts.V; p1DominantStyles.splice(0, p1DominantStyles.length, 'Visual'); }
+                    else if (p1Counts.V === p1Max) { p1DominantStyles.push('Visual'); }
+                    if (p1Counts.A > p1Max) { p1Max = p1Counts.A; p1DominantStyles.splice(0, p1DominantStyles.length, 'Auditori'); }
+                    else if (p1Counts.A === p1Max) { p1DominantStyles.push('Auditori'); }
+                    if (p1Counts.K > p1Max) { p1Max = p1Counts.K; p1DominantStyles.splice(0, p1DominantStyles.length, 'Kinestetik'); }
+                    else if (p1Counts.K === p1Max) { p1DominantStyles.push('Kinestetik'); }
+                    const p1Dominant = p1DominantStyles.join('/');
+
+                    document.getElementById('p1-two-player-dominant').innerText = `Gaya Belajar: ${p1Dominant}`;
+                    document.getElementById('p1-two-player-counts').innerText = `(V: ${p1.vCount}, A: ${p1.aCount}, K: ${p1.kCount})`;
+                    document.getElementById('two-player-reco-btn-p1').onclick = () => {
+                        window.location.href = `rekomendasi.html?style=${p1Dominant}&name=${encodeURIComponent(p1.name)}&v=${p1.vCount}&a=${p1.aCount}&k=${p1.kCount}`;
+                    };
+
+                    // --- Player 2 Results ---
+                    document.getElementById('p2-two-player-name').innerText = p2.name;
+                    const p2Counts = { V: p2.vCount, A: p2.aCount, K: p2.kCount };
+                    let p2Max = -1;
+                    const p2DominantStyles = [];
+
+                    if (p2Counts.V > p2Max) { p2Max = p2Counts.V; p2DominantStyles.splice(0, p2DominantStyles.length, 'Visual'); }
+                    else if (p2Counts.V === p2Max) { p2DominantStyles.push('Visual'); }
+                    if (p2Counts.A > p2Max) { p2Max = p2Counts.A; p2DominantStyles.splice(0, p2DominantStyles.length, 'Auditori'); }
+                    else if (p2Counts.A === p2Max) { p2DominantStyles.push('Auditori'); }
+                    if (p2Counts.K > p2Max) { p2Max = p2Counts.K; p2DominantStyles.splice(0, p2DominantStyles.length, 'Kinestetik'); }
+                    else if (p2Counts.K === p2Max) { p2DominantStyles.push('Kinestetik'); }
+                    const p2Dominant = p2DominantStyles.join('/');
+
+                    document.getElementById('p2-two-player-dominant').innerText = `Gaya Belajar: ${p2Dominant}`;
+                    document.getElementById('p2-two-player-counts').innerText = `(V: ${p2.vCount}, A: ${p2.aCount}, K: ${p2.kCount})`;
+                    document.getElementById('two-player-reco-btn-p2').onclick = () => {
+                        window.location.href = `rekomendasi.html?style=${p2Dominant}&name=${encodeURIComponent(p2.name)}&v=${p2.vCount}&a=${p2.aCount}&k=${p2.kCount}`;
+                    };
+
+                    // Pastikan tombol AI dan Main Lagi terlihat
+                    document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
+                }
+
+                document.getElementById('winner-text').innerHTML = winnerText;
+                document.getElementById('result-screen').style.display = 'flex';
+                document.getElementById('result-content').style.display = 'block';
+
+                const playersToSend = getActivePlayersId();
+
+                playersToSend.forEach(pid => {
+                    const playerResult = players[pid];
+                    const counts = { V: playerResult.vCount, A: playerResult.aCount, K: playerResult.kCount };
+                    let dominant = '';
+                    let maxC = -1;
+                    const domStyles = [];
+
+                    if (counts.V > maxC) { maxC = counts.V; domStyles.splice(0, domStyles.length, 'Visual'); }
+                    else if (counts.V === maxC) { domStyles.push('Visual'); }
+                    if (counts.A > maxC) { maxC = counts.A; domStyles.splice(0, domStyles.length, 'Auditori'); }
+                    else if (counts.A === maxC) { domStyles.push('Auditori'); }
+                    if (counts.K > maxC) { maxC = counts.K; domStyles.splice(0, domStyles.length, 'Kinestetik'); }
+                    else if (counts.K === maxC) { domStyles.push('Kinestetik'); }
+                    dominant = domStyles.join('/');
+
+                    sendData(
+                        players[pid],
+                        'Selesai Kuesioner', // Status generic for kuesioner
+                        playerResult.vCount,
+                        playerResult.aCount,
+                        playerResult.kCount,
+                        duration,
+                        `Kuesioner Gaya Belajar ${playerCount} Pemain`,
+                        dominant
+                    );
+                });
+
+                // Store results in sessionStorage
+                const sessionResults = {
+                    playerCount: activePlayers.length,
+                    winnerText: winnerText,
+                    playersData: {},
+                    sharedSchool: document.getElementById('shared-school').value,
+                    sharedCity: document.getElementById('shared-city').value
                 };
 
-                // --- Player 2 Results ---
-                document.getElementById('p2-two-player-name').innerText = p2.name;
-                const p2Counts = { V: p2.vCount, A: p2.aCount, K: p2.kCount };
-                let p2Max = -1;
-                const p2DominantStyles = [];
+                activePlayers.forEach(pid => {
+                    const playerResult = players[pid];
+                    const counts = { V: playerResult.vCount, A: playerResult.aCount, K: playerResult.kCount };
+                    let dominant = '';
+                    let maxC = -1;
+                    const domStyles = [];
 
-                if (p2Counts.V > p2Max) { p2Max = p2Counts.V; p2DominantStyles.splice(0, p2DominantStyles.length, 'Visual'); }
-                else if (p2Counts.V === p2Max) { p2DominantStyles.push('Visual'); }
-                if (p2Counts.A > p2Max) { p2Max = p2Counts.A; p2DominantStyles.splice(0, p2DominantStyles.length, 'Auditori'); }
-                else if (p2Counts.A === p2Max) { p2DominantStyles.push('Auditori'); }
-                if (p2Counts.K > p2Max) { p2Max = p2Counts.K; p2DominantStyles.splice(0, p2DominantStyles.length, 'Kinestetik'); }
-                else if (p2Counts.K === p2Max) { p2DominantStyles.push('Kinestetik'); }
-                const p2Dominant = p2DominantStyles.join('/');
+                    if (counts.V > maxC) { maxC = counts.V; domStyles.splice(0, domStyles.length, 'Visual'); }
+                    else if (counts.V === maxC) { domStyles.push('Visual'); }
+                    if (counts.A > maxC) { maxC = counts.A; domStyles.splice(0, domStyles.length, 'Auditori'); }
+                    else if (counts.A === maxC) { domStyles.push('Auditori'); }
+                    if (counts.K > maxC) { maxC = counts.K; domStyles.splice(0, domStyles.length, 'Kinestetik'); }
+                    else if (counts.K === maxC) { domStyles.push('Kinestetik'); }
+                    dominant = domStyles.join('/');
 
-                document.getElementById('p2-two-player-dominant').innerText = `Gaya Belajar: ${p2Dominant}`;
-                document.getElementById('p2-two-player-counts').innerText = `(V: ${p2.vCount}, A: ${p2.aCount}, K: ${p2.kCount})`;
-                document.getElementById('two-player-reco-btn-p2').onclick = () => {
-                    window.location.href = `rekomendasi.html?style=${p2Dominant}&name=${encodeURIComponent(p2.name)}&v=${p2.vCount}&a=${p2.aCount}&k=${p2.kCount}`;
-                };
+                    sessionResults.playersData[pid] = {
+                        name: playerResult.name,
+                        vCount: playerResult.vCount,
+                        aCount: playerResult.aCount,
+                        kCount: playerResult.kCount,
+                        dominantStyle: dominant
+                    };
+                });
 
-                // Pastikan tombol AI dan Main Lagi terlihat
-                document.getElementById('self-learn-ai-btn').style.display = 'inline-block';
+                sessionStorage.setItem('kuesionerResults', JSON.stringify(sessionResults));
+
             }
 
-            document.getElementById('winner-text').innerHTML = winnerText;
-            document.getElementById('result-screen').style.display = 'flex';
-            document.getElementById('result-content').style.display = 'block';
+            function sendData(playerObj, status, vCount, aCount, kCount, waktu, jenis, gayaBelajarDominan) {
+                const formData = new FormData();
+                formData.append('timestamp', new Date().toISOString());
+                formData.append('nama', playerObj.name);
+                formData.append('sekolah', document.getElementById('shared-school').value);
+                formData.append('kota', document.getElementById('shared-city').value);
+                formData.append('total_visual', vCount);
+                formData.append('total_auditori', aCount);
+                formData.append('total_kinestetik', kCount);
+                formData.append('status', status);
+                formData.append('waktu', waktu);
+                formData.append('jenis_kuis', jenis);
+                formData.append('gaya_belajar_dominan', gayaBelajarDominan);
 
-            const playersToSend = getActivePlayersId();
-
-            playersToSend.forEach(pid => {
-                const playerResult = players[pid];
-                const counts = { V: playerResult.vCount, A: playerResult.aCount, K: playerResult.kCount };
-                let dominant = '';
-                let maxC = -1;
-                const domStyles = [];
-
-                if (counts.V > maxC) { maxC = counts.V; domStyles.splice(0, domStyles.length, 'Visual'); }
-                else if (counts.V === maxC) { domStyles.push('Visual'); }
-                if (counts.A > maxC) { maxC = counts.A; domStyles.splice(0, domStyles.length, 'Auditori'); }
-                else if (counts.A === maxC) { domStyles.push('Auditori'); }
-                if (counts.K > maxC) { maxC = counts.K; domStyles.splice(0, domStyles.length, 'Kinestetik'); }
-                else if (counts.K === maxC) { domStyles.push('Kinestetik'); }
-                dominant = domStyles.join('/');
-
-                sendData(
-                    players[pid],
-                    'Selesai Kuesioner', // Status generic for kuesioner
-                    playerResult.vCount,
-                    playerResult.aCount,
-                    playerResult.kCount,
-                    duration,
-                    `Kuesioner Gaya Belajar ${playerCount} Pemain`,
-                    dominant
-                );
-            });
-
-            // Store results in sessionStorage
-            const sessionResults = {
-                playerCount: activePlayers.length,
-                winnerText: winnerText,
-                playersData: {},
-                sharedSchool: document.getElementById('shared-school').value,
-                sharedCity: document.getElementById('shared-city').value
-            };
-
-            activePlayers.forEach(pid => {
-                const playerResult = players[pid];
-                const counts = { V: playerResult.vCount, A: playerResult.aCount, K: playerResult.kCount };
-                let dominant = '';
-                let maxC = -1;
-                const domStyles = [];
-
-                if (counts.V > maxC) { maxC = counts.V; domStyles.splice(0, domStyles.length, 'Visual'); }
-                else if (counts.V === maxC) { domStyles.push('Visual'); }
-                if (counts.A > maxC) { maxC = counts.A; domStyles.splice(0, domStyles.length, 'Auditori'); }
-                else if (counts.A === maxC) { domStyles.push('Auditori'); }
-                if (counts.K > maxC) { maxC = counts.K; domStyles.splice(0, domStyles.length, 'Kinestetik'); }
-                else if (counts.K === maxC) { domStyles.push('Kinestetik'); }
-                dominant = domStyles.join('/');
-
-                sessionResults.playersData[pid] = {
-                    name: playerResult.name,
-                    vCount: playerResult.vCount,
-                    aCount: playerResult.aCount,
-                    kCount: playerResult.kCount,
-                    dominantStyle: dominant
-                };
-            });
-
-            sessionStorage.setItem('kuesionerResults', JSON.stringify(sessionResults));
-
-        }
-
-        function sendData(playerObj, status, vCount, aCount, kCount, waktu, jenis, gayaBelajarDominan) {
-            const formData = new FormData();
-            formData.append('timestamp', new Date().toISOString());
-            formData.append('nama', playerObj.name);
-            formData.append('sekolah', document.getElementById('shared-school').value);
-            formData.append('kota', document.getElementById('shared-city').value);
-            formData.append('total_visual', vCount);
-            formData.append('total_auditori', aCount);
-            formData.append('total_kinestetik', kCount);
-            formData.append('status', status);
-            formData.append('waktu', waktu);
-            formData.append('jenis_kuis', jenis);
-            formData.append('gaya_belajar_dominan', gayaBelajarDominan);
-
-            fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
-                .catch(err => console.error("Error sending data", err));
-        }
-
-        function backToHome() {
-            window.location.href = 'rumahkelas6.html';
-        }
-
-        function resetGameAndShowLogin() {
-            sessionStorage.clear(); // Clear saved results
-            document.getElementById('main-dashboard').style.display = 'flex';
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('game-screen').style.display = 'none';
-            document.getElementById('result-screen').style.display = 'none';
-
-            // Clear inputs
-            document.getElementById('shared-school').value = '';
-            document.getElementById('shared-city').value = '';
-            document.getElementById('p1-name').value = '';
-            document.getElementById('p2-name').value = '';
-            checkInputs();
-
-            // Reset players object
-            for (const pid in players) {
-                players[pid] = { id: pid, name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 };
+                fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
+                    .catch(err => console.error("Error sending data", err));
             }
-        }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            loadResultsFromSession(); // Try to load results first
-            if (document.getElementById('result-screen').style.display !== 'flex') {
-                // If no results loaded, show dashboard Mode Selection
+            function backToHome() {
+                window.location.href = 'rumahkelas6.html';
+            }
+
+            function resetGameAndShowLogin() {
+                sessionStorage.clear(); // Clear saved results
                 document.getElementById('main-dashboard').style.display = 'flex';
                 document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('game-screen').style.display = 'none';
+                document.getElementById('result-screen').style.display = 'none';
+
+                // Clear inputs
+                document.getElementById('shared-school').value = '';
+                document.getElementById('shared-city').value = '';
+                document.getElementById('p1-name').value = '';
+                document.getElementById('p2-name').value = '';
+                checkInputs();
+
+                // Reset players object
+                for (const pid in players) {
+                    players[pid] = { id: pid, name: '', score: 0, qIndex: 0, qList: [], isFinished: false, vCount: 0, aCount: 0, kCount: 0 };
+                }
             }
-        });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loadResultsFromSession(); // Try to load results first
+                if (document.getElementById('result-screen').style.display !== 'flex') {
+                    // If no results loaded, show dashboard Mode Selection
+                    document.getElementById('main-dashboard').style.display = 'flex';
+                    document.getElementById('login-screen').style.display = 'none';
+                }
+            });
 
 
-    </script>
+        </script>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
